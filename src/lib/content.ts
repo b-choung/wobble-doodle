@@ -1,9 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-
-export const CATEGORIES = ["wobble-lab", "doodle-notes", "playground", "oops"] as const;
-export type Category = (typeof CATEGORIES)[number];
+import { CATEGORIES, isCategory, type Category } from "./categories.ts";
 
 export type ArticleMetadata = {
   title: string;
@@ -31,10 +29,6 @@ const ALLOWED_FIELDS = new Set([
   "published",
   "coverImage",
 ]);
-
-function isCategory(value: unknown): value is Category {
-  return (CATEGORIES as readonly unknown[]).includes(value);
-}
 
 function isRealDate(value: unknown): value is string {
   if (typeof value !== "string" || !DATE_PATTERN.test(value)) return false;
@@ -100,19 +94,21 @@ function parseArticle(file: string, raw: string, folder: Category): Article {
  * Public pages must use the published-only getters below instead.
  */
 export function loadArticles(contentDir: string = CONTENT_DIR): Article[] {
-  if (!fs.existsSync(contentDir)) return [];
+  // turbopackIgnore: the path is a parameter, so tracing would pull in the whole project.
+  // content/ is bundled explicitly via outputFileTracingIncludes in next.config.ts.
+  if (!fs.existsSync(/*turbopackIgnore: true*/ contentDir)) return [];
 
   const articles: Article[] = [];
-  for (const entry of fs.readdirSync(contentDir, { withFileTypes: true })) {
+  for (const entry of fs.readdirSync(/*turbopackIgnore: true*/ contentDir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
     if (!isCategory(entry.name)) {
       throw new Error(`Unknown content folder content/${entry.name}/. Allowed: ${CATEGORIES.join(", ")}`);
     }
     const folder = entry.name;
-    for (const fileName of fs.readdirSync(path.join(contentDir, folder))) {
+    for (const fileName of fs.readdirSync(path.join(/*turbopackIgnore: true*/ contentDir, folder))) {
       if (!fileName.endsWith(".md")) continue;
       const file = `content/${folder}/${fileName}`;
-      const raw = fs.readFileSync(path.join(contentDir, folder, fileName), "utf8");
+      const raw = fs.readFileSync(path.join(/*turbopackIgnore: true*/ contentDir, folder, fileName), "utf8");
       articles.push(parseArticle(file, raw, folder));
     }
   }
