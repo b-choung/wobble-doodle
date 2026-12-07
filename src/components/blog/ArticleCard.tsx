@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { CategoryBadge } from "@/components/blog/CategoryBadge";
-import type { Article } from "@/lib/content";
+import type { ArticleSummary } from "@/lib/content";
 import { formatDate } from "@/lib/date";
 
-export function ArticleCard({ article, headingLevel: Heading = "h2" }: { article: Article; headingLevel?: "h2" | "h3" }) {
+export function ArticleCard({ article, headingLevel: Heading = "h2" }: { article: ArticleSummary; headingLevel?: "h2" | "h3" }) {
   return (
     <article className="relative rounded-2xl border border-charcoal/15 bg-white/50 p-6 transition hover:-translate-y-1 hover:rotate-[-0.4deg] hover:shadow-[4px_4px_0_var(--color-charcoal)]">
       <CategoryBadge category={article.category} />

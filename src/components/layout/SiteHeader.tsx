@@ -4,6 +4,7 @@ import { NavLinks } from "@/components/navigation/NavLinks";
 // Categories are reached through the homepage and the filter on /blog, not the header.
 const NAV_ITEMS = [
   { href: "/blog", label: "Blog" },
+  { href: "/search", label: "Search" },
   { href: "/about", label: "About" },
 ];
 
