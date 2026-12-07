@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { CATEGORY_COLORS } from "@/components/blog/CategoryBadge";
+import {
+  CATEGORIES,
+  CATEGORY_DESCRIPTIONS,
+  CATEGORY_LABELS,
+  type Category,
+} from "@/lib/categories";
 
 export const metadata: Metadata = {
   title: "About",
@@ -8,28 +15,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const CONTENTS = [
-  {
-    icon: "🧪",
-    title: "Wobble Lab",
-    description: "호기심에서 시작된 기술 탐구와 실험",
-  },
-  {
-    icon: "📝",
-    title: "Doodle Notes",
-    description: "하나씩 쌓아가는 개발 지식과 학습 기록",
-  },
-  {
-    icon: "🛝",
-    title: "Playground",
-    description: "엉뚱한 아이디어를 현실로 만드는 작은 프로젝트",
-  },
-  {
-    icon: "💥",
-    title: "Oops!",
-    description: "예상 밖의 결과와 실패에서 발견한 것들",
-  },
-];
+// Icons and labels come from lib/categories; only the About wording lives here.
+const CONTENTS: Record<Category, string> = {
+  "wobble-lab": "호기심에서 시작된 기술 탐구와 실험",
+  "doodle-notes": "하나씩 쌓아가는 개발 지식과 학습 기록",
+  playground: "엉뚱한 아이디어를 현실로 만드는 작은 프로젝트",
+  oops: "예상 밖의 결과와 실패에서 발견한 것들",
+};
 
 export default function AboutPage() {
   return (
@@ -85,12 +77,21 @@ export default function AboutPage() {
       <h2 className="mt-12 font-display text-2xl font-extrabold">
         What&apos;s Inside?
       </h2>
-      <ul className="mt-4 leading-relaxed">
-        {CONTENTS.map(({ icon, title, description }) => (
-          <li key={title} className="block">
-            {icon} <strong>{title}</strong> — {description}
-          </li>
-        ))}
+      <ul className="mt-4 space-y-2 leading-relaxed">
+        {CATEGORIES.map((category) => {
+          const Icon = CATEGORY_DESCRIPTIONS[category].icon;
+          return (
+            <li key={category} className="block">
+              <strong
+                className={`mr-2 inline-flex items-center gap-1.5 rounded-full border border-charcoal/20 px-3 py-0.5 ${CATEGORY_COLORS[category]}`}
+              >
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                {CATEGORY_LABELS[category]}
+              </strong>
+              {CONTENTS[category]}
+            </li>
+          );
+        })}
       </ul>
       <p className="mt-4 leading-relaxed">
         잘 정리된 기술 지식부터 아직 답을 찾지 못한 질문까지, 다양한 형태의
