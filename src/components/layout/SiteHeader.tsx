@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { NavLinks } from "@/components/navigation/NavLinks";
-import { CATEGORIES, CATEGORY_LABELS } from "@/lib/categories";
 
+// Categories are reached through the homepage and the filter on /blog, not the header.
 const NAV_ITEMS = [
   { href: "/blog", label: "Blog" },
-  ...CATEGORIES.map((category) => ({ href: `/category/${category}`, label: CATEGORY_LABELS[category] })),
   { href: "/about", label: "About" },
 ];
 
