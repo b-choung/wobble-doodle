@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "ko_KR",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
