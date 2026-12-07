@@ -6,7 +6,7 @@ category: "doodle-notes"
 tags:
   - 예시
   - TypeScript
-published: true
+published: false
 ---
 
 > 이 글은 Doodle Notes 카테고리의 **예시**입니다. 실제 글을 발행하기 전에 삭제하거나 `published: false`로 바꿔 주세요.
