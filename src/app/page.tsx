@@ -130,7 +130,7 @@ export default function Home() {
             return (
             <li key={category}>
               <div
-                className={`block h-full rounded-2xl border border-charcoal p-6 transition hover:-translate-y-1 hover:shadow-[4px_4px_0_var(--color-charcoal)] ${CATEGORY_COLORS[category]} ${
+                className={`flex h-full flex-col rounded-2xl border border-charcoal p-6 transition hover:-translate-y-1 hover:shadow-[4px_4px_0_var(--color-charcoal)] ${CATEGORY_COLORS[category]} ${
                   index % 2 === 0 ? "sm:rotate-[-0.5deg]" : "sm:rotate-[0.5deg]"
                 }`}
               >
@@ -138,8 +138,17 @@ export default function Home() {
                   <Icon className="mr-2 inline-block h-5 w-5" aria-hidden="true" />
                   {CATEGORY_LABELS[category]}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed">{question}</p>
-                <p className="text-xs leading-relaxed font-bold">{purpose}</p>
+                <p className="mt-2 text-sm font-bold leading-relaxed">{question}</p>
+                <p className="mt-auto flex flex-wrap justify-end gap-1.5 pt-3 text-xs font-semibold">
+                  {purpose.split(" · ").map((keyword) => (
+                    <span
+                      key={keyword}
+                      className="rounded-full border border-charcoal/15 bg-white/60 px-2 py-0.5"
+                    >
+                      #{keyword}
+                    </span>
+                  ))}
+                </p>
               </div>
             </li>
             );
