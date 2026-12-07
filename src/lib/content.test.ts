@@ -1,0 +1,83 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { test } from "node:test";
+import { loadArticles } from "./content.ts";
+
+function article(fields: Record<string, string>): string {
+  const base: Record<string, string> = {
+    title: '"Title"',
+    description: '"Description"',
+    date: '"2026-12-07"',
+    category: '"wobble-lab"',
+    tags: "[]",
+    published: "true",
+  };
+  const merged = { ...base, ...fields };
+  const lines = Object.entries(merged)
+    .filter(([, value]) => value !== "")
+    .map(([key, value]) => `${key}: ${value}`);
+  return `---\n${lines.join("\n")}\n---\n\n## Body\n`;
+}
+
+function contentDir(files: Record<string, string>): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "wd-content-"));
+  for (const [file, raw] of Object.entries(files)) {
+    fs.mkdirSync(path.join(dir, path.dirname(file)), { recursive: true });
+    fs.writeFileSync(path.join(dir, file), raw);
+  }
+  return dir;
+}
+
+test("loads valid articles, sorted by date desc then slug", () => {
+  const dir = contentDir({
+    "wobble-lab/b-post.md": article({ date: '"2026-01-02"' }),
+    "wobble-lab/a-post.md": article({ date: '"2026-01-02"' }),
+    "oops/newer.md": article({ category: '"oops"', date: '"2026-03-01"', published: "false" }),
+  });
+  assert.deepEqual(
+    loadArticles(dir).map((a) => a.slug),
+    ["newer", "a-post", "b-post"],
+  );
+});
+
+test("returns an empty list when the content folder is missing", () => {
+  assert.deepEqual(loadArticles(path.join(os.tmpdir(), "wd-does-not-exist")), []);
+});
+
+const invalidCases: [string, Record<string, string>, string, RegExp][] = [
+  ["missing title", { "wobble-lab/x.md": article({ title: "" }) }, "x", /"title"/],
+  ["impossible date", { "wobble-lab/x.md": article({ date: '"2026-02-30"' }) }, "x", /"date"/],
+  ["unquoted date", { "wobble-lab/x.md": article({ date: "2026-12-07" }) }, "x", /"date"/],
+  ["updated before date", { "wobble-lab/x.md": article({ updated: '"2026-01-01"' }) }, "x", /"updated" must not precede/],
+  ["category mismatch", { "oops/x.md": article({}) }, "x", /content\/oops\//],
+  ["string published", { "wobble-lab/x.md": article({ published: '"true"' }) }, "x", /"published"/],
+  ["non-list tags", { "wobble-lab/x.md": article({ tags: '"AI"' }) }, "x", /"tags"/],
+  ["legacy field", { "wobble-lab/x.md": article({ draft: "true" }) }, "x", /unknown field "draft"/],
+  ["bad filename", { "wobble-lab/Bad_Name.md": article({}) }, "Bad_Name", /filename/],
+  ["relative coverImage", { "wobble-lab/x.md": article({ coverImage: '"cover.png"' }) }, "x", /"coverImage"/],
+];
+
+for (const [name, files, slug, message] of invalidCases) {
+  test(`rejects ${name} with the file name`, () => {
+    assert.throws(() => loadArticles(contentDir(files)), (error: unknown) => {
+      assert.ok(error instanceof Error);
+      assert.match(error.message, new RegExp(`${slug}\\.md`));
+      assert.match(error.message, message);
+      return true;
+    });
+  });
+}
+
+test("rejects duplicate slugs across categories", () => {
+  const dir = contentDir({
+    "wobble-lab/same.md": article({}),
+    "oops/same.md": article({ category: '"oops"' }),
+  });
+  assert.throws(() => loadArticles(dir), /Duplicate slug "same"/);
+});
+
+test("rejects unknown content folders", () => {
+  assert.throws(() => loadArticles(contentDir({ "misc/x.md": article({}) })), /Unknown content folder/);
+});

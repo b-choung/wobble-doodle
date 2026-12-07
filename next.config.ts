@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
+  // Articles are read with fs at render time; ship the Markdown files with the server output.
+  outputFileTracingIncludes: {
+    "/*": ["./content/**/*.md"],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

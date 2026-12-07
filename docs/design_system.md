@@ -1,0 +1,231 @@
+# Wobble Doodle — Design System
+
+> Playful Editorial + Digital Scrapbook + Creative Laboratory
+
+This document defines the visual and interaction rules for the Wobble Doodle website. Treat these values as the initial design baseline. Refine them consistently as the product evolves.
+
+## 1. Design Principles
+
+The interface should balance expressive visuals with comfortable reading.
+
+Priorities:
+
+1. Readability
+2. Usability and accessibility
+3. Brand consistency
+4. Visual personality
+5. Decorative effects
+
+The website should feel like a creative developer's notebook mixed with a digital scrapbook and a small experimentation lab.
+
+Avoid generic developer-blog layouts, excessive minimalism, and decoration without a clear purpose.
+
+## 2. Color Palette
+
+### Brand colors
+
+| Token | Hex | Intended use |
+|---|---|---|
+| `butter` | `#F7E8A6` | Primary accent, highlights |
+| `lavender` | `#CDBBFA` | Secondary accent, featured areas |
+| `lime` | `#C8E8A4` | Small highlights, tags |
+| `peach` | `#F4B9B2` | Decorative accent |
+| `cream` | `#F5F1E8` | Main background |
+| `charcoal` | `#292722` | Primary text |
+
+### Usage rules
+
+- Use Cream as the initial primary page background.
+- Use Charcoal for primary text.
+- Use Butter and Lavender as the main brand accents.
+- Use Lime and Peach selectively.
+- Avoid placing every accent color in the same component.
+- Do not use pale brand colors for small text unless contrast is sufficient.
+- Use semantic colors for success, warning, and error states; do not rely on decorative brand colors to communicate status.
+
+### CSS variable starting point
+
+```css
+:root {
+  --color-butter: #F7E8A6;
+  --color-lavender: #CDBBFA;
+  --color-lime: #C8E8A4;
+  --color-peach: #F4B9B2;
+  --color-cream: #F5F1E8;
+  --color-charcoal: #292722;
+}
+```
+
+Map these variables into the styling system used by the project. Avoid scattering raw hex values throughout components.
+
+## 3. Typography
+
+### Recommended fonts
+
+- English display and headings: Nunito or Quicksand
+- Korean body text: Pretendard
+- Code: JetBrains Mono
+
+Confirm font availability and licensing before bundling font files. Prefer optimized local or framework-supported font loading where appropriate.
+
+### Typography rules
+
+- Headings may be bold, rounded, and expressive.
+- Body text must prioritize readability.
+- Long-form article text should use a comfortable line length and line height.
+- Code snippets must use a monospaced font.
+- Avoid decorative typefaces for paragraphs.
+- Maintain a consistent heading hierarchy.
+
+## 4. Layout and Spacing
+
+- Use a consistent spacing scale.
+- Establish a readable maximum width for article content.
+- Keep navigation and page structure predictable.
+- Use generous whitespace to let content breathe.
+- Use cards and visual groupings where they improve scanning.
+- Avoid excessive nested cards and borders.
+- Ensure layouts adapt intentionally to mobile screens.
+
+Exact spacing, container widths, and breakpoints should be defined in implementation tokens after the initial layout is validated. Do not invent many competing values.
+
+## 5. Shape, Borders, and Surfaces
+
+The visual language may include:
+
+- Soft rounded corners
+- Sticker-like labels
+- Slightly irregular decorative shapes
+- Subtle borders
+- Occasional rotated cards or elements
+
+Use irregularity as an accent, not as the default for every component. Functional controls should remain visually clear and easy to operate.
+
+## 6. Doodle Graphics
+
+Recommended motifs:
+
+- Hand-drawn squiggly lines
+- Stars and sparkles
+- Flowers and clouds
+- Speech bubbles
+- Irregular geometric shapes
+- Sketch marks and underlines
+- Sticker-like decorations
+
+Implementation guidance:
+
+- Prefer CSS and lightweight SVG for simple decorative graphics.
+- Keep decorative graphics separate from meaningful content.
+- Use `aria-hidden="true"` for purely decorative elements.
+- Avoid large image assets when a small vector or CSS shape is sufficient.
+- Do not use doodles as substitutes for icons when clarity matters.
+
+## 7. Component Direction
+
+### Header and navigation
+
+- Keep navigation simple and easy to scan.
+- Give the brand name a distinctive typographic treatment.
+- Ensure mobile navigation is accessible by keyboard.
+- Keep active and focus states visible.
+
+### Article cards
+
+Show, as appropriate:
+
+- Category
+- Article title
+- Short description
+- Publication date
+- Optional tags
+
+Cards may use subtle hover movement or a small rotation. The entire card should have a clear interactive target when it links to an article.
+
+### Markdown article body
+
+- Render standard Markdown and GitHub Flavored Markdown consistently without requiring JSX.
+- Render the frontmatter title as the single page H1; article body sections start at H2.
+- Use a comfortable reading width (approximately 65–75 characters) and generous line height.
+- Style paragraphs, headings, lists, blockquotes, links, tables, inline code, fenced code, and task lists consistently.
+- Allow wide tables and code blocks to scroll horizontally without overflowing the page.
+- Keep images responsive and preserve meaningful alt text.
+- Keep decoration away from the reading column when it distracts from content.
+
+### Category badges
+
+Use a consistent category color mapping. Ensure text contrast and do not rely on color alone to identify categories.
+
+### Buttons and links
+
+- Use clear action labels.
+- Provide hover, focus, active, and disabled states.
+- Keep hit targets comfortable on touch screens.
+- Avoid button-like styling for ordinary text links when it is unnecessary.
+
+### Code blocks
+
+- Prioritize code readability.
+- Use a clear language label when available.
+- Support horizontal scrolling on narrow screens.
+- Provide a copy action only if it works reliably.
+- Do not let decorative styling reduce contrast.
+
+## 8. Motion and Interaction
+
+Motion should feel light, playful, and intentional.
+
+Possible interactions:
+
+- A small wobble on selected decorative elements
+- Gentle card lift or rotation on hover
+- Subtle scale transitions
+- Small animated doodles
+- Smooth but restrained state transitions
+
+Rules:
+
+- Keep motion short and unobtrusive.
+- Do not animate every element.
+- Avoid continuous motion that distracts from reading.
+- Respect `prefers-reduced-motion`.
+- Avoid layout shifts caused by animation.
+- Prefer CSS transitions for simple effects.
+- Introduce animation libraries only when their value is clear.
+
+## 9. Responsive Design
+
+Support desktop, tablet, and mobile layouts.
+
+- Design mobile layouts intentionally rather than merely shrinking desktop.
+- Preserve readable article widths and typography.
+- Prevent horizontal overflow.
+- Keep navigation and controls usable with touch.
+- Scale or hide decorative elements when they compete with content.
+- Test long titles, code blocks, and cards at narrow widths.
+
+## 10. Accessibility
+
+- Use semantic HTML.
+- Maintain logical heading order.
+- Provide visible keyboard focus.
+- Ensure sufficient text and control contrast.
+- Provide meaningful alternative text for informative images.
+- Hide decorative graphics from assistive technology.
+- Do not communicate meaning through color alone.
+- Respect reduced-motion preferences.
+- Ensure interactive elements have accessible names.
+
+## 11. Design QA Checklist
+
+Before considering a page complete, check:
+
+- Does it feel like Wobble Doodle?
+- Is the content easy to read?
+- Are decorative elements purposeful?
+- Are color combinations accessible?
+- Does the layout work on mobile?
+- Are hover and focus states clear?
+- Can the page be used without a mouse?
+- Does motion respect reduced-motion preferences?
+- Are visual patterns consistent with other pages?
