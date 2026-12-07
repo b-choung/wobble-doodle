@@ -1,0 +1,150 @@
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+
+export const CATEGORIES = ["wobble-lab", "doodle-notes", "playground", "oops"] as const;
+export type Category = (typeof CATEGORIES)[number];
+
+export type ArticleMetadata = {
+  title: string;
+  description: string;
+  date: string;
+  updated?: string;
+  category: Category;
+  tags: string[];
+  published: boolean;
+  coverImage?: string;
+};
+
+export type Article = ArticleMetadata & { slug: string; body: string };
+
+const CONTENT_DIR = path.join(process.cwd(), "content");
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const ALLOWED_FIELDS = new Set([
+  "title",
+  "description",
+  "date",
+  "updated",
+  "category",
+  "tags",
+  "published",
+  "coverImage",
+]);
+
+function isCategory(value: unknown): value is Category {
+  return (CATEGORIES as readonly unknown[]).includes(value);
+}
+
+function isRealDate(value: unknown): value is string {
+  if (typeof value !== "string" || !DATE_PATTERN.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === "string" && value.trim() !== "";
+}
+
+function parseArticle(file: string, raw: string, folder: Category): Article {
+  const slug = path.basename(file, ".md");
+  const { data, content } = matter(raw);
+  const errors: string[] = [];
+
+  if (!SLUG_PATTERN.test(slug)) {
+    errors.push(`filename "${slug}" must use lowercase letters, digits and single hyphens`);
+  }
+  for (const key of Object.keys(data)) {
+    if (!ALLOWED_FIELDS.has(key)) errors.push(`unknown field "${key}"`);
+  }
+  if (!isNonEmptyString(data.title)) errors.push(`"title" must be a non-empty string`);
+  if (!isNonEmptyString(data.description)) errors.push(`"description" must be a non-empty string`);
+  if (!isRealDate(data.date)) errors.push(`"date" must be a quoted, real "YYYY-MM-DD" date`);
+  if (data.updated !== undefined) {
+    if (!isRealDate(data.updated)) errors.push(`"updated" must be a quoted, real "YYYY-MM-DD" date`);
+    else if (isRealDate(data.date) && data.updated < data.date) errors.push(`"updated" must not precede "date"`);
+  }
+  if (!isCategory(data.category)) {
+    errors.push(`"category" must be one of: ${CATEGORIES.join(", ")}`);
+  } else if (data.category !== folder) {
+    errors.push(`"category" is "${data.category}" but the file is in content/${folder}/`);
+  }
+  if (!Array.isArray(data.tags) || !data.tags.every(isNonEmptyString)) {
+    errors.push(`"tags" must be a list of non-empty strings (use tags: [] when empty)`);
+  }
+  if (typeof data.published !== "boolean") errors.push(`"published" must be true or false`);
+  if (data.coverImage !== undefined && !(isNonEmptyString(data.coverImage) && data.coverImage.startsWith("/"))) {
+    errors.push(`"coverImage" must be a root-relative path such as /images/articles/${slug}/cover.png`);
+  }
+
+  if (errors.length > 0) {
+    throw new Error(`Invalid article ${file}:\n  - ${errors.join("\n  - ")}`);
+  }
+
+  return {
+    slug,
+    body: content,
+    title: data.title,
+    description: data.description,
+    date: data.date,
+    ...(data.updated !== undefined && { updated: data.updated }),
+    category: data.category,
+    tags: data.tags,
+    published: data.published,
+    ...(data.coverImage !== undefined && { coverImage: data.coverImage }),
+  };
+}
+
+/**
+ * Reads and validates every article, drafts included. Throws on malformed content.
+ * Public pages must use the published-only getters below instead.
+ */
+export function loadArticles(contentDir: string = CONTENT_DIR): Article[] {
+  if (!fs.existsSync(contentDir)) return [];
+
+  const articles: Article[] = [];
+  for (const entry of fs.readdirSync(contentDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    if (!isCategory(entry.name)) {
+      throw new Error(`Unknown content folder content/${entry.name}/. Allowed: ${CATEGORIES.join(", ")}`);
+    }
+    const folder = entry.name;
+    for (const fileName of fs.readdirSync(path.join(contentDir, folder))) {
+      if (!fileName.endsWith(".md")) continue;
+      const file = `content/${folder}/${fileName}`;
+      const raw = fs.readFileSync(path.join(contentDir, folder, fileName), "utf8");
+      articles.push(parseArticle(file, raw, folder));
+    }
+  }
+
+  const seen = new Map<string, Category>();
+  for (const article of articles) {
+    const other = seen.get(article.slug);
+    if (other) {
+      throw new Error(
+        `Duplicate slug "${article.slug}" in content/${other}/ and content/${article.category}/`,
+      );
+    }
+    seen.set(article.slug, article.category);
+  }
+
+  return articles.sort((a, b) =>
+    a.date === b.date ? a.slug.localeCompare(b.slug) : b.date.localeCompare(a.date),
+  );
+}
+
+export function getAllArticles(): Article[] {
+  return loadArticles().filter((article) => article.published);
+}
+
+export function getArticleBySlug(slug: string): Article | undefined {
+  return getAllArticles().find((article) => article.slug === slug);
+}
+
+export function getArticlesByCategory(category: Category): Article[] {
+  return getAllArticles().filter((article) => article.category === category);
+}
+
+export function getAllPublishedSlugs(): string[] {
+  return getAllArticles().map((article) => article.slug);
+}
