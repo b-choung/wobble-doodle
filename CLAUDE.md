@@ -120,7 +120,48 @@ A task is complete when:
 - No unrelated changes have been introduced.
 - The implementation and any limitations are clearly summarized.
 
-## 8. Brand Reminder
+## 8. Git Branch Convention
+
+Use consistent branch names based on the purpose of the change.
+
+### Content branches
+
+- `post/<category>/<slug>` — Create a new article.
+- `edit/<category>/<slug>` — Update an existing article.
+
+Allowed categories:
+
+- `wobble-lab`
+- `doodle-notes`
+- `playground`
+- `oops`
+
+The slug must match the Markdown filename without its extension.
+
+### Development branches
+
+- `feat/<description>` — New features
+- `fix/<description>` — Bug fixes
+- `design/<description>` — UI and design improvements
+- `refactor/<description>` — Code restructuring
+- `docs/<description>` — Project documentation
+- `chore/<description>` — Configuration and maintenance
+
+### Naming rules
+
+- Use lowercase English characters and kebab-case.
+- Keep branch names concise and descriptive.
+- Do not include unnecessary dates or sequence numbers.
+- Use one content branch per article.
+- Delete branches after merging.
+
+### Commit convention
+
+Use `<type>: <description>`.
+
+types: `feat`, `fix`, `design`, `refactor`, `docs`, `chore`, `post`, `edit`
+
+## 9. Brand Reminder
 
 Wobble Doodle is:
 
