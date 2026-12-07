@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Wobble Doodle — Make. Break. Doodle." width="100%" />
+  <img src="public/banner.svg" alt="Wobble Doodle — Make. Break. Doodle." width="100%" />
 </p>
 
 # Wobble Doodle
