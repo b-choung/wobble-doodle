@@ -27,12 +27,18 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "ko_KR",
   },
+  verification: {
+    google: "87eF-OQLcdjQHrfwcKJ41fUFe7kS0koHQRWLyjY11qM",
+  },
   twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ko" className={`${nunito.variable} ${jetbrainsMono.variable} h-full antialiased`}>
+    <html
+      lang="ko"
+      className={`${nunito.variable} ${jetbrainsMono.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col font-sans">
         <a
           href="#main"
@@ -41,12 +47,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           본문으로 건너뛰기
         </a>
         <SiteHeader />
-        <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-5 py-10 sm:px-8">
+        <main
+          id="main"
+          className="mx-auto w-full max-w-5xl flex-1 px-5 py-10 sm:px-8"
+        >
           {children}
         </main>
         <footer className="border-t border-charcoal/15">
           <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-5 py-6 text-sm text-charcoal/75 sm:px-8">
-            <p className="font-display font-bold text-charcoal">Make. Break. Doodle.</p>
+            <p className="font-display font-bold text-charcoal">
+              Make. Break. Doodle.
+            </p>
             <p>A little wobbly, a lot curious.</p>
           </div>
         </footer>
