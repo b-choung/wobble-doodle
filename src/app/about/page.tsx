@@ -1,48 +1,131 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Wobble Doodle은 코드, AI, 그리고 호기심 가득한 실험을 위한 놀이터입니다.",
+  description:
+    "Wobble Doodle은 코드, AI, 그리고 호기심 가득한 실험을 위한 놀이터입니다.",
   alternates: { canonical: "/about" },
 };
 
-// Values from docs/brand.md §4.
-const VALUES = [
-  { name: "Curiosity", text: "낯선 기술에도 호기심을 잃지 않고 탐구합니다." },
-  { name: "Experimentation", text: "직접 만들고, 테스트하고, 시도하면서 배웁니다." },
-  { name: "Creativity", text: "아이디어와 기술을 재미있게 조합하는 방법을 찾습니다." },
-  { name: "Documentation", text: "결과만이 아니라 과정을 기록합니다." },
+const CONTENTS = [
+  {
+    icon: "🧪",
+    title: "Wobble Lab",
+    description: "호기심에서 시작된 기술 탐구와 실험",
+  },
+  {
+    icon: "📝",
+    title: "Doodle Notes",
+    description: "하나씩 쌓아가는 개발 지식과 학습 기록",
+  },
+  {
+    icon: "🛝",
+    title: "Playground",
+    description: "엉뚱한 아이디어를 현실로 만드는 작은 프로젝트",
+  },
+  {
+    icon: "💥",
+    title: "Oops!",
+    description: "예상 밖의 결과와 실패에서 발견한 것들",
+  },
 ];
 
 export default function AboutPage() {
   return (
     <div className="max-w-[68ch]">
-      <h1 className="font-display text-4xl font-extrabold tracking-tight">About</h1>
-
-      {/* TODO: replace with the author's own introduction. */}
+      <h1 className="font-display text-4xl font-extrabold tracking-tight">
+        About
+      </h1>
+      <p className="font-display font-extrabold">
+        A little wobbly, a lot curious.
+      </p>
       <p className="mt-6 text-lg leading-relaxed">
-        안녕하세요! 이곳은 만들고, 부수고, 끄적이는 작은 실험 노트입니다. (임시 소개 문구예요. 곧 진짜 이야기로
-        바뀔 예정입니다.)
+        안녕하세요! 이곳은 만들고, 부수고, 끄적이는 작은 실험 노트입니다.
       </p>
-
-      <h2 className="mt-12 font-display text-2xl font-extrabold">Wobble Doodle이라는 이름</h2>
+      <div>
+        <Image
+          src="/banner.svg"
+          alt="Wobble Doodle — Make. Break. Doodle."
+          width={680}
+          height={310}
+        />
+      </div>
+      <h2 className="mt-12 font-display text-2xl font-extrabold">
+        Why Wobble Doodle?
+      </h2>
       <p className="mt-4 leading-relaxed">
-        <strong>Wobble</strong>은 낯선 것을 시도하고, 실수하고, 고쳐 나가는 배움의 불완전함을, <strong>Doodle</strong>은
-        계획 없이 끄적이는 아이디어의 시작을 뜻합니다. 아이디어는 완벽하지 않아도 탐구할 가치가 있고, 작고 엉성한
-        실험이 의미 있는 무언가가 될 수 있다는 믿음을 담았습니다.
+        <strong>Wobble</strong> — 흔들리다, 비틀거리다. <br />
+        <strong>Doodle</strong> — 자유롭게 낙서하다, 끄적이다. <br />
+        <br />
+        무언가를 배우고 만드는 과정은 언제나 반듯하지는 않습니다. 예상치 못한
+        에러를 만나기도 하고, 꽤 괜찮다고 생각했던 아이디어가 엉뚱한 방향으로
+        흘러가기도 하니까요. 하지만 그런 과정에서 오히려 재미있는 발견이
+        시작된다고 생각합니다. <br />
+        <br />
+        조금 비틀거려도, 엉뚱한 낙서에서 시작해도 괜찮은 곳. <br />
+        낯선 것을 시도하고, 실수하고, 고쳐 나가는 배움의 불완전함을, 계획 없이
+        끄적이는 아이디어의 시작을 담은 곳.
+        <br />
+        <strong>Wobble Doodle</strong>
+        입니다.
       </p>
-
-      <h2 className="mt-12 font-display text-2xl font-extrabold">소중히 여기는 것</h2>
-      <dl className="mt-4 grid gap-4 sm:grid-cols-2">
-        {VALUES.map(({ name, text }) => (
-          <div key={name} className="rounded-2xl border border-charcoal/15 bg-white/50 p-5">
-            <dt className="font-display font-extrabold">{name}</dt>
-            <dd className="mt-1 text-sm leading-relaxed text-charcoal/85">{text}</dd>
-          </div>
+      <h2 className="mt-12 font-display text-2xl font-extrabold">
+        Behind the Doodles
+      </h2>
+      <p className="mt-4 leading-relaxed">
+        저는 웹 프론트엔드 개발자로, 기술을 통해 재미있고 즐거운 경험을 만드는
+        일에 관심이 많습니다. 인터랙션과 시각적 표현을 좋아하고, 최근에는 AI와
+        바이브 코딩을 비롯해 기존의 개발 영역을 넘어 다양한 기술적 가능성을
+        탐구하고 있습니다. 새로운 기술을 발견하면 직접 만들어 보고, 궁금한 것이
+        생기면 파고들고, 재미있는 아이디어가 떠오르면 작은 프로젝트로 구현해
+        보는 것을 좋아합니다. 이곳은 그 과정에서 생겨난 생각과 발견들을 모아두는
+        공간입니다.
+      </p>
+      <h2 className="mt-12 font-display text-2xl font-extrabold">
+        What&apos;s Inside?
+      </h2>
+      <ul className="mt-4 leading-relaxed">
+        {CONTENTS.map(({ icon, title, description }) => (
+          <li key={title} className="block">
+            {icon} <strong>{title}</strong> — {description}
+          </li>
         ))}
-      </dl>
-
-      <p className="mt-12 font-display text-xl font-extrabold">Make things. Break things. Learn something. Write it down.</p>
+      </ul>
+      <p className="mt-4 leading-relaxed">
+        잘 정리된 기술 지식부터 아직 답을 찾지 못한 질문까지, 다양한 형태의
+        기록이 이곳에 쌓여갈 예정입니다.
+      </p>
+      <h2 className="mt-12 font-display text-2xl font-extrabold">
+        Stay Curious.
+      </h2>
+      <p className="mt-4 leading-relaxed">
+        이곳의 모든 기록이 완벽한 정답일 필요는 없다고 생각합니다. 어제의 생각이
+        오늘은 달라질 수도 있고, 실패한 실험이 내일의 새로운 아이디어가 될 수도
+        있으니까요. 완벽함보다는 호기심을, 정답보다는 탐구를, 망설임보다는 작은
+        시도를 선택하려 합니다. 그러니 가볍게 둘러보고, 재미있는 무언가를
+        발견하고 가시길 바랍니다.
+      </p>
+      <h2 className="mt-12 font-display text-2xl font-extrabold">
+        Old Footstep
+      </h2>
+      <p className="mt-4 leading-relaxed">
+        <a
+          href="https://lunabright.netlify.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="p-2 rounded-2xl hover:bg-butter"
+        >
+          <strong>Luna Log</strong> (지난 기술 블로그 / 2021-2023)
+        </a>
+      </p>
+      <br />
+      <br />
+      <p className="mt-12 font-display text-xl font-extrabold">
+        Make things. Break things. Learn something. Write it down.
+        <br />
+        That&apos;s what Wobble Doodle is all about!
+      </p>
     </div>
   );
 }
