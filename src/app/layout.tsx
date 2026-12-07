@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Nunito } from "next/font/google";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -13,12 +14,19 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+// Canonical URLs are set per page; a canonical here would be inherited by every page.
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Wobble Doodle",
-    template: "%s · Wobble Doodle",
+    default: SITE_NAME,
+    template: `%s · ${SITE_NAME}`,
   },
-  description: "A playful playground for code, AI, and curious experiments.",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "ko_KR",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

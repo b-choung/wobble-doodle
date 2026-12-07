@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleList } from "@/components/blog/ArticleList";
 import { CATEGORY_COLORS } from "@/components/blog/CategoryBadge";
@@ -5,6 +6,10 @@ import { CATEGORIES, CATEGORY_DESCRIPTIONS, CATEGORY_LABELS } from "@/lib/catego
 import { getAllArticles } from "@/lib/content";
 
 const LATEST_COUNT = 4;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   const latest = getAllArticles().slice(0, LATEST_COUNT);

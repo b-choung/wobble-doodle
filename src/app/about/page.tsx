@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description: "Wobble Doodle은 코드, AI, 그리고 호기심 가득한 실험을 위한 놀이터입니다.",
+  alternates: { canonical: "/about" },
 };
 
 // Values from docs/brand.md §4.

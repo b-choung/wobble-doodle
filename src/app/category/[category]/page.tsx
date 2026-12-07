@@ -12,7 +12,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/category/[category]">): Promise<Metadata> {
   const { category } = await params;
   if (!isCategory(category)) return {};
-  return { title: CATEGORY_LABELS[category], description: CATEGORY_DESCRIPTIONS[category] };
+  return {
+    title: CATEGORY_LABELS[category],
+    description: CATEGORY_DESCRIPTIONS[category],
+    alternates: { canonical: `/category/${category}` },
+  };
 }
 
 export default async function CategoryPage({ params }: PageProps<"/category/[category]">) {
