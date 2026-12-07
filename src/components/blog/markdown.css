@@ -1,0 +1,199 @@
+/* Article body typography. Scoped to .article-body so it never leaks into UI. */
+.article-body {
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+
+.article-body > * + * {
+  margin-top: 1.25em;
+}
+
+.article-body h2,
+.article-body h3,
+.article-body h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.article-body h2 {
+  margin-top: 2.2em;
+  font-size: 1.6rem;
+}
+
+.article-body h3 {
+  margin-top: 1.8em;
+  font-size: 1.3rem;
+}
+
+.article-body h4 {
+  margin-top: 1.5em;
+  font-size: 1.1rem;
+}
+
+.article-body a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-lavender);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+
+.article-body a:hover {
+  text-decoration-color: var(--color-charcoal);
+}
+
+.article-body ul,
+.article-body ol {
+  padding-left: 1.5em;
+}
+
+.article-body ul {
+  list-style: disc;
+}
+
+.article-body ol {
+  list-style: decimal;
+}
+
+.article-body li + li,
+.article-body li > ul,
+.article-body li > ol {
+  margin-top: 0.4em;
+}
+
+.article-body li.task-list-item {
+  list-style: none;
+  margin-left: -1.5em;
+}
+
+.article-body li.task-list-item input {
+  margin-right: 0.5em;
+  accent-color: var(--color-charcoal);
+}
+
+.article-body blockquote {
+  border-left: 4px solid var(--color-butter);
+  background: color-mix(in srgb, var(--color-butter) 25%, transparent);
+  border-radius: 0 0.75rem 0.75rem 0;
+  padding: 0.75em 1.25em;
+}
+
+.article-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.article-body hr {
+  border: 0;
+  border-top: 2px dashed color-mix(in srgb, var(--color-charcoal) 25%, transparent);
+}
+
+/* Inline code */
+.article-body :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: color-mix(in srgb, var(--color-lavender) 40%, transparent);
+  border-radius: 0.35em;
+  padding: 0.1em 0.35em;
+}
+
+/* Tables */
+.article-body .table-scroll {
+  overflow-x: auto;
+}
+
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+  word-break: normal;
+}
+
+.article-body th,
+.article-body td {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-charcoal) 15%, transparent);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+
+.article-body th {
+  font-weight: 700;
+  border-bottom-width: 2px;
+  border-bottom-color: var(--color-charcoal);
+}
+
+/* Code blocks: cream on charcoal; brand colors are all high-contrast on this background. */
+.article-body .code-block {
+  position: relative;
+}
+
+.article-body .code-language {
+  position: absolute;
+  top: 0;
+  right: 1rem;
+  transform: translateY(-50%);
+  border: 1px solid var(--color-charcoal);
+  border-radius: 999px;
+  background: var(--color-butter);
+  padding: 0 0.6em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.article-body pre {
+  overflow-x: auto;
+  border-radius: 1rem;
+  background: var(--color-charcoal);
+  color: var(--color-cream);
+  padding: 1.25em;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  word-break: normal;
+}
+
+.article-body pre:focus-visible {
+  outline-color: var(--color-lavender);
+}
+
+.article-body .hljs-comment,
+.article-body .hljs-quote {
+  color: color-mix(in srgb, var(--color-cream) 65%, transparent);
+  font-style: italic;
+}
+
+.article-body .hljs-keyword,
+.article-body .hljs-selector-tag,
+.article-body .hljs-built_in,
+.article-body .hljs-doctag {
+  color: var(--color-lavender);
+}
+
+.article-body .hljs-string,
+.article-body .hljs-regexp,
+.article-body .hljs-addition,
+.article-body .hljs-template-tag {
+  color: var(--color-lime);
+}
+
+.article-body .hljs-number,
+.article-body .hljs-literal,
+.article-body .hljs-symbol,
+.article-body .hljs-meta,
+.article-body .hljs-deletion {
+  color: var(--color-peach);
+}
+
+.article-body .hljs-title,
+.article-body .hljs-type,
+.article-body .hljs-section,
+.article-body .hljs-attr,
+.article-body .hljs-name {
+  color: var(--color-butter);
+}
