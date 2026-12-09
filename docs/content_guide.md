@@ -54,7 +54,7 @@ Use this category when the main focus is explaining or organizing knowledge.
 
 Suitable topics:
 
-- Vibe coding projects
+- AI-assisted Development projects
 - AI-powered mini applications
 - Side projects
 - UI and interaction experiments
@@ -135,7 +135,7 @@ Follow the Brand Voice defined in `docs/brand.md`.
 - Overly promotional language
 - Publishing AI-generated explanations without review
 
-## 6. Vibe Coding and AI Experiment Articles
+## 6. AI-assisted Development and Experiment Articles
 
 When documenting work created with AI tools, go beyond saying that an AI tool built something.
 
