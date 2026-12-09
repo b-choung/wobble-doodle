@@ -1,8 +1,8 @@
 # Wobble Doodle — Technical Architecture
 
-This document defines the initial technical direction and engineering conventions for the Wobble Doodle website.
+This document defines the current technical architecture and engineering conventions for the Wobble Doodle website.
 
-The architecture is a starting point, not a reason to replace an existing working repository. Inspect the current codebase before changing its stack or structure.
+Inspect the current codebase before changing its stack or structure.
 
 ## 1. Architecture Goals
 
@@ -13,22 +13,22 @@ The architecture is a starting point, not a reason to replace an existing workin
 - Keep the site fast and accessible.
 - Support future growth in articles, categories, and experiments.
 
-## 2. Recommended Technology Stack
+## 2. Technology Stack
 
-| Area | Initial recommendation |
-|---|---|
-| Framework | Next.js |
-| UI | React |
-| Language | TypeScript |
-| Styling | Tailwind CSS |
-| Content | Plain Markdown (`.md`) |
-| Frontmatter | `gray-matter` |
-| Rendering | `react-markdown` + `remark-gfm` |
-| Icons | Lucide |
-| Deployment | Vercel |
-| Version control | Git and GitHub |
+| Area            | Current                         |
+| --------------- | ------------------------------- |
+| Framework       | Next.js                         |
+| UI              | React                           |
+| Language        | TypeScript                      |
+| Styling         | Tailwind CSS                    |
+| Content         | Plain Markdown (`.md`)          |
+| Frontmatter     | `gray-matter`                   |
+| Rendering       | `react-markdown` + `remark-gfm` |
+| Icons           | Lucide                          |
+| Deployment      | Vercel                          |
+| Version control | Git and GitHub                  |
 
-These are recommendations for a new project. If the repository already uses a suitable stack, retain it unless there is a clear reason to change.
+Keep this stack unless there is a clear reason to change it, and follow the Architecture Change Policy (§12) before changing it.
 
 Before adding a library, check whether existing platform features or dependencies already solve the problem.
 
@@ -167,23 +167,22 @@ All fields except `updated` and `coverImage` are required in YAML frontmatter. `
 - Provide shared functions such as `getAllArticles()`, `getArticleBySlug(slug)`, `getArticlesByCategory(category)` and `getAllPublishedSlugs()`.
 - Filter to `published: true` before exposing content to any public route or client payload. Sort by `date` descending with a stable slug tie-breaker.
 - Use `generateStaticParams()` for published article routes and `generateMetadata()` for per-article SEO. Return `notFound()` for missing or unpublished slugs. Exclude drafts from lists, categories, search, feeds and sitemap.
-- Use the frontmatter title as the page H1; Markdown body headings begin at H2.
 - Keep article assets in `public/images/articles/<slug>/` and reference them by root-relative URLs. Public assets and public Git repositories are not private storage.
 - Do not introduce a database or CMS without a concrete requirement.
 
-### GitHub and Vercel deployment
+#### GitHub and Vercel deployment
 
 Connect the GitHub repository to Vercel, select the Next.js framework preset and set the Production Branch to `main`. Use the repository's normal install and build settings.
 
-| Git event | Expected result with Git integration enabled |
-|---|---|
-| Push to a non-production branch | Preview Deployment |
-| Update a pull request | Updated Preview Deployment |
-| Push or merge to `main` | Production Deployment |
+| Git event                       | Expected result with Git integration enabled |
+| ------------------------------- | -------------------------------------------- |
+| Push to a non-production branch | Preview Deployment                           |
+| Update a pull request           | Updated Preview Deployment                   |
+| Push or merge to `main`         | Production Deployment                        |
 
-Draft locally or on a working branch with `published: false`. To preview the actual article, set `published: true` on that branch, push, and inspect its Preview Deployment before merging. Unpublished articles remain hidden in all environments. Restrict preview access if confidentiality matters; do not commit confidential material to a public repository.
+Articles with `published: false` are excluded in every environment, including Preview Deployments. A successful build on `main` is promoted to production; a failed build does not publish the new version. Restrict preview access if confidentiality matters.
 
-After merging, Vercel builds the new version and promotes it to production on success. Verify the deployment and article URL. A failed build does not publish the new version. Editing or removing an article follows the same workflow.
+The authoring and publishing steps (branch, `published` flag, preview review, merge) are defined in `docs/content_guide.md`. Do not duplicate them here.
 
 GitHub Actions is optional for PR checks (metadata validation, lint, type-check, tests and build). Do not create a redundant deployment workflow. Consider requiring successful checks before merging.
 

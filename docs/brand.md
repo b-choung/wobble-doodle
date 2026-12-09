@@ -18,7 +18,7 @@ It is not intended to be a formal, authoritative technical publication. It shoul
 
 ### Wobble
 
-*To move unsteadily from side to side; to wobble.*
+_To move unsteadily from side to side; to wobble._
 
 Wobble represents the imperfect and unpredictable nature of learning and building.
 
@@ -29,7 +29,7 @@ Wobble represents the imperfect and unpredictable nature of learning and buildin
 
 ### Doodle
 
-*To draw or write absent-mindedly; a casual sketch or note.*
+_To draw or write absent-mindedly; a casual sketch or note._
 
 Doodle represents free-form creativity and the beginning of an idea.
 
@@ -60,12 +60,12 @@ Become a personal playground where the author can grow through exploration, whil
 
 ## 4. Core Values
 
-| Value | Meaning |
-|---|---|
-| Curiosity | Stay curious and explore unfamiliar technologies. |
-| Experimentation | Learn by building, testing, and trying. |
-| Creativity | Find interesting ways to combine ideas and technologies. |
-| Documentation | Record the process, not only the final result. |
+| Value           | Meaning                                                  |
+| --------------- | -------------------------------------------------------- |
+| Curiosity       | Stay curious and explore unfamiliar technologies.        |
+| Experimentation | Learn by building, testing, and trying.                  |
+| Creativity      | Find interesting ways to combine ideas and technologies. |
+| Documentation   | Record the process, not only the final result.           |
 
 ## 5. Brand Personality
 
@@ -131,9 +131,9 @@ A short expression of the cycle: create, experiment, learn, and record.
 
 Use the primary tagline consistently. Supporting lines can be used selectively in page sections, social previews, or campaign graphics.
 
-## Publishing Philosophy
+## 9. Brand in One Paragraph
 
-Writing should feel like keeping a creative notebook, not administering a CMS. Use plain Markdown and a lightweight Git-based publishing workflow. Encourage small notes, iterative edits, and honest records of experiments. Keep the existing brand voice and categories independent of the publishing technology.
+Wobble Doodle is a playful playground for code, AI, and curious experiments. It documents the process of exploring unfamiliar technologies, building small projects, making mistakes, and discovering new ideas. It values curiosity over perfection and treats every experiment as an opportunity to learn. Writing here should feel like keeping a creative notebook, not administering a CMS.
 
 ## 9. Brand in One Paragraph
 
