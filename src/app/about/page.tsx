@@ -83,7 +83,7 @@ export default function AboutPage() {
           return (
             <li key={category} className="block">
               <strong
-                className={`mr-2 inline-flex items-center gap-1.5 rounded-full border border-charcoal/20 px-3 py-0.5 ${CATEGORY_COLORS[category]}`}
+                className={`mr-2 inline-flex items-center gap-1.5 rounded-full border border-ink/20 px-3 py-0.5 ${CATEGORY_COLORS[category]}`}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
                 {CATEGORY_LABELS[category]}

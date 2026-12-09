@@ -2,7 +2,7 @@
 
 > Playful Editorial + Digital Scrapbook + Creative Laboratory
 
-This document defines the visual and interaction rules for the Wobble Doodle website. Treat these values as the initial design baseline. Refine them consistently as the product evolves.
+This document defines the visual and interaction rules for the Wobble Doodle website. These values reflect the current design. Update this document when the design changes.
 
 ## 1. Design Principles
 
@@ -24,19 +24,22 @@ Avoid generic developer-blog layouts, excessive minimalism, and decoration witho
 
 ### Brand colors
 
-| Token | Hex | Intended use |
-|---|---|---|
-| `butter` | `#F7E8A6` | Primary accent, highlights |
+| Token      | Hex       | Intended use                     |
+| ---------- | --------- | -------------------------------- |
+| `paper`    | `#F5F1E8` | Main background                  |
+| `surface`  | `#FBF8F1` | Cards and content surfaces       |
+| `ink`      | `#292722` | Primary text                     |
+| `muted`    | `#6E6A62` | Secondary text                   |
+| `line`     | `#D8D2C7` | Dividers and borders             |
+| `butter`   | `#F7E8A6` | Primary accent, highlights       |
 | `lavender` | `#CDBBFA` | Secondary accent, featured areas |
-| `lime` | `#C8E8A4` | Small highlights, tags |
-| `peach` | `#F4B9B2` | Decorative accent |
-| `cream` | `#F5F1E8` | Main background |
-| `charcoal` | `#292722` | Primary text |
+| `lime`     | `#C8E8A4` | Small highlights, tags           |
+| `peach`    | `#F4B9B2` | Decorative accent                |
 
 ### Usage rules
 
-- Use Cream as the initial primary page background.
-- Use Charcoal for primary text.
+- Use Paper as the initial primary page background.
+- Use Ink for primary text.
 - Use Butter and Lavender as the main brand accents.
 - Use Lime and Peach selectively.
 - Avoid placing every accent color in the same component.
@@ -47,12 +50,15 @@ Avoid generic developer-blog layouts, excessive minimalism, and decoration witho
 
 ```css
 :root {
-  --color-butter: #F7E8A6;
-  --color-lavender: #CDBBFA;
-  --color-lime: #C8E8A4;
-  --color-peach: #F4B9B2;
-  --color-cream: #F5F1E8;
-  --color-charcoal: #292722;
+  --color-paper: #f5f1e8;
+  --color-surface: #fbf8f1;
+  --color-ink: #292722;
+  --color-muted: #6e6a62;
+  --color-line: #d8d2c7;
+  --color-butter: #f7e8a6;
+  --color-lavender: #cdbbfa;
+  --color-lime: #c8e8a4;
+  --color-peach: #f4b9b2;
 }
 ```
 
@@ -145,7 +151,6 @@ Cards may use subtle hover movement or a small rotation. The entire card should 
 ### Markdown article body
 
 - Render standard Markdown and GitHub Flavored Markdown consistently without requiring JSX.
-- Render the frontmatter title as the single page H1; article body sections start at H2.
 - Use a comfortable reading width (approximately 65–75 characters) and generous line height.
 - Style paragraphs, headings, lists, blockquotes, links, tables, inline code, fenced code, and task lists consistently.
 - Allow wide tables and code blocks to scroll horizontally without overflowing the page.
@@ -154,7 +159,14 @@ Cards may use subtle hover movement or a small rotation. The entire card should 
 
 ### Category badges
 
-Use a consistent category color mapping. Ensure text contrast and do not rely on color alone to identify categories.
+| Category     | Color      | Question          |
+| ------------ | ---------- | ----------------- |
+| Wobble Lab   | `lavender` | What if?          |
+| Doodle Notes | `butter`   | What did I learn? |
+| Playground   | `lime`     | What can I make?  |
+| Oops!        | `peach`    | What went wrong?  |
+
+Use this mapping consistently across badges, cards and category pages. Keep badge text in Ink for contrast, and always show the category name; do not rely on color alone to identify categories.
 
 ### Buttons and links
 

@@ -43,7 +43,7 @@
 }
 
 .article-body a:hover {
-  text-decoration-color: var(--color-charcoal);
+  text-decoration-color: var(--color-ink);
 }
 
 .article-body ul,
@@ -72,7 +72,7 @@
 
 .article-body li.task-list-item input {
   margin-right: 0.5em;
-  accent-color: var(--color-charcoal);
+  accent-color: var(--color-ink);
 }
 
 .article-body blockquote {
@@ -90,7 +90,7 @@
 
 .article-body hr {
   border: 0;
-  border-top: 2px dashed color-mix(in srgb, var(--color-charcoal) 25%, transparent);
+  border-top: 2px dashed color-mix(in srgb, var(--color-ink) 25%, transparent);
 }
 
 /* Inline code */
@@ -116,7 +116,7 @@
 
 .article-body th,
 .article-body td {
-  border-bottom: 1px solid color-mix(in srgb, var(--color-charcoal) 15%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 15%, transparent);
   padding: 0.5em 0.75em;
   text-align: left;
 }
@@ -124,10 +124,10 @@
 .article-body th {
   font-weight: 700;
   border-bottom-width: 2px;
-  border-bottom-color: var(--color-charcoal);
+  border-bottom-color: var(--color-ink);
 }
 
-/* Code blocks: cream on charcoal; brand colors are all high-contrast on this background. */
+/* Code blocks: paper on ink; brand colors are all high-contrast on this background. */
 .article-body .code-block {
   position: relative;
 }
@@ -137,7 +137,7 @@
   top: 0;
   right: 1rem;
   transform: translateY(-50%);
-  border: 1px solid var(--color-charcoal);
+  border: 1px solid var(--color-ink);
   border-radius: 999px;
   background: var(--color-butter);
   padding: 0 0.6em;
@@ -149,8 +149,8 @@
 .article-body pre {
   overflow-x: auto;
   border-radius: 1rem;
-  background: var(--color-charcoal);
-  color: var(--color-cream);
+  background: var(--color-ink);
+  color: var(--color-paper);
   padding: 1.25em;
   font-family: var(--font-mono);
   font-size: 0.875rem;
@@ -164,7 +164,7 @@
 
 .article-body .hljs-comment,
 .article-body .hljs-quote {
-  color: color-mix(in srgb, var(--color-cream) 65%, transparent);
+  color: color-mix(in srgb, var(--color-paper) 65%, transparent);
   font-style: italic;
 }
 

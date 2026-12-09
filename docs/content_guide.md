@@ -83,14 +83,14 @@ Choose one primary category based on the article's main purpose.
 
 Examples:
 
-| Article idea | Category |
-|---|---|
-| Understanding embeddings and vector databases | Doodle Notes |
-| Testing an unfamiliar AI SDK | Wobble Lab |
-| Building a small AI-powered application | Playground |
-| Debugging a hydration mismatch | Oops! |
-| Comparing two frontend libraries through a prototype | Wobble Lab |
-| Documenting a side project's development process | Playground |
+| Article idea                                         | Category     |
+| ---------------------------------------------------- | ------------ |
+| Understanding embeddings and vector databases        | Doodle Notes |
+| Testing an unfamiliar AI SDK                         | Wobble Lab   |
+| Building a small AI-powered application              | Playground   |
+| Debugging a hydration mismatch                       | Oops!        |
+| Comparing two frontend libraries through a prototype | Wobble Lab   |
+| Documenting a side project's development process     | Playground   |
 
 Tags can describe overlapping topics without creating unnecessary categories.
 
@@ -113,11 +113,7 @@ This is a flexible guideline, not a mandatory template. Short notes and simple d
 
 ### Voice
 
-- Conversational but not careless
-- Curious rather than overly authoritative
-- Honest about uncertainty and mistakes
-- Clear and practical
-- Lightly humorous when natural
+Follow the Brand Voice defined in `docs/brand.md`.
 
 ### Writing rules
 
@@ -157,7 +153,7 @@ Do not expose secrets, API keys, private user data, or sensitive project informa
 
 ## 7. Markdown Authoring and Publishing
 
-Write one plain `.md` file per article under `content/<category>/`. Use a globally unique lowercase English filename with hyphens, such as `content/wobble-lab/understanding-rag.md`. The filename determines `/blog/understanding-rag`; do not add a separate slug field.
+Write one plain `.md` file per article at `content/<category>/<slug>.md`. The filename is the slug; do not add a separate slug field.
 
 ### Article template
 
@@ -182,20 +178,24 @@ Write the motivation here.
 Write the article here.
 ```
 
-Required fields: `title`, `description`, `date`, `category`, `tags`, `published`. Optional fields: `updated` (meaningful revision date), `coverImage` (root-relative public asset path). Use quoted `YYYY-MM-DD` dates, `tags: []` when empty, and explicit boolean publication status. The category must match the folder: `wobble-lab`, `doodle-notes`, `playground`, or `oops`. Set the original publication date when ready to publish. Do not use the old `draft`, `publishedAt`, `updatedAt`, or `slug` fields.
+Field definitions, date format and validation rules are in `docs/architecture.md` (Content Model). Set the original publication date when ready to publish. Do not use the old `draft`, `publishedAt`, `updatedAt`, or `slug` fields.
 
-The page renders the title from frontmatter, so start body sections at H2. Use standard Markdown and GFM tables, task lists, links, images, and fenced code. Avoid raw HTML and JSX. Store article images under `public/images/articles/<slug>/` and use root-relative paths.
+The page renders the title from frontmatter as the only H1, so start body sections at H2. Use standard Markdown and GFM tables, task lists, links, images, and fenced code. Avoid raw HTML and JSX. Store article images under `public/images/articles/<slug>/` and use root-relative paths.
 
 ### Publishing workflow
 
-1. Create a branch such as `post/understanding-rag`.
+1. Create a branch named `post/<category>/<slug>`, such as `post/wobble-lab/understanding-rag`. Branch conventions are defined in `CLAUDE.md`.
 2. Write the Markdown article with `published: false`.
 3. When ready for review, change it to `published: true`, commit and push the branch.
 4. Open a pull request and inspect the Vercel Preview Deployment, including mobile layout and metadata.
 5. Merge into `main` after review. Vercel automatically builds and deploys the updated branch.
 6. Confirm the production deployment and article URL.
 
-Direct pushes to `main` also trigger production builds. To unpublish an article, set `published: false` and merge the change. Drafts are excluded from public routes even on previews; setting `published: true` on a working branch is necessary to preview them. A public Git repository exposes its source files regardless of publication status; never commit confidential drafts or secrets.
+Editing or removing an article follows the same workflow. To unpublish an article, set `published: false` and merge the change. Drafts are hidden even on previews, so setting `published: true` on a working branch is necessary to preview them.
+
+Direct pushes to `main` trigger production builds; do not push to `main` without explicit authorization. A public Git repository exposes its source files regardless of publication status; never commit confidential drafts or secrets.
+
+For how deployment works, see `docs/architecture.md`.
 
 ## 8. Code, Images, and References
 

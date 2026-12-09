@@ -7,7 +7,7 @@ export const alt = `${SITE_NAME} — Make. Break. Doodle.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const CHARCOAL = "#292722";
+const INK = "#292722";
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -21,7 +21,7 @@ export default function OpengraphImage() {
           justifyContent: "center",
           padding: "80px 96px",
           background: "#F5F1E8",
-          color: CHARCOAL,
+          color: INK,
           position: "relative",
         }}
       >
@@ -31,9 +31,9 @@ export default function OpengraphImage() {
             alignSelf: "flex-start",
             transform: "rotate(-3deg)",
             background: "#F7E8A6",
-            border: `3px solid ${CHARCOAL}`,
+            border: `3px solid ${INK}`,
             borderRadius: 14,
-            boxShadow: `6px 6px 0 ${CHARCOAL}`,
+            boxShadow: `6px 6px 0 ${INK}`,
             padding: "10px 22px",
             fontSize: 30,
             fontWeight: 700,
@@ -55,7 +55,7 @@ export default function OpengraphImage() {
             height: 150,
             borderRadius: 75,
             background: "#C8E8A4",
-            border: `4px solid ${CHARCOAL}`,
+            border: `4px solid ${INK}`,
           }}
         />
         <div
@@ -67,7 +67,7 @@ export default function OpengraphImage() {
             height: 70,
             borderRadius: 35,
             background: "#F4B9B2",
-            border: `4px solid ${CHARCOAL}`,
+            border: `4px solid ${INK}`,
           }}
         />
       </div>

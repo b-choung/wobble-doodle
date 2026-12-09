@@ -19,7 +19,7 @@ export function CategoryFilter({ current }: { current?: Category }) {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold transition-colors ${
-                  active ? "border-charcoal bg-charcoal text-cream" : "border-charcoal/25 hover:bg-butter"
+                  active ? "border-ink bg-ink text-paper" : "border-ink/25 hover:bg-butter"
                 }`}
               >
                 {label}

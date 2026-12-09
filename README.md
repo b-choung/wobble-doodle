@@ -66,12 +66,15 @@ Wobble Doodle은 불완전한 시작과 자유로운 실험을 위한 공간입�
 
 | Color    | HEX       |
 | -------- | --------- |
+| Paper    | `#F5F1E8` |
+| Surface  | `#FBF8F1` |
+| Ink      | `#292722` |
+| Muted    | `#6E6A62` |
+| Line     | `#D8D2C7` |
 | Butter   | `#F7E8A6` |
 | Lavender | `#CDBBFA` |
 | Lime     | `#C8E8A4` |
 | Peach    | `#F4B9B2` |
-| Cream    | `#F5F1E8` |
-| Charcoal | `#292722` |
 
 ## Content Management
 
