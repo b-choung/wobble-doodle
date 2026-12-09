@@ -135,10 +135,6 @@ Use the primary tagline consistently. Supporting lines can be used selectively i
 
 Wobble Doodle is a playful playground for code, AI, and curious experiments. It documents the process of exploring unfamiliar technologies, building small projects, making mistakes, and discovering new ideas. It values curiosity over perfection and treats every experiment as an opportunity to learn. Writing here should feel like keeping a creative notebook, not administering a CMS.
 
-## 9. Brand in One Paragraph
-
-Wobble Doodle is a playful playground for code, AI, and curious experiments. It documents the process of exploring unfamiliar technologies, building small projects, making mistakes, and discovering new ideas. It values curiosity over perfection and treats every experiment as an opportunity to learn.
-
 ## 10. Brand Decision Checklist
 
 When evaluating a new feature, article format, or visual idea, ask:
