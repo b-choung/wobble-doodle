@@ -10,6 +10,8 @@ _A playful playground for code, AI, and curious experiments._
 
 코드와 AI, 그리고 호기심에서 시작된 다양한 실험을 기록하는 작은 기술 놀이터.
 
+🔗 **https://wobble-doodle.vercel.app**
+
 ---
 
 ## About
@@ -34,25 +36,27 @@ Wobble Doodle은 불완전한 시작과 자유로운 실험을 위한 공간입�
 
 ## Categories
 
-| Category            | Description                                          |
-| ------------------- | ---------------------------------------------------- |
-| 🧪 **Wobble Lab**   | 새로운 기술, AI, LLM, 기술 검증 및 실험              |
-| 📝 **Doodle Notes** | 개발 지식, 기술 개념 및 개인적인 학습 기록           |
-| 🛝 **Playground**   | 바이브 코딩, 사이드 프로젝트, 인터랙션 및 프로토타입 |
-| 💥 **Oops!**        | 버그, 실패한 실험, 시행착오 및 문제 해결 과정        |
+| Category            | Question                         | Keywords                      |
+| ------------------- | -------------------------------- | ----------------------------- |
+| 🧪 **Wobble Lab**   | 이렇게 하면 어떤 결과가 나올까?  | 기술 탐구 · 가설 검증 · 실험  |
+| 📝 **Doodle Notes** | 이건 어떻게 동작하는 걸까?       | 개념 이해 · 지식 정리 · 학습  |
+| 🛝 **Playground**   | 이런 게 있으면 재미있지 않을까?  | 아이디어 · 프로젝트 · 제작    |
+| 💥 **Oops!**        | 어라, 이게 왜 안 되지?           | 실패 · 문제 해결 · 회고       |
 
 ## Tech Stack
 
-| Area            | Technology                                |
-| --------------- | ----------------------------------------- |
-| Framework       | Next.js · App Router                      |
-| Language        | TypeScript                                |
-| UI              | React                                     |
-| Styling         | Tailwind CSS                              |
-| Content         | Markdown · YAML Frontmatter               |
-| Markdown        | gray-matter · react-markdown · remark-gfm |
-| Version Control | Git · GitHub                              |
-| Deployment      | Vercel                                    |
+| Area            | Technology                                                   |
+| --------------- | ------------------------------------------------------------ |
+| Framework       | Next.js · App Router                                         |
+| Language        | TypeScript                                                   |
+| UI              | React                                                        |
+| Styling         | Tailwind CSS                                                 |
+| Icons           | Lucide                                                       |
+| Font            | Pretendard                                                   |
+| Content         | Markdown · YAML Frontmatter                                  |
+| Markdown        | gray-matter · react-markdown · remark-gfm · rehype-highlight |
+| Version Control | Git · GitHub                                                 |
+| Deployment      | Vercel                                                       |
 
 ## Design Concept
 
@@ -123,14 +127,18 @@ Write something worth remembering.
 
 ```mermaid
 flowchart TD
-    A[Write a Markdown post] --> B[Commit and push]
-    B --> C[Vercel Preview]
-    C --> D[Merge into main]
-    D --> E[Automatic build and deployment]
-    E --> F[Published!]
+    A["Create branch<br/>post/&lt;category&gt;/&lt;slug&gt;"] --> B["Write with published: false"]
+    B --> C["Set published: true"]
+    C --> D[Commit and push]
+    D --> E[Review Vercel Preview]
+    E --> F[Merge into main]
+    F --> G[Automatic build and deployment]
+    G --> H[Published!]
 ```
 
-GitHub의 `main` 브랜치에 변경 사항이 반영되면 Vercel을 통해 자동으로 빌드 및 배포됩니다.
+- `published: false`인 글은 Preview에서도 보이지 않으므로, 미리보기 전에 작업 브랜치에서 `published: true`로 바꿉니다.
+- GitHub의 `main` 브랜치에 변경 사항이 반영되면 Vercel을 통해 자동으로 빌드 및 배포됩니다.
+- 브랜치 규칙은 [CLAUDE.md](./CLAUDE.md)를 따릅니다.
 
 ## Getting Started
 
@@ -153,6 +161,14 @@ Open `http://localhost:3000` in your browser.
 ```bash
 npm run build
 npm run start
+```
+
+### Checks
+
+```bash
+npm test           # unit tests
+npm run lint       # ESLint
+npm run typecheck  # TypeScript
 ```
 
 ## Project Documentation

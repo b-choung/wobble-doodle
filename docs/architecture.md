@@ -167,7 +167,7 @@ All fields except `updated` and `coverImage` are required in YAML frontmatter. `
 - Provide shared functions such as `getAllArticles()`, `getArticleBySlug(slug)`, `getArticlesByCategory(category)` and `getAllPublishedSlugs()`.
 - Filter to `published: true` before exposing content to any public route or client payload. Sort by `date` descending with a stable slug tie-breaker.
 - Use `generateStaticParams()` for published article routes and `generateMetadata()` for per-article SEO. Return `notFound()` for missing or unpublished slugs. Exclude drafts from lists, categories, search, feeds and sitemap.
-- Keep article assets in `public/images/articles/<slug>/` and reference them by root-relative URLs. Public assets and public Git repositories are not private storage.
+- Keep article assets in `public/images/<slug>/` and reference them by root-relative URLs. Public assets and public Git repositories are not private storage.
 - Do not introduce a database or CMS without a concrete requirement.
 
 #### GitHub and Vercel deployment
