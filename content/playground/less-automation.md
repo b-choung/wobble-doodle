@@ -8,7 +8,7 @@ tags:
   - UX
   - Product Design
   - Human-in-the-loop
-  - Vibe Coding
+  - AI-assisted Development
   - AUTO FILL
 published: true
 ---

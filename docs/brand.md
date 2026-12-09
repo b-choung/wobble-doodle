@@ -94,7 +94,7 @@ The intended audience includes:
 
 - Developers interested in frontend and modern web technologies
 - People exploring AI, LLMs, and AI-powered applications
-- Developers experimenting with vibe coding and personal projects
+- Developers experimenting with AI-assisted Development and personal projects
 - Curious learners who enjoy practical explanations and honest development notes
 
 Do not assume every visitor has the same level of technical knowledge. Explain unfamiliar concepts clearly when needed.

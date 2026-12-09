@@ -1,12 +1,11 @@
 ---
 title: "규칙 문서는 실패의 기록이다: 4개월간 진화한 CLAUDE.md"
-description: "세 개의 바이브 코딩 프로젝트를 거치며 AI 코딩 규칙 문서가 디자인 가이드에서 설계·검증 원칙으로 발전한 과정과 재사용 가능한 템플릿을 공유합니다."
+description: "세 개의 AI-assisted Development 프로젝트를 거치며 AI 코딩 규칙 문서가 디자인 가이드에서 설계·검증 원칙으로 발전한 과정과 재사용 가능한 템플릿을 공유합니다."
 date: "2026-12-08"
 category: "doodle-notes"
 tags:
   - CLAUDE.md
   - Claude Code
-  - Vibe Coding
   - AI-assisted Development
   - Developer Experience
   - Workflow

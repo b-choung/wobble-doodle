@@ -6,7 +6,7 @@ category: "wobble-lab"
 tags:
   - LLM
   - Claude Code
-  - Vibe Coding
+  - AI-assisted Development
   - Data Analysis
   - Observability
   - REGROOVE
