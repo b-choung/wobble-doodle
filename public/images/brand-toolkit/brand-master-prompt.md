@@ -104,11 +104,11 @@ Lavender는 브랜드의 대표 포인트 컬러로 사용하고, Butter, Lime, 
 
 권장 색상 비중:
 
-- 70% Paper & Surface
+- 80% Paper & Surface
 
-- 20% Ink & Neutral
+- 15% Ink & Neutral
 
-- 10% Accent Colors
+- 5% Accent Colors
 
 ## 05. Typography
 
