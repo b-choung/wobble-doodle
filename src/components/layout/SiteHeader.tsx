@@ -10,7 +10,7 @@ const NAV_ITEMS = [
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-charcoal/15">
+    <header className="border-b border-ink/15">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-5 py-5 sm:px-8 md:flex-row md:items-center md:justify-between">
         <Link href="/" className="group relative inline-block w-fit font-display text-2xl font-extrabold tracking-tight">
           Wobble Doodle

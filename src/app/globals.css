@@ -2,12 +2,15 @@
 @import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 
 @theme {
+  --color-paper: #f5f1e8;
+  --color-surface: #fbf8f1;
+  --color-ink: #292722;
+  --color-muted: #6e6a62;
+  --color-line: #d8d2c7;
   --color-butter: #f7e8a6;
   --color-lavender: #cdbbfa;
   --color-lime: #c8e8a4;
   --color-peach: #f4b9b2;
-  --color-cream: #f5f1e8;
-  --color-charcoal: #292722;
 
   --animate-wobble: wobble 0.6s ease-in-out;
 
@@ -35,12 +38,12 @@
 }
 
 body {
-  background: var(--color-cream);
-  color: var(--color-charcoal);
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-charcoal);
+  outline: 3px solid var(--color-ink);
   outline-offset: 3px;
 }
 

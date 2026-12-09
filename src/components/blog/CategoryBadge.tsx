@@ -8,13 +8,13 @@ export const CATEGORY_COLORS: Record<Category, string> = {
   oops: "bg-peach",
 };
 
-const BASE = "inline-block rounded-full border border-charcoal/20 px-3 py-0.5 text-xs font-bold";
+const BASE = "inline-block rounded-full border border-ink/20 px-3 py-0.5 text-xs font-bold";
 
 export function CategoryBadge({ category, link = false }: { category: Category; link?: boolean }) {
   const className = `${BASE} ${CATEGORY_COLORS[category]}`;
   if (!link) return <span className={className}>{CATEGORY_LABELS[category]}</span>;
   return (
-    <Link href={`/category/${category}`} className={`${className} hover:border-charcoal`}>
+    <Link href={`/category/${category}`} className={`${className} hover:border-ink`}>
       {CATEGORY_LABELS[category]}
     </Link>
   );

@@ -26,17 +26,20 @@ Avoid generic developer-blog layouts, excessive minimalism, and decoration witho
 
 | Token      | Hex       | Intended use                     |
 | ---------- | --------- | -------------------------------- |
+| `paper`    | `#F5F1E8` | Main background                  |
+| `surface`  | `#FBF8F1` | Cards and content surfaces       |
+| `ink`      | `#292722` | Primary text                     |
+| `muted`    | `#6E6A62` | Secondary text                   |
+| `line`     | `#D8D2C7` | Dividers and borders             |
 | `butter`   | `#F7E8A6` | Primary accent, highlights       |
 | `lavender` | `#CDBBFA` | Secondary accent, featured areas |
 | `lime`     | `#C8E8A4` | Small highlights, tags           |
 | `peach`    | `#F4B9B2` | Decorative accent                |
-| `cream`    | `#F5F1E8` | Main background                  |
-| `charcoal` | `#292722` | Primary text                     |
 
 ### Usage rules
 
-- Use Cream as the initial primary page background.
-- Use Charcoal for primary text.
+- Use Paper as the initial primary page background.
+- Use Ink for primary text.
 - Use Butter and Lavender as the main brand accents.
 - Use Lime and Peach selectively.
 - Avoid placing every accent color in the same component.
@@ -47,12 +50,15 @@ Avoid generic developer-blog layouts, excessive minimalism, and decoration witho
 
 ```css
 :root {
+  --color-paper: #f5f1e8;
+  --color-surface: #fbf8f1;
+  --color-ink: #292722;
+  --color-muted: #6e6a62;
+  --color-line: #d8d2c7;
   --color-butter: #f7e8a6;
   --color-lavender: #cdbbfa;
   --color-lime: #c8e8a4;
   --color-peach: #f4b9b2;
-  --color-cream: #f5f1e8;
-  --color-charcoal: #292722;
 }
 ```
 
@@ -160,7 +166,7 @@ Cards may use subtle hover movement or a small rotation. The entire card should 
 | Playground   | `lime`     | What can I make?  |
 | Oops!        | `peach`    | What went wrong?  |
 
-Use this mapping consistently across badges, cards and category pages. Keep badge text in Charcoal for contrast, and always show the category name; do not rely on color alone to identify categories.
+Use this mapping consistently across badges, cards and category pages. Keep badge text in Ink for contrast, and always show the category name; do not rely on color alone to identify categories.
 
 ### Buttons and links
 

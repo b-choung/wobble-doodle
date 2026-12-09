@@ -17,7 +17,7 @@ export default function SearchPage() {
     <>
       <h1 className="font-display text-4xl font-extrabold tracking-tight">Search</h1>
       {/* useSearchParams needs a Suspense boundary so the rest of the page can prerender. */}
-      <Suspense fallback={<p className="mt-6 text-sm text-charcoal/75">검색 준비 중…</p>}>
+      <Suspense fallback={<p className="mt-6 text-sm text-ink/75">검색 준비 중…</p>}>
         <ArticleSearch articles={index} />
       </Suspense>
     </>

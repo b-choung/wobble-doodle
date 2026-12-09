@@ -6,7 +6,7 @@ type Props = { articles: Article[]; emptyMessage: string; headingLevel?: "h2" | 
 export function ArticleList({ articles, emptyMessage, headingLevel }: Props) {
   if (articles.length === 0) {
     return (
-      <p className="mt-10 rounded-2xl border border-dashed border-charcoal/30 p-8 text-center">{emptyMessage}</p>
+      <p className="mt-10 rounded-2xl border border-dashed border-ink/30 p-8 text-center">{emptyMessage}</p>
     );
   }
 

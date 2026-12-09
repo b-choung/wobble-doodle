@@ -53,9 +53,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           {children}
         </main>
-        <footer className="border-t border-charcoal/15">
-          <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-5 py-6 text-sm text-charcoal/75 sm:px-8">
-            <p className="font-display font-bold text-charcoal">
+        <footer className="border-t border-ink/15">
+          <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-5 py-6 text-sm text-ink/75 sm:px-8">
+            <p className="font-display font-bold text-ink">
               Make. Break. Doodle.
             </p>
             <p>A little wobbly, a lot curious.</p>

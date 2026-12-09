@@ -64,8 +64,8 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
         <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight break-keep sm:text-5xl">
           {article.title}
         </h1>
-        <p className="mt-4 text-lg text-charcoal/80">{article.description}</p>
-        <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm text-charcoal/75">
+        <p className="mt-4 text-lg text-ink/80">{article.description}</p>
+        <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm text-ink/75">
           <time dateTime={article.date}>{formatDate(article.date)}</time>
           {article.updated && (
             <span>
@@ -77,7 +77,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
           ))}
         </div>
       </header>
-      <hr className="my-8 max-w-[68ch] border-t-2 border-dashed border-charcoal/20" />
+      <hr className="my-8 max-w-[68ch] border-t-2 border-dashed border-ink/20" />
       <Markdown>{article.body}</Markdown>
     </article>
   );
