@@ -68,7 +68,7 @@ Map these variables into the styling system used by the project. Avoid scatterin
 
 ### Recommended fonts
 
-- English display and headings: Nunito or Quicksand
+- English display and headings: Nunito
 - Korean body text: Pretendard
 - Code: JetBrains Mono
 
