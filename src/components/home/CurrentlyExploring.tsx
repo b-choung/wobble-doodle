@@ -12,7 +12,7 @@ export function CurrentlyExploring() {
   return (
     <section
       aria-labelledby="exploring-heading"
-      className="relative isolate mt-20 grid gap-6 px-7 py-9 sm:px-11 lg:grid-cols-[36%_1fr] lg:gap-0"
+      className="relative isolate mt-24 grid gap-6 px-7 py-9 sm:px-11 lg:grid-cols-[36%_1fr] lg:gap-0"
     >
       <TornPaper />
       <MaskingTape className="-top-1 left-8 w-[70px] -rotate-6 opacity-40" />
@@ -47,9 +47,9 @@ export function CurrentlyExploring() {
           <li key={keyword} className="flex items-start gap-3 text-[17px]">
             <DoodleCheckbox className="mt-0.5 h-[22px] w-[22px]" />
             <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span className="break-keep">{question}</span>
-              <span className="relative isolate font-hand text-[22px] font-bold leading-none">
-                ({keyword})
+              <span className="break-keep text-[15px]">{question}</span>
+              <span className="relative isolate font-hand text-[18px] font-bold leading-none">
+                {keyword}:
                 <BrushUnderline className="-inset-x-1 -bottom-0.5 -z-10 h-[0.5em]" />
               </span>
             </p>

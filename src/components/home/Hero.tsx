@@ -1,11 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import {
-  AccentRays,
-  CloudHighlight,
-  CurlyArrow,
-} from "@/components/doodles/Doodles";
+import { CloudHighlight, CurlyArrow } from "@/components/doodles/Doodles";
 
 export function Hero() {
   return (
@@ -17,19 +13,18 @@ export function Hero() {
         </p>
         <h1 className="relative mt-4 w-fit font-display text-[46px] font-black leading-[1.12] tracking-[-0.03em] sm:text-6xl md:text-[54px] lg:text-[66px]">
           <span className="md:whitespace-nowrap">
-            <CloudHighlight color="lavender" className="-rotate-3">
+            <CloudHighlight color="butter" className="-rotate-3">
               Make.
             </CloudHighlight>{" "}
             <span className="relative inline-block">
-              <CloudHighlight color="butter" className="rotate-2">
+              <CloudHighlight color="lime" className="rotate-2">
                 Break.
               </CloudHighlight>
-              <AccentRays className="-right-[0.46em] -top-[0.25em] w-[0.6em] rotate-45" />
             </span>
           </span>
           <br />
           <span className="relative ml-[0.5em] inline-block">
-            <CloudHighlight color="lavender" className="-rotate-2">
+            <CloudHighlight color="peach" className="-rotate-2">
               Doodle.
             </CloudHighlight>
             <CurlyArrow className="-right-[1.45em] top-[0.3em] w-[1.15em]" />
@@ -52,8 +47,8 @@ export function Hero() {
       <Image
         src="/images/home/hero-workspace.png"
         alt=""
-        width={697}
-        height={362}
+        width={1536}
+        height={1024}
         priority
         sizes="(min-width: 1024px) 680px, (min-width: 768px) 60vw, 100vw"
         className="h-auto w-full max-w-none object-contain md:-ml-10 md:w-[calc(100%+2.5rem)] lg:-ml-28 lg:w-[calc(100%+9rem)]"

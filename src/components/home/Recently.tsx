@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { CATEGORY_COLORS, CATEGORY_SHADOWS } from "@/components/blog/CategoryBadge";
+import {
+  CATEGORY_COLORS,
+  CATEGORY_SHADOWS,
+} from "@/components/blog/CategoryBadge";
 import { AccentRays } from "@/components/doodles/Doodles";
 import { SectionTitle } from "@/components/home/SectionTitle";
 import { CATEGORY_LABELS, articleImage } from "@/lib/categories";
@@ -12,7 +15,7 @@ export function Recently({ articles }: { articles: ArticleSummary[] }) {
   const [featured, ...rest] = articles;
 
   return (
-    <section aria-labelledby="recently-heading" className="mt-16">
+    <section aria-labelledby="recently-heading" className="mt-0">
       <SectionTitle
         id="recently-heading"
         title="Recently."

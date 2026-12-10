@@ -16,7 +16,7 @@ export function DoodleDivider({
         width={1276}
         height={579}
         sizes="160px"
-        className="absolute bottom-1.5 right-5 h-auto w-[120px] sm:w-[160px]"
+        className="absolute -bottom-10 right-5 h-auto w-[120px] sm:w-[160px]"
       />
     </div>
   );

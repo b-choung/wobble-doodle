@@ -22,7 +22,7 @@ export function MoreThanDoodles() {
   return (
     <section
       aria-labelledby="more-than-doodles-heading"
-      className="relative isolate mb-6 mt-24 flex flex-col gap-6 px-7 pb-36 pt-10 sm:px-11 md:pb-10 md:pr-48 lg:min-h-[180px] lg:flex-row lg:items-center lg:gap-8 lg:py-8"
+      className="relative isolate mb-10 mt-24 flex flex-col gap-6 px-7 pb-36 pt-10 sm:px-11 md:pb-10 md:pr-48 lg:min-h-[180px] lg:flex-row lg:items-center lg:gap-8 lg:py-8"
     >
       <CloudBackground />
 
@@ -38,7 +38,9 @@ export function MoreThanDoodles() {
           <AccentRays className="-right-5 -top-3 w-8 rotate-[30deg]" />
         </h2>
         <p className="mt-2 text-[15px] leading-relaxed">
-          이곳에 생각을 기록하고, 다른 곳에서는 무언가를 만들고 있어요.
+          이곳에 생각을 기록하고,
+          <br />
+          다른 곳에서는 무언가를 만들고 있어요.
         </p>
       </div>
 
@@ -77,7 +79,7 @@ export function MoreThanDoodles() {
         width={1276}
         height={579}
         sizes="180px"
-        className="pointer-events-none absolute -bottom-1 right-4 h-auto w-[170px] object-contain lg:w-[180px]"
+        className="pointer-events-none absolute -bottom-20 right-10 h-auto w-[170px] object-contain lg:w-[180px]"
       />
     </section>
   );

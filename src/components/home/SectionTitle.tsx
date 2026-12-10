@@ -23,7 +23,7 @@ export function SectionTitle({
           className="relative -rotate-1 font-display text-[34px] font-black tracking-[-0.03em] sm:text-4xl"
         >
           {rays && (
-            <AccentRays className="-left-5 -top-4 w-6 -rotate-[40deg] sm:-left-5 sm:-top-4 sm:w-8" />
+            <AccentRays className="-left-5 -top-4 w-12 -rotate-[40deg] sm:-left-7 sm:-top-6 sm:w-12" />
           )}
           {title}
         </h2>

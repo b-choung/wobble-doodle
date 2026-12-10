@@ -59,8 +59,8 @@ export function BlogListing({
         }
         image={{
           src: "/images/blog/blog-hero.png",
-          width: 573,
-          height: 282,
+          width: 1790,
+          height: 879,
           // The art has an opaque off-white backdrop. Multiply tints it toward Paper and keeps
           // the lavender cloud; the masked edges hide the rectangle's outline.
           className:

@@ -39,7 +39,7 @@ const TOPICS: Record<
 
 export function Topics() {
   return (
-    <section aria-labelledby="topics-heading" className="mt-20">
+    <section aria-labelledby="topics-heading" className="mt-30">
       <SectionTitle
         id="topics-heading"
         title="Topics."

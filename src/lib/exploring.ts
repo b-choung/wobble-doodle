@@ -1,6 +1,15 @@
 /** "Currently exploring..." list on the home page. Edit freely. */
 export const EXPLORING: { question: string; keyword: string }[] = [
-  { question: "AI에게 더 좋은 맥락을 전달하려면?", keyword: "Context Engineering" },
-  { question: "AI는 어떻게 비슷한 의미를 찾아낼까?", keyword: "RAG & Embeddings" },
-  { question: "LLM의 결과를 어떻게 신뢰할 수 있을까?", keyword: "Evaluation" },
+  {
+    question: "AI와 더 잘 일하기 위해 무엇을 알려줘야 할까?",
+    keyword: "Context Engineering",
+  },
+  {
+    question: "반복되는 일은 줄이고, 더 가치 있는 일에 집중할 수 없을까?",
+    keyword: "AI Transformation",
+  },
+  {
+    question: "내가 배운 것이 다른 사람의 배움으로 이어지려면?",
+    keyword: "Knowledge Sharing",
+  },
 ];
