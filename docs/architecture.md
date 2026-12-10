@@ -99,8 +99,10 @@ Potential routes:
 
 - `/` — homepage
 - `/blog` — article listing
+- `/blog/page/[page]` — later pages of the listing (page 1 stays at `/blog`)
 - `/blog/[slug]` — article detail
 - `/category/[category]` — category listing
+- `/category/[category]/page/[page]` — later pages of a category listing
 - `/about` — about page
 
 Adjust route names if a different URL structure is chosen. Keep URLs readable and stable.

@@ -70,6 +70,27 @@ export function WobblyLine({ className = "" }: { className?: string }) {
   return <Doodle name="wobbly-line" className={`aspect-[200/32] ${className}`} />;
 }
 
+// Eight gentle waves with slightly uneven crests, in wobbly-line's lavender.
+const LONG_WAVE = "M2 13 Q 40 4, 75 12 T 150 13 T 225 11 T 300 13 T 375 12 T 450 13 T 525 11 T 600 13 T 675 12 T 750 13 T 825 11 T 900 13 T 975 12 T 1050 13 T 1125 11 T 1198 12";
+
+/**
+ * Long squiggle that spans its box. wobbly-line.svg flattens when stretched this far,
+ * so this path repeats the wave instead; the stroke keeps its weight at any width.
+ */
+export function LongWave({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 1200 24"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className={`pointer-events-none absolute text-lavender ${className}`}
+      fill="none"
+    >
+      <path d={LONG_WAVE} stroke="currentColor" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
 /** Fills its positioned parent with a butter sheet of torn paper. */
 export function TornPaper() {
   return <Doodle name="torn-paper" className="inset-0 -z-10" />;

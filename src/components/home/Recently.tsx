@@ -1,21 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { CATEGORY_COLORS } from "@/components/blog/CategoryBadge";
+import { CATEGORY_COLORS, CATEGORY_SHADOWS } from "@/components/blog/CategoryBadge";
 import { AccentRays } from "@/components/doodles/Doodles";
 import { SectionTitle } from "@/components/home/SectionTitle";
-import { CATEGORY_LABELS, articleImage, type Category } from "@/lib/categories";
+import { CATEGORY_LABELS, articleImage } from "@/lib/categories";
 import type { ArticleSummary } from "@/lib/content";
 import { formatDate } from "@/lib/date";
-
-// The featured card's offset "paper" takes the article's category color.
-// Full class names so Tailwind can see them.
-const CARD_SHADOWS: Record<Category, string> = {
-  "wobble-lab": "shadow-[0_7px_0_var(--color-lavender)]",
-  "doodle-notes": "shadow-[0_7px_0_var(--color-butter)]",
-  playground: "shadow-[0_7px_0_var(--color-lime)]",
-  oops: "shadow-[0_7px_0_var(--color-peach)]",
-};
 
 export function Recently({ articles }: { articles: ArticleSummary[] }) {
   const [featured, ...rest] = articles;
@@ -44,7 +35,7 @@ export function Recently({ articles }: { articles: ArticleSummary[] }) {
       ) : (
         <div className="mt-7 grid gap-8 lg:grid-cols-[3fr_2fr] lg:gap-10">
           <article
-            className={`relative grid gap-5 rounded-[22px] border-2 border-muted bg-surface p-3 ${CARD_SHADOWS[featured.category]} transition hover:-translate-y-0.5 sm:grid-cols-[49%_1fr] sm:items-center`}
+            className={`relative grid gap-5 rounded-[22px] border-2 border-muted bg-surface p-3 ${CATEGORY_SHADOWS[featured.category]} transition hover:-translate-y-0.5 sm:grid-cols-[49%_1fr] sm:items-center`}
           >
             {/* Thumbnails are 4:3; h-auto keeps the file's own ratio, so nothing is cropped or letterboxed. */}
             <Image

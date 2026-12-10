@@ -137,7 +137,8 @@ The cloud bunny is the brand character. Use the provided raster assets as-is (`o
 | `public/images/home/hero-workspace.png`         | Home hero only                                              |
 | `public/images/home/topic-*.png`                | Home "Topics" category links only                           |
 | `public/images/home/exploring-binoculars.png`   | Home "Currently exploring" decoration                       |
-| `public/images/home/footer-peeking-bunny.png`   | Home "More than doodles" decoration                         |
+| `public/images/home/footer-peeking-bunny.png`   | Home "More than doodles" and the blog listing's end divider |
+| `public/images/blog/blog-hero.png`              | Blog listing hero only                                      |
 | `public/images/thumbnails/thumb-<category>.png` | Default article image when an article has no `coverImage`   |
 | `public/images/doodles/*.svg`                   | Hand-drawn decorations, used through `Doodles.tsx` only     |
 
@@ -153,7 +154,15 @@ Section order: Hero → Recently → Topics → Currently exploring → More tha
 - Topics have no card background or border; the illustration sits on Paper. All four titles share the Lavender brush underline; each category's color comes from the cloud in its illustration.
 - Currently exploring is a torn Butter paper sheet with a Lavender tape strip; More than doodles is a compact Lavender cloud banner. Below `md`, the banner uses round CSS bumps instead of the SVG, which would stretch on the tall stacked layout.
 - Headings may tilt by 1–3° (hero words, section titles); never rotate body text, dates or lists.
-- Doodles live in `src/components/doodles/Doodles.tsx` (cloud highlight, accent rays, curly arrow, brush underline, masking tape, wobbly line, torn paper, cloud, checkbox). Position them relative to the content they decorate.
+- Doodles live in `src/components/doodles/Doodles.tsx` (cloud highlight, accent rays, curly arrow, brush underline, masking tape, wobbly line, long wave, torn paper, cloud, checkbox). Position them relative to the content they decorate.
+
+### Blog listing
+
+`/blog` and every category page share one layout (`BlogListing`): hero → category filter → post grid → pagination → wave divider with the peeking bunny.
+
+- Filter pills sit left-aligned and wrap, and show each category's real post count. The active pill has a 2px Ink border, its category color (Butter for 전체) and small accent rays; the rest are Surface with a Line border.
+- Post cards use the featured-card language from the home page: Surface, Ink border, 22px radius, and a solid offset in the article's category color. The 4:3 thumbnail comes from `articleImage()`; the date sits at the bottom so cards in a row line up.
+- Six posts per page. The current page is a Butter circle; pagination hides when there is one page.
 
 ## 7. Component Direction
 
