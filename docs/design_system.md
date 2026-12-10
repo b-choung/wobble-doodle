@@ -137,8 +137,9 @@ The cloud bunny is the brand character. Use the provided raster assets as-is (`o
 | `public/images/home/hero-workspace.png`         | Home hero only                                              |
 | `public/images/home/topic-*.png`                | Home "Topics" category links only                           |
 | `public/images/home/exploring-binoculars.png`   | Home "Currently exploring" decoration                       |
-| `public/images/home/footer-peeking-bunny.png`   | Home "More than doodles" and the blog listing's end divider |
+| `public/images/home/footer-peeking-bunny.png`   | Home "More than doodles" and the listings' end divider      |
 | `public/images/blog/blog-hero.png`              | Blog listing hero only                                      |
+| `public/images/search/search-hero.png`          | Search hero only                                            |
 | `public/images/thumbnails/thumb-<category>.png` | Default article image when an article has no `coverImage`   |
 | `public/images/doodles/*.svg`                   | Hand-drawn decorations, used through `Doodles.tsx` only     |
 
@@ -158,11 +159,20 @@ Section order: Hero → Recently → Topics → Currently exploring → More tha
 
 ### Blog listing
 
-`/blog` and every category page share one layout (`BlogListing`): hero → category filter → post grid → pagination → wave divider with the peeking bunny.
+`/blog` and every category page share one layout (`BlogListing`): hero → category filter → post grid → pagination → wave divider with the peeking bunny. The hero (`PageHero`) and divider (`DoodleDivider`) live in `src/components/layout/` and are shared with Search.
 
 - Filter pills sit left-aligned and wrap, and show each category's real post count. The active pill has a 2px Ink border, its category color (Butter for 전체) and small accent rays; the rest are Surface with a Line border.
 - Post cards use the featured-card language from the home page: Surface, Ink border, 22px radius, and a solid offset in the article's category color. The 4:3 thumbnail comes from `articleImage()`; the date sits at the bottom so cards in a row line up.
 - Six posts per page. The current page is a Butter circle; pagination hides when there is one page.
+
+### Search
+
+`/search` uses the shared hero and divider: hero → search pill → result summary and sort → result list → wave divider.
+
+- The search field and the Butter 검색 button form one Ink-bordered pill; the button carries accent rays. Search runs on submit (Enter or the button), never mid-IME composition, and keeps `?q=` in the URL.
+- Every match shows on one page: no category filter, pagination or load more. Sort is newest or oldest by date only.
+- Results use `PostCard` in its `row` layout: thumbnail beside the text from `sm` up, no category badge, and the same category-colored offset as the blog cards.
+- With no query, show only a short prompt; with no matches, a short "Nothing found. Yet!" note. No suggested posts or popular terms.
 
 ## 7. Component Direction
 
