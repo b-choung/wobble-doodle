@@ -7,11 +7,11 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="py-16 text-center">
+    <section className="flex min-h-[60svh] flex-col items-center justify-center py-16 text-center">
       <p className="inline-block rotate-2 rounded-lg border border-ink bg-peach px-3 py-1 text-sm font-bold shadow-[3px_3px_0_var(--color-ink)]">
         404 · Oops!
       </p>
-      <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight">이 페이지는 아직 낙서도 안 됐어요</h1>
+      <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight break-keep">이 페이지는 아직 낙서도 안 됐어요</h1>
       <p className="mx-auto mt-4 max-w-md text-ink/80">
         주소가 바뀌었거나, 아직 세상에 나오지 않은 글일 수도 있어요.
       </p>
