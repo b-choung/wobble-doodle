@@ -71,6 +71,7 @@ Map these variables into the styling system used by the project. Avoid scatterin
 - English display and headings: Nunito
 - Korean body text: Pretendard
 - Code: JetBrains Mono
+- Handwritten accents: Caveat — short decorative English notes only, never body text
 
 Confirm font availability and licensing before bundling font files. Prefer optimized local or framework-supported font loading where appropriate.
 
@@ -126,6 +127,12 @@ Implementation guidance:
 - Use `aria-hidden="true"` for purely decorative elements.
 - Avoid large image assets when a small vector or CSS shape is sufficient.
 - Do not use doodles as substitutes for icons when clarity matters.
+
+### Illustration assets
+
+| Asset                                          | Where                              | Role                                                         |
+| ---------------------------------------------- | ---------------------------------- | ------------------------------------------------------------ |
+| `public/images/doodles/cloud-bunny-footer.png` | Home, "More than doodles" section  | Brand character linking the blog to GitHub and the portfolio |
 
 ## 7. Component Direction
 
