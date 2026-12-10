@@ -71,7 +71,7 @@ function parseArticle(file: string, raw: string, folder: Category): Article {
   }
   if (typeof data.published !== "boolean") errors.push(`"published" must be true or false`);
   if (data.coverImage !== undefined && !(isNonEmptyString(data.coverImage) && data.coverImage.startsWith("/"))) {
-    errors.push(`"coverImage" must be a root-relative path such as /images/posts/${slug}/cover.png`);
+    errors.push(`"coverImage" must be a root-relative path such as /images/posts/${folder}/${slug}/cover.png`);
   }
 
   if (errors.length > 0) {
