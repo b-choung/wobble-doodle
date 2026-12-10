@@ -10,6 +10,7 @@ tags:
   - AI Collaboration
   - Prompt Engineering
   - Toolkit
+coverImage: "/images/posts/playground/brand-toolkit/brand-toolkit.png"
 published: true
 ---
 

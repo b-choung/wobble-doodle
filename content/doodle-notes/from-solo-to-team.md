@@ -10,6 +10,7 @@ tags:
   - Knowledge Sharing
   - Documentation
   - Code Review
+coverImage: "/images/posts/doodle-notes/from-solo-to-team/from-solo-to-team.png"
 published: true
 ---
 

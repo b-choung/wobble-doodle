@@ -10,6 +10,7 @@ tags:
   - Data Analysis
   - Observability
   - REGROOVE
+coverImage: "/images/posts/wobble-lab/measuring-llm-job-posting-parser/measuring-llm-job-posting-parser.png"
 published: true
 ---
 

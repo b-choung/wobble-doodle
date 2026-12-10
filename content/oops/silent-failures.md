@@ -10,6 +10,7 @@ tags:
   - Data Validation
   - LLM
   - Retrospective
+coverImage: "/images/posts/oops/silent-failures/silent-failures.png"
 published: true
 ---
 

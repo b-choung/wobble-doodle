@@ -10,6 +10,7 @@ tags:
   - AI Collaboration
   - Portfolio
   - Technical Blogging
+coverImage: "/images/posts/playground/developer-branding/developer-branding.png"
 published: true
 ---
 
