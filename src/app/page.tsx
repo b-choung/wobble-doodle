@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleList } from "@/components/blog/ArticleList";
 import { CATEGORY_COLORS } from "@/components/blog/CategoryBadge";
+import { MoreThanDoodles } from "@/components/home/MoreThanDoodles";
 import {
   CATEGORIES,
   CATEGORY_DESCRIPTIONS,
@@ -155,6 +156,8 @@ export default function Home() {
           })}
         </ul>
       </section>
+
+      <MoreThanDoodles />
     </>
   );
 }
