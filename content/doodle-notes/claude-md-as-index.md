@@ -11,6 +11,7 @@ tags:
   - Context Engineering
   - Single Source of Truth
   - Developer Experience
+coverImage: "/images/posts/claude-md-as-index/featured-claude-docs.png"
 published: true
 ---
 

@@ -116,6 +116,7 @@ Suggested groups:
 - `blog/` — article cards, metadata, table of contents
 - `ui/` — buttons, badges, inputs, shared primitives
 - `doodles/` — decorative brand illustrations
+- `home/` — home page sections (Hero, Recently, Topics, Currently exploring, More than doodles)
 
 ### `src/lib`
 
@@ -127,6 +128,8 @@ Examples:
 - Article metadata validation
 - Slug and URL helpers
 - Search utilities
+- Category metadata, including `CATEGORY_THUMBNAILS` and `articleImage()`, which returns an article's `coverImage` or its category's default thumbnail
+- Small static content such as `exploring.ts` (the home page "Currently exploring" list)
 
 ### `src/types`
 
@@ -167,7 +170,7 @@ All fields except `updated` and `coverImage` are required in YAML frontmatter. `
 - Provide shared functions such as `getAllArticles()`, `getArticleBySlug(slug)`, `getArticlesByCategory(category)` and `getAllPublishedSlugs()`.
 - Filter to `published: true` before exposing content to any public route or client payload. Sort by `date` descending with a stable slug tie-breaker.
 - Use `generateStaticParams()` for published article routes and `generateMetadata()` for per-article SEO. Return `notFound()` for missing or unpublished slugs. Exclude drafts from lists, categories, search, feeds and sitemap.
-- Keep article assets in `public/images/<slug>/` and reference them by root-relative URLs. Public assets and public Git repositories are not private storage.
+- Keep article assets in `public/images/posts/<slug>/` and reference them by root-relative URLs. Public assets and public Git repositories are not private storage.
 - Do not introduce a database or CMS without a concrete requirement.
 
 #### GitHub and Vercel deployment

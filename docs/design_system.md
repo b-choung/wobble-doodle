@@ -130,9 +130,30 @@ Implementation guidance:
 
 ### Illustration assets
 
-| Asset                                          | Where                              | Role                                                         |
-| ---------------------------------------------- | ---------------------------------- | ------------------------------------------------------------ |
-| `public/images/doodles/cloud-bunny-footer.png` | Home, "More than doodles" section  | Brand character linking the blog to GitHub and the portfolio |
+The cloud bunny is the brand character. Use the provided raster assets as-is (`object-fit: contain`, original aspect ratio, empty `alt`); do not redraw or swap the character, and do not crop ears or props.
+
+| Asset                                           | Role                                                        |
+| ----------------------------------------------- | ----------------------------------------------------------- |
+| `public/images/home/hero-workspace.png`         | Home hero only                                              |
+| `public/images/home/topic-*.png`                | Home "Topics" category links only                           |
+| `public/images/home/exploring-binoculars.png`   | Home "Currently exploring" decoration                       |
+| `public/images/home/footer-peeking-bunny.png`   | Home "More than doodles" decoration                         |
+| `public/images/thumbnails/thumb-<category>.png` | Default article image when an article has no `coverImage`   |
+| `public/images/doodles/*.svg`                   | Hand-drawn decorations, used through `Doodles.tsx` only     |
+
+Keep each asset to its role; do not reuse topic art as thumbnails or the reverse. Show article images (4:3) at their own ratio: never letterbox them on a colored fill.
+
+The doodle SVGs carry their own colors and opacity; do not add CSS opacity on top. Stretch background shapes (cloud highlight, cloud banner, torn paper, brush underline) to the content box, and keep fixed shapes (accent rays, curly arrow, masking tape, wobbly line) at their original ratio.
+
+### Home page
+
+Section order: Hero → Recently → Topics → Currently exploring → More than doodles. Each section is its own component in `src/components/home/`.
+
+- Recently is asymmetric: the newest article as a featured card, the next three as a divided list. Never an equal card grid.
+- Topics have no card background or border; the illustration sits on Paper. All four titles share the Lavender brush underline; each category's color comes from the cloud in its illustration.
+- Currently exploring is a torn Butter paper sheet with a Lavender tape strip; More than doodles is a compact Lavender cloud banner. Below `md`, the banner uses round CSS bumps instead of the SVG, which would stretch on the tall stacked layout.
+- Headings may tilt by 1–3° (hero words, section titles); never rotate body text, dates or lists.
+- Doodles live in `src/components/doodles/Doodles.tsx` (cloud highlight, accent rays, curly arrow, brush underline, masking tape, wobbly line, torn paper, cloud, checkbox). Position them relative to the content they decorate.
 
 ## 7. Component Direction
 

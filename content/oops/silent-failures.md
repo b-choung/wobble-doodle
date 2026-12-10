@@ -93,7 +93,7 @@ LLM이 실제로 어떤 필드를 채웠는지 알려고, 파싱 기록 테이�
 
 코드는 잘 돌았고 페이지도 잘 떴다. 다만 내가 원한 모양이 아니었다.
 
-![work bottom current](/images/silent-failures/work-bottom-current.webp)
+![work bottom current](/images/posts/silent-failures/work-bottom-current.webp)
 
 **원인**
 
@@ -107,7 +107,7 @@ LLM이 실제로 어떤 필드를 채웠는지 알려고, 파싱 기록 테이�
 2. **배치는 관계로 설명하기**: 각 요소가 어디에 붙고 무엇이 더 중요한지, 배치 관계와 시각적 위계를 적었다
 3. **만든 뒤에는 눈으로 비교하기**: 구현이 끝나면 실제 브라우저에서 화면을 확인하고 시안과 비교하는 단계를 넣었다
 
-![work bottom redesign](/images/silent-failures/work-bottom-redesign.webp)
+![work bottom redesign](/images/posts/silent-failures/work-bottom-redesign.webp)
 
 **배운 것**
 
