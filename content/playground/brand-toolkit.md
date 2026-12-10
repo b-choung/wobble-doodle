@@ -10,6 +10,7 @@ tags:
   - AI Collaboration
   - Prompt Engineering
   - Toolkit
+coverImage: "/images/posts/playground/brand-toolkit/brand-toolkit.png"
 published: true
 ---
 
@@ -19,7 +20,7 @@ published: true
 
 이 블로그와 포트폴리오를 하나로 묶는 브랜드를 한 장의 스타일 시트로 정리했다. 어떻게 만들었는지는 앞선 글 '개발자인 나를 브랜딩한다는 것' 에 썼고, 이 글에서는 그 결과물만 가볍게 소개한다.
 
-![brand stylesheet](/images/posts/brand-toolkit/brand-style-sheet.webp)
+![brand stylesheet](/images/posts/playground/brand-toolkit/brand-style-sheet.webp)
 
 |             |                                                   |
 | ----------- | ------------------------------------------------- |
@@ -90,7 +91,7 @@ published: true
 
 ## 네 가지 카테고리
 
-![content categories](/images/posts/brand-toolkit/content-categories.webp)
+![content categories](/images/posts/playground/brand-toolkit/content-categories.webp)
 
 Wobble Doodle의 글은 기술이 아니라 행동으로 나뉜다. 카테고리마다 질문 하나와 포인트 색 하나가 있다.
 
@@ -108,7 +109,7 @@ Wobble Doodle의 글은 기술이 아니라 행동으로 나뉜다. 카테고리
 
 이 브랜드는 마스터 프롬프트 하나로도 정리돼 있다. 새 썸네일이나 다이어그램을 만들 때 AI에게 브랜드를 매번 다시 설명하지 않으려고 만든 문서다.
 
-**[📄 brand-master-prompt.md 전문 보기](/images/posts/brand-toolkit/brand-master-prompt.md)**
+**[📄 brand-master-prompt.md 전문 보기](/images/posts/playground/brand-toolkit/brand-master-prompt.md)**
 
 쓰는 법은 간단하다.
 

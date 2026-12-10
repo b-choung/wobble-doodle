@@ -10,6 +10,7 @@ tags:
   - AI Collaboration
   - Portfolio
   - Technical Blogging
+coverImage: "/images/posts/playground/developer-branding/developer-branding.png"
 published: true
 ---
 
@@ -129,7 +130,7 @@ AI는 시각적인 가능성을 탐색하고 구체화하는 역할을 맡았다
 4. **Coding Rules**: CLAUDE.md, 아키텍처
 5. **AI-assisted Implementation**: Visualize → Specify → Build → Review
 
-![Wobble Doodle intent to implement](/images/posts/developer-branding/intent-to-implementation.png)
+![Wobble Doodle intent to implement](/images/posts/playground/developer-branding/intent-to-implementation.png)
 
 구현도 한 번의 프롬프트로 끝나지 않았다. 원하는 결과를 AI와 함께 구체화하고, 디자인 시안을 만든 뒤, 구현에 필요한 프롬프트를 썼다. Claude Code로 구현한 결과를 다시 시안과 비교하고, 차이가 있으면 원인을 분석해 고쳤다. 이 과정에서 브랜딩 문서는 디자인 가이드를 넘어, **나와 AI가 같은 결과물을 바라보기 위한 공통의 기준**이 됐다.
 

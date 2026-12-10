@@ -142,7 +142,7 @@ The cloud bunny is the brand character. Use the provided raster assets as-is (`o
 | `public/images/decorations/search/search-hero.png`        | Search hero only                                          |
 | `public/images/decorations/about/*.png`                   | About page only (hero, section bunnies, category icons)   |
 | `public/images/decorations/about/banner.svg`              | Brand banner: README header and the About brand link      |
-| `public/images/thumbnails/thumb-<category>.png`           | Default article image when an article has no `coverImage` |
+| `public/images/posts/<category>/thumb-<category>.png`     | Default article image when an article has no `coverImage` |
 | `public/images/decorations/doodles/*.svg`                 | Hand-drawn decorations, used through `Doodles.tsx` only   |
 
 Keep each asset to its role; do not reuse topic art as thumbnails or the reverse. Show article images (4:3) at their own ratio: never letterbox them on a colored fill.
