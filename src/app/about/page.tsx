@@ -124,7 +124,7 @@ export default function AboutPage() {
             안녕하세요! 이곳은 만들고, 부수고, 끄적이는 작은 실험 노트입니다.
           </p>
           <a
-            href="/images/decorations/about/banner.svg"
+            href="/images/decorations/banner.png"
             target="_blank"
             rel="noopener noreferrer"
             className="relative mt-6 inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full border-[1.5px] border-ink bg-butter px-4 font-display text-sm sm:px-6 sm:text-[15px] font-extrabold transition motion-safe:hover:-translate-y-0.5"

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/images/decorations/about/banner.svg" alt="Wobble Doodle — Make. Break. Doodle." width="100%" />
+  <img src="public/images/decorations/banner.png" alt="Wobble Doodle — Make. Break. Doodle." width="100%" />
 </p>
 
 # Wobble Doodle
@@ -36,12 +36,12 @@ Wobble Doodle은 불완전한 시작과 자유로운 실험을 위한 공간입�
 
 ## Categories
 
-| Category            | Question                         | Keywords                      |
-| ------------------- | -------------------------------- | ----------------------------- |
-| 🧪 **Wobble Lab**   | 이렇게 하면 어떤 결과가 나올까?  | 기술 탐구 · 가설 검증 · 실험  |
-| 📝 **Doodle Notes** | 이건 어떻게 동작하는 걸까?       | 개념 이해 · 지식 정리 · 학습  |
-| 🛝 **Playground**   | 이런 게 있으면 재미있지 않을까?  | 아이디어 · 프로젝트 · 제작    |
-| 💥 **Oops!**        | 어라, 이게 왜 안 되지?           | 실패 · 문제 해결 · 회고       |
+| Category            | Question                        | Keywords                     |
+| ------------------- | ------------------------------- | ---------------------------- |
+| 🧪 **Wobble Lab**   | 이렇게 하면 어떤 결과가 나올까? | 기술 탐구 · 가설 검증 · 실험 |
+| 📝 **Doodle Notes** | 이건 어떻게 동작하는 걸까?      | 개념 이해 · 지식 정리 · 학습 |
+| 🛝 **Playground**   | 이런 게 있으면 재미있지 않을까? | 아이디어 · 프로젝트 · 제작   |
+| 💥 **Oops!**        | 어라, 이게 왜 안 되지?          | 실패 · 문제 해결 · 회고      |
 
 ## Tech Stack
 
