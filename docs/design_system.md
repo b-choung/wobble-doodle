@@ -132,17 +132,18 @@ Implementation guidance:
 
 The cloud bunny is the brand character. Use the provided raster assets as-is (`object-fit: contain`, original aspect ratio, empty `alt`); do not redraw or swap the character, and do not crop ears or props.
 
-| Asset                                           | Role                                                        |
-| ----------------------------------------------- | ----------------------------------------------------------- |
-| `public/images/home/hero-workspace.png`         | Home hero only                                              |
-| `public/images/home/topic-*.png`                | Home "Topics" category links only                           |
-| `public/images/home/exploring-binoculars.png`   | Home "Currently exploring" decoration                       |
-| `public/images/home/footer-peeking-bunny.png`   | Home "More than doodles" and the listings' end divider      |
-| `public/images/blog/blog-hero.png`              | Blog listing hero only                                      |
-| `public/images/search/search-hero.png`          | Search hero only                                            |
-| `public/images/about/*.png`                     | About page only (hero, section bunnies, category icons)     |
-| `public/images/thumbnails/thumb-<category>.png` | Default article image when an article has no `coverImage`   |
-| `public/images/doodles/*.svg`                   | Hand-drawn decorations, used through `Doodles.tsx` only     |
+| Asset                                                     | Role                                                      |
+| --------------------------------------------------------- | --------------------------------------------------------- |
+| `public/images/decorations/home/hero-workspace.png`       | Home hero only                                            |
+| `public/images/decorations/home/topic-*.png`              | Home "Topics" category links only                         |
+| `public/images/decorations/home/exploring-binoculars.png` | Home "Currently exploring" decoration                     |
+| `public/images/decorations/home/footer-peeking-bunny.png` | Home "More than doodles" and the listings' end divider    |
+| `public/images/decorations/blog/blog-hero.png`            | Blog listing hero only                                    |
+| `public/images/decorations/search/search-hero.png`        | Search hero only                                          |
+| `public/images/decorations/about/*.png`                   | About page only (hero, section bunnies, category icons)   |
+| `public/images/decorations/about/banner.svg`              | Brand banner: README header and the About brand link      |
+| `public/images/thumbnails/thumb-<category>.png`           | Default article image when an article has no `coverImage` |
+| `public/images/decorations/doodles/*.svg`                 | Hand-drawn decorations, used through `Doodles.tsx` only   |
 
 Keep each asset to its role; do not reuse topic art as thumbnails or the reverse. Show article images (4:3) at their own ratio: never letterbox them on a colored fill.
 
@@ -153,7 +154,7 @@ The doodle SVGs carry their own colors and opacity; do not add CSS opacity on to
 Section order: Hero → Recently → Topics → Currently exploring → More than doodles. Each section is its own component in `src/components/home/`.
 
 - Recently is asymmetric: the newest article as a featured card, the next three as a divided list. Never an equal card grid.
-- Recently is "the little archive", one file folder: a Surface body with an Ink border (CSS, no fixed height), a Butter front tab holding the H2, a pale Lavender back tab holding the note, and Lavender/Lime bookmarks peeking from behind (`public/images/home/folder-*.svg`, decorative). Every tab sits behind the body and stands on its top border (the border runs unbroken under the tabs); back to front: a short Butter back sheet (the same butter tab SVG, smaller), bookmarks, lavender tab, Butter front tab. The featured card takes a Butter offset; "더보기" is a plain text link underlined in Lavender on hover; rows have no borders, only Line dividers. Bookmarks show from `lg`, the lavender tab from `md` (below it the note moves into the body).
+- Recently is "the little archive", one file folder: a Surface body with an Ink border (CSS, no fixed height), a Butter front tab holding the H2, a pale Lavender back tab holding the note, and Lavender/Lime bookmarks peeking from behind (`public/images/decorations/home/folder-*.svg`, decorative). Every tab sits behind the body and stands on its top border (the border runs unbroken under the tabs); back to front: a short Butter back sheet (the same butter tab SVG, smaller), bookmarks, lavender tab, Butter front tab. The featured card takes a Butter offset; "더보기" is a plain text link underlined in Lavender on hover; rows have no borders, only Line dividers. Bookmarks show from `lg`, the lavender tab from `md` (below it the note moves into the body).
 - Topics have no card background or border; the illustration sits on Paper. All four titles share the Lavender brush underline; each category's color comes from the cloud in its illustration.
 - Currently exploring is a torn Butter paper sheet with a Lavender tape strip; More than doodles is a compact Lavender cloud banner. Below `md`, the banner uses round CSS bumps instead of the SVG, which would stretch on the tall stacked layout.
 - Headings may tilt by 1–3° (hero words, section titles); never rotate body text, dates or lists.

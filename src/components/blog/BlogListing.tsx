@@ -58,7 +58,7 @@ export function BlogListing({
           )
         }
         image={{
-          src: "/images/blog/blog-hero.png",
+          src: "/images/decorations/blog/blog-hero.png",
           width: 1790,
           height: 879,
           // The art has an opaque off-white backdrop. Multiply tints it toward Paper and keeps

@@ -32,7 +32,7 @@ export function CurrentlyExploring() {
             요즘 특히 궁금한 것들.
           </p>
           <Image
-            src="/images/home/exploring-binoculars.png"
+            src="/images/decorations/home/exploring-binoculars.png"
             alt=""
             width={250}
             height={134}

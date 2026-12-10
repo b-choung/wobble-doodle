@@ -11,7 +11,7 @@ export function DoodleDivider({
     <div aria-hidden="true" className="relative mt-14 h-24 sm:h-28">
       <LongWave color={color} className="inset-x-0 bottom-3 h-4 w-full" />
       <Image
-        src="/images/home/footer-peeking-bunny.png"
+        src="/images/decorations/home/footer-peeking-bunny.png"
         alt=""
         width={1276}
         height={579}

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 
-// Decorations drawn from the SVG assets in public/images/doodles/.
+// Decorations drawn from the SVG assets in public/images/decorations/doodles/.
 // Each renders as a CSS background on an empty aria-hidden span, so it stays out of
 // the accessibility tree and never blocks clicks. Position doodles relative to the
 // content they decorate, never to the page. Colors live inside the SVG files.
@@ -26,7 +26,7 @@ function Doodle({ name, className }: { name: DoodleName; className: string }) {
     <span
       aria-hidden="true"
       className={`pointer-events-none absolute bg-[length:100%_100%] bg-no-repeat ${className}`}
-      style={{ backgroundImage: `url(/images/doodles/${name}.svg)` }}
+      style={{ backgroundImage: `url(/images/decorations/doodles/${name}.svg)` }}
     />
   );
 }

@@ -74,7 +74,7 @@ export function MoreThanDoodles() {
       </ul>
 
       <Image
-        src="/images/home/footer-peeking-bunny.png"
+        src="/images/decorations/home/footer-peeking-bunny.png"
         alt=""
         width={1276}
         height={579}

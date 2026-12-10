@@ -45,7 +45,7 @@ export function Hero() {
       </div>
 
       <Image
-        src="/images/home/hero-workspace.png"
+        src="/images/decorations/home/hero-workspace.png"
         alt=""
         width={1536}
         height={1024}

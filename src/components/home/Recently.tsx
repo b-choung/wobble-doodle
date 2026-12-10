@@ -26,9 +26,9 @@ export function Recently({ articles }: { articles: ArticleSummary[] }) {
           {/* The tab SVGs leave their bottom edge open; -mb-1 tucks it under the body's top border. */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-4 left-0 -mb-1 aspect-[360/88] w-[150px] bg-[url(/images/home/folder-tab-butter.svg)] bg-contain bg-no-repeat sm:w-[190px]"
+            className="pointer-events-none absolute -bottom-4 left-0 -mb-1 aspect-[360/88] w-[150px] bg-[url(/images/decorations/home/folder-tab-butter.svg)] bg-contain bg-no-repeat sm:w-[190px]"
           />
-          <div className="relative z-[2] -mb-1 flex aspect-[360/88] w-[220px] items-center justify-center bg-[url(/images/home/folder-tab-butter.svg)] bg-contain bg-no-repeat pr-[8%] sm:w-[260px] lg:w-[280px]">
+          <div className="relative z-20 -mb-1 flex aspect-[360/88] w-[220px] items-center justify-center bg-[url(/images/decorations/home/folder-tab-butter.svg)] bg-contain bg-no-repeat pr-[8%] sm:w-[260px] lg:w-[280px]">
             <h2
               id="recently-heading"
               className="pt-1 font-display text-[33px] font-black leading-[1.15] tracking-[-0.03em] sm:text-[38px] lg:text-[42px]"
@@ -36,12 +36,12 @@ export function Recently({ articles }: { articles: ArticleSummary[] }) {
               Recently.
             </h2>
           </div>
-          <div className="relative z-[1] -mb-1 -ml-14 hidden aspect-[430/76] w-[290px] items-center justify-center bg-[url(/images/home/folder-tab-lavender.svg)] bg-contain bg-no-repeat pl-6 pr-[6%] md:flex lg:w-[320px]">
+          <div className="relative z-1 -mb-1 -ml-14 hidden aspect-[430/76] w-[290px] items-center justify-center bg-[url(/images/decorations/home/folder-tab-lavender.svg)] bg-contain bg-no-repeat pl-6 pr-[6%] md:flex lg:w-[320px]">
             <p className="text-[14px] font-medium text-ink">{NOTE}</p>
           </div>
           <span
             aria-hidden="true"
-            className="pointer-events-none relative -mb-1 ml-12 hidden aspect-[116/60] w-[96px] bg-[url(/images/home/folder-bookmarks.svg)] bg-contain bg-no-repeat lg:block"
+            className="pointer-events-none relative -mb-1 ml-12 hidden aspect-[116/60] w-[96px] bg-[url(/images/decorations/home/folder-bookmarks.svg)] bg-contain bg-no-repeat lg:block"
           />
         </div>
         <Link

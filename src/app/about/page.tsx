@@ -30,28 +30,28 @@ const CONTENTS: Record<
   "wobble-lab": {
     desc: "호기심에서 시작된 기술 탐구와 실험",
     keywords: ["기술 탐구", "가설 검증", "실험"],
-    icon: "/images/about/icon-lab.png",
+    icon: "/images/decorations/about/icon-lab.png",
     card: "border-lavender bg-lavender/15",
     tag: "bg-lavender/55",
   },
   "doodle-notes": {
     desc: "하나씩 쌓아가는 개발 지식과 학습 기록",
     keywords: ["개념 이해", "지식 정리", "학습"],
-    icon: "/images/about/icon-notes.png",
+    icon: "/images/decorations/about/icon-notes.png",
     card: "border-butter bg-butter/20",
     tag: "bg-butter/80",
   },
   playground: {
     desc: "엉뚱한 아이디어를 현실로 만드는 작은 프로젝트",
     keywords: ["아이디어", "프로젝트", "제작"],
-    icon: "/images/about/icon-playground.png",
+    icon: "/images/decorations/about/icon-playground.png",
     card: "border-lime bg-lime/15",
     tag: "bg-lime/60",
   },
   oops: {
     desc: "예상 밖의 결과와 실패에서 발견한 것들",
     keywords: ["실패", "문제 해결", "회고"],
-    icon: "/images/about/icon-oops.png",
+    icon: "/images/decorations/about/icon-oops.png",
     card: "border-peach bg-peach/15",
     tag: "bg-peach/55",
   },
@@ -125,7 +125,7 @@ export default function AboutPage() {
             안녕하세요! 이곳은 만들고, 부수고, 끄적이는 작은 실험 노트입니다.
           </p>
           <a
-            href="/banner.svg"
+            href="/images/decorations/about/banner.svg"
             target="_blank"
             rel="noopener noreferrer"
             className="relative mt-6 inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full border-[1.5px] border-ink bg-butter px-4 font-display text-sm sm:px-6 sm:text-[15px] font-extrabold transition motion-safe:hover:-translate-y-0.5"
@@ -136,7 +136,7 @@ export default function AboutPage() {
           </a>
         </div>
         <Art
-          src="/images/about/about-hero.png"
+          src="/images/decorations/about/about-hero.png"
           width={575}
           height={280}
           className="mx-auto w-full max-w-[575px]"
@@ -158,7 +158,7 @@ export default function AboutPage() {
             </div>
           </dl>
           <Art
-            src="/images/about/bunny-why.png"
+            src="/images/decorations/about/bunny-why.png"
             width={257}
             height={83}
             className="mt-6 w-[220px]"
@@ -198,7 +198,7 @@ export default function AboutPage() {
           </p>
         </div>
         <Art
-          src="/images/about/about-behind.png"
+          src="/images/decorations/about/about-behind.png"
           width={402}
           height={249}
           className="mx-auto w-full max-w-[425px]"
@@ -262,7 +262,7 @@ export default function AboutPage() {
         <div className="lg:pr-10">
           <Heading color="lavender">Stay Curious.</Heading>
           <Art
-            src="/images/about/bunny-rest.png"
+            src="/images/decorations/about/bunny-rest.png"
             width={281}
             height={98}
             className="mt-4 w-[220px]d w-full"
@@ -283,7 +283,7 @@ export default function AboutPage() {
           <Heading color="lime">Old Footstep</Heading>
           <div className="mt-6 flex items-center gap-3">
             <Art
-              src="/images/about/old-footstep.png"
+              src="/images/decorations/about/old-footstep.png"
               width={81}
               height={58}
               className="w-14 shrink-0"

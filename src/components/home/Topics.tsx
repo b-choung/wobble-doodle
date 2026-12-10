@@ -12,25 +12,25 @@ const TOPICS: Record<
   { image: string; width: number; height: number; note: string }
 > = {
   "wobble-lab": {
-    image: "/images/home/topic-explore.png",
+    image: "/images/decorations/home/topic-explore.png",
     width: 311,
     height: 203,
     note: "실험하고, 측정하고, 직접 확인한 이야기",
   },
   "doodle-notes": {
-    image: "/images/home/topic-learn.png",
+    image: "/images/decorations/home/topic-learn.png",
     width: 308,
     height: 204,
     note: "배우고 정리한 개발과 기술 이야기",
   },
   playground: {
-    image: "/images/home/topic-build.png",
+    image: "/images/decorations/home/topic-build.png",
     width: 313,
     height: 203,
     note: "만들고 적용해 본 작업과 도구들",
   },
   oops: {
-    image: "/images/home/topic-reflect.png",
+    image: "/images/decorations/home/topic-reflect.png",
     width: 313,
     height: 203,
     note: "예상대로 되지 않았던 시행착오와 회고",
