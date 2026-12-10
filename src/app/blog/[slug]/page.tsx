@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     description: article.description,
     alternates: { canonical: url },
     // openGraph replaces the inherited object (including the default image from
-    // src/app/opengraph-image.tsx), so siteName, locale and the fallback image are set here.
+    // src/app/opengraph-image.png), so siteName, locale and the fallback image are set here.
     openGraph: {
       type: "article",
       url,
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
       publishedTime: article.date,
       modifiedTime: article.updated,
       tags: article.tags,
-      images: [article.coverImage ?? "/opengraph-image"],
+      images: [article.coverImage ?? "/opengraph-image.png"],
     },
   };
 }
