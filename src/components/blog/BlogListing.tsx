@@ -90,7 +90,7 @@ function BlogHero({ category }: { category?: Category }) {
           {category && (
             <span className="sr-only"> {CATEGORY_LABELS[category]}</span>
           )}
-          <AccentRays className="-right-[0.45em] -top-[0.2em] w-[0.42em] rotate-12" />
+          <AccentRays className="-right-[0.45em] -top-[0.2em] w-[0.42em] rotate-[60deg]" />
         </h1>
         <p className="mt-6 text-[17px] leading-[1.7] break-keep sm:text-lg">
           {category ? (
