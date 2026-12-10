@@ -130,9 +130,62 @@ Implementation guidance:
 
 ### Illustration assets
 
-| Asset                                          | Where                              | Role                                                         |
-| ---------------------------------------------- | ---------------------------------- | ------------------------------------------------------------ |
-| `public/images/doodles/cloud-bunny-footer.png` | Home, "More than doodles" section  | Brand character linking the blog to GitHub and the portfolio |
+The cloud bunny is the brand character. Use the provided raster assets as-is (`object-fit: contain`, original aspect ratio, empty `alt`); do not redraw or swap the character, and do not crop ears or props.
+
+| Asset                                                     | Role                                                      |
+| --------------------------------------------------------- | --------------------------------------------------------- |
+| `public/images/decorations/home/hero-workspace.png`       | Home hero only                                            |
+| `public/images/decorations/home/topic-*.png`              | Home "Topics" category links only                         |
+| `public/images/decorations/home/exploring-binoculars.png` | Home "Currently exploring" decoration                     |
+| `public/images/decorations/home/footer-peeking-bunny.png` | Home "More than doodles" and the listings' end divider    |
+| `public/images/decorations/blog/blog-hero.png`            | Blog listing hero only                                    |
+| `public/images/decorations/search/search-hero.png`        | Search hero only                                          |
+| `public/images/decorations/about/*.png`                   | About page only (hero, section bunnies, category icons)   |
+| `public/images/decorations/about/banner.svg`              | Brand banner: README header and the About brand link      |
+| `public/images/thumbnails/thumb-<category>.png`           | Default article image when an article has no `coverImage` |
+| `public/images/decorations/doodles/*.svg`                 | Hand-drawn decorations, used through `Doodles.tsx` only   |
+
+Keep each asset to its role; do not reuse topic art as thumbnails or the reverse. Show article images (4:3) at their own ratio: never letterbox them on a colored fill.
+
+The doodle SVGs carry their own colors and opacity; do not add CSS opacity on top. Stretch background shapes (cloud highlight, cloud banner, torn paper, brush underline) to the content box, and keep fixed shapes (accent rays, curly arrow, masking tape, wobbly line) at their original ratio.
+
+### Home page
+
+Section order: Hero → Recently → Topics → Currently exploring → More than doodles. Each section is its own component in `src/components/home/`.
+
+- Recently is asymmetric: the newest article as a featured card, the next three as a divided list. Never an equal card grid.
+- Recently is "the little archive", one file folder: a Surface body with an Ink border (CSS, no fixed height), a Butter front tab holding the H2, a pale Lavender back tab holding the note, and Lavender/Lime bookmarks peeking from behind (`public/images/decorations/home/folder-*.svg`, decorative). Every tab sits behind the body and stands on its top border (the border runs unbroken under the tabs); back to front: a short Butter back sheet (the same butter tab SVG, smaller), bookmarks, lavender tab, Butter front tab. The featured card takes a Butter offset; "더보기" is a plain text link underlined in Lavender on hover; rows have no borders, only Line dividers. Bookmarks show from `lg`, the lavender tab from `md` (below it the note moves into the body).
+- Topics have no card background or border; the illustration sits on Paper. All four titles share the Lavender brush underline; each category's color comes from the cloud in its illustration.
+- Currently exploring is a torn Butter paper sheet with a Lavender tape strip; More than doodles is a compact Lavender cloud banner. Below `md`, the banner uses round CSS bumps instead of the SVG, which would stretch on the tall stacked layout.
+- Headings may tilt by 1–3° (hero words, section titles); never rotate body text, dates or lists.
+- Doodles live in `src/components/doodles/Doodles.tsx` (cloud highlight, accent rays, curly arrow, brush underline, masking tape, wobbly line, long wave, torn paper, cloud, checkbox). Position them relative to the content they decorate.
+- Cloud highlights come in lavender, butter, lime, peach and sky; the brush underline in lavender and butter; the long wave in lavender and lime. Each color variant is its own SVG file or prop, never a CSS tint on top.
+
+### Blog listing
+
+`/blog` and every category page share one layout (`BlogListing`): hero → category filter → post grid → pagination → wave divider with the peeking bunny. The hero (`PageHero`) and divider (`DoodleDivider`) live in `src/components/layout/` and are shared with Search.
+
+- Filter pills sit left-aligned and wrap, and show each category's real post count. The active pill has a 2px Ink border, its category color (Butter for 전체) and small accent rays; the rest are Surface with a Line border.
+- Post cards use the featured-card language from the home page: Surface, Ink border, 22px radius, and a solid offset in the article's category color. The 4:3 thumbnail comes from `articleImage()`; the date sits at the bottom so cards in a row line up.
+- Six posts per page. The current page is a Butter circle; pagination hides when there is one page.
+
+### Search
+
+`/search` uses the shared hero and divider: hero → search pill → result summary and sort → result list → wave divider.
+
+- The search field and the Butter 검색 button form one Ink-bordered pill; the button carries accent rays. Search runs on submit (Enter or the button), never mid-IME composition, and keeps `?q=` in the URL.
+- Every match shows on one page: no category filter, pagination or load more. Sort is newest or oldest by date only.
+- Results use `PostCard` in its `row` layout: thumbnail beside the text from `sm` up, no category badge, and the same category-colored offset as the blog cards.
+- With no query, show only a short prompt; with no matches, a short "Nothing found. Yet!" note. No suggested posts or popular terms.
+
+### About
+
+`/about` is an illustrated storybook: hero → Why Wobble Doodle? → Behind the Doodles → What's Inside? → Stay Curious. → Old Footstep with the closing quote → lime wave divider.
+
+- Each section has its own highlight color instead of repeating Lavender: hero Butter underline + Sky cloud, Why Peach, Behind Sky, What's Inside Butter, Stay Curious Lavender, Old Footstep Lime, closing quote Peach, divider Lime. Paper stays the page background.
+- Sky (`#D6EDF8`) is an About-only decorative color. It lives in `cloud-highlight-sky.svg` and the Wobble definition bar, not in the theme tokens.
+- Text sections alternate with illustrations. Why and Stay Curious split into a heading column and a text column with a Line divider from `lg` up; below that they stack.
+- What's Inside? cards use each category's brand color for the thin border, a light tint, the name pill, the keyword pills and the offset. The whole card links to the category listing; the keyword pills are labels, not controls.
 
 ## 7. Component Direction
 

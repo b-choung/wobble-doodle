@@ -54,3 +54,15 @@ export const CATEGORY_DESCRIPTIONS: Record<
 export function isCategory(value: unknown): value is Category {
   return (CATEGORIES as readonly unknown[]).includes(value);
 }
+
+/** Default article image per category, used when an article has no coverImage. */
+export const CATEGORY_THUMBNAILS: Record<Category, string> = {
+  "wobble-lab": "/images/thumbnails/thumb-wobble-lab.png",
+  "doodle-notes": "/images/thumbnails/thumb-doodle-notes.png",
+  playground: "/images/thumbnails/thumb-playground.png",
+  oops: "/images/thumbnails/thumb-oops.png",
+};
+
+export function articleImage(article: { coverImage?: string; category: Category }): string {
+  return article.coverImage ?? CATEGORY_THUMBNAILS[article.category];
+}

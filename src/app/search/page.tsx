@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { DoodleDivider } from "@/components/layout/DoodleDivider";
+import { PageHero } from "@/components/layout/PageHero";
 import { ArticleSearch } from "@/components/search/ArticleSearch";
 import { getAllArticles, type ArticleSummary } from "@/lib/content";
 
@@ -15,11 +17,23 @@ export default function SearchPage() {
 
   return (
     <>
-      <h1 className="font-display text-4xl font-extrabold tracking-tight">Search</h1>
+      <PageHero
+        eyebrow="Find something wobbly!"
+        title="Search."
+        description={
+          <>
+            코드, 실험, 도구, 그리고 배움의 기록 중
+            <br />
+            궁금한 이야기를 찾아보세요.
+          </>
+        }
+        image={{ src: "/images/decorations/search/search-hero.png", width: 1798, height: 875 }}
+      />
       {/* useSearchParams needs a Suspense boundary so the rest of the page can prerender. */}
-      <Suspense fallback={<p className="mt-6 text-sm text-ink/75">검색 준비 중…</p>}>
+      <Suspense fallback={<p className="mt-10 text-center text-muted">검색 준비 중…</p>}>
         <ArticleSearch articles={index} />
       </Suspense>
+      <DoodleDivider />
     </>
   );
 }

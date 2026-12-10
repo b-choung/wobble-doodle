@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Nunito } from "next/font/google";
+import { Caveat, JetBrains_Mono, Nunito } from "next/font/google";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const nunito = Nunito({
   variable: "--font-nunito",
+  subsets: ["latin"],
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
   subsets: ["latin"],
 });
 
@@ -37,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ko"
-      className={`${nunito.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${nunito.variable} ${caveat.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
         <a
@@ -53,12 +58,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           {children}
         </main>
-        <footer className="border-t border-ink/15">
-          <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-2 px-5 py-6 text-sm text-ink/75 sm:px-8">
-            <p className="font-display font-bold text-ink">
-              Make. Break. Doodle.
+        <footer className="border-t border-line">
+          <div className="mx-auto flex w-full max-w-5xl flex-col gap-2 px-5 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="font-display text-lg font-extrabold text-ink">
+                Wobble Doodle.
+              </span>
+              <span>A little wobbly, a lot curious.</span>
             </p>
-            <p>A little wobbly, a lot curious.</p>
+            <p>© 2026 BChoung. All rights reserved.</p>
           </div>
         </footer>
       </body>

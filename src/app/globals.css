@@ -35,6 +35,7 @@
   --font-sans: "Pretendard Variable", Pretendard, system-ui, sans-serif;
   --font-display: var(--font-nunito), "Pretendard Variable", Pretendard, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), cursive;
 }
 
 body {
