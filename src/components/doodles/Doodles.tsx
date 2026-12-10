@@ -8,9 +8,13 @@ import type { CSSProperties, ReactNode } from "react";
 type DoodleName =
   | "accent-rays"
   | "brush-underline"
+  | "brush-underline-butter"
   | "cloud-banner"
   | "cloud-highlight-butter"
   | "cloud-highlight-lavender"
+  | "cloud-highlight-lime"
+  | "cloud-highlight-peach"
+  | "cloud-highlight-sky"
   | "curly-arrow"
   | "masking-tape"
   | "torn-paper"
@@ -34,7 +38,8 @@ export function CloudHighlight({
   className = "",
 }: {
   children: ReactNode;
-  color: "lavender" | "butter";
+  /** Sky is an About-only decorative color, not a site token; it lives only in its SVG. */
+  color: "lavender" | "butter" | "lime" | "peach" | "sky";
   className?: string;
 }) {
   return (
@@ -55,9 +60,9 @@ export function CurlyArrow({ className = "" }: { className?: string }) {
   return <Doodle name="curly-arrow" className={`aspect-[100/65] ${className}`} />;
 }
 
-/** Lavender brush stroke. Stretches to the box its className gives it. */
-export function BrushUnderline({ className = "" }: { className?: string }) {
-  return <Doodle name="brush-underline" className={className} />;
+/** Lavender (or butter) brush stroke. Stretches to the box its className gives it. */
+export function BrushUnderline({ className = "", color = "lavender" }: { className?: string; color?: "lavender" | "butter" }) {
+  return <Doodle name={color === "butter" ? "brush-underline-butter" : "brush-underline"} className={className} />;
 }
 
 /** Strip of lavender masking tape. Size it with a w-* class. */
@@ -70,23 +75,23 @@ export function WobblyLine({ className = "" }: { className?: string }) {
   return <Doodle name="wobbly-line" className={`aspect-[200/32] ${className}`} />;
 }
 
-// Eight gentle waves with slightly uneven crests, in wobbly-line's lavender.
-const LONG_WAVE = "M2 13 Q 40 4, 75 12 T 150 13 T 225 11 T 300 13 T 375 12 T 450 13 T 525 11 T 600 13 T 675 12 T 750 13 T 825 11 T 900 13 T 975 12 T 1050 13 T 1125 11 T 1198 12";
+// Path from footer-wave.svg: fifteen even waves.
+const LONG_WAVE = "M 2 12 Q 34 -8 66 12 T 130 12 T 194 12 T 258 12 T 322 12 T 386 12 T 450 12 T 514 12 T 578 12 T 642 12 T 706 12 T 770 12 T 834 12 T 898 12 T 962 12";
 
 /**
- * Long squiggle that spans its box. wobbly-line.svg flattens when stretched this far,
- * so this path repeats the wave instead; the stroke keeps its weight at any width.
+ * Long squiggle that spans its box, drawn from footer-wave.svg. The path is inlined so the
+ * stroke can take currentColor (lavender or lime) and keep its weight at any width.
  */
-export function LongWave({ className = "" }: { className?: string }) {
+export function LongWave({ className = "", color = "lavender" }: { className?: string; color?: "lavender" | "lime" }) {
   return (
     <svg
-      viewBox="0 0 1200 24"
+      viewBox="0 0 964 26"
       preserveAspectRatio="none"
       aria-hidden="true"
-      className={`pointer-events-none absolute text-lavender ${className}`}
+      className={`pointer-events-none absolute ${color === "lime" ? "text-lime" : "text-lavender"} ${className}`}
       fill="none"
     >
-      <path d={LONG_WAVE} stroke="currentColor" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      <path d={LONG_WAVE} stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

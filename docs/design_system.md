@@ -140,6 +140,7 @@ The cloud bunny is the brand character. Use the provided raster assets as-is (`o
 | `public/images/home/footer-peeking-bunny.png`   | Home "More than doodles" and the listings' end divider      |
 | `public/images/blog/blog-hero.png`              | Blog listing hero only                                      |
 | `public/images/search/search-hero.png`          | Search hero only                                            |
+| `public/images/about/*.png`                     | About page only (hero, section bunnies, category icons)     |
 | `public/images/thumbnails/thumb-<category>.png` | Default article image when an article has no `coverImage`   |
 | `public/images/doodles/*.svg`                   | Hand-drawn decorations, used through `Doodles.tsx` only     |
 
@@ -156,6 +157,7 @@ Section order: Hero → Recently → Topics → Currently exploring → More tha
 - Currently exploring is a torn Butter paper sheet with a Lavender tape strip; More than doodles is a compact Lavender cloud banner. Below `md`, the banner uses round CSS bumps instead of the SVG, which would stretch on the tall stacked layout.
 - Headings may tilt by 1–3° (hero words, section titles); never rotate body text, dates or lists.
 - Doodles live in `src/components/doodles/Doodles.tsx` (cloud highlight, accent rays, curly arrow, brush underline, masking tape, wobbly line, long wave, torn paper, cloud, checkbox). Position them relative to the content they decorate.
+- Cloud highlights come in lavender, butter, lime, peach and sky; the brush underline in lavender and butter; the long wave in lavender and lime. Each color variant is its own SVG file or prop, never a CSS tint on top.
 
 ### Blog listing
 
@@ -173,6 +175,15 @@ Section order: Hero → Recently → Topics → Currently exploring → More tha
 - Every match shows on one page: no category filter, pagination or load more. Sort is newest or oldest by date only.
 - Results use `PostCard` in its `row` layout: thumbnail beside the text from `sm` up, no category badge, and the same category-colored offset as the blog cards.
 - With no query, show only a short prompt; with no matches, a short "Nothing found. Yet!" note. No suggested posts or popular terms.
+
+### About
+
+`/about` is an illustrated storybook: hero → Why Wobble Doodle? → Behind the Doodles → What's Inside? → Stay Curious. → Old Footstep with the closing quote → lime wave divider.
+
+- Each section has its own highlight color instead of repeating Lavender: hero Butter underline + Sky cloud, Why Peach, Behind Sky, What's Inside Butter, Stay Curious Lavender, Old Footstep Lime, closing quote Peach, divider Lime. Paper stays the page background.
+- Sky (`#D6EDF8`) is an About-only decorative color. It lives in `cloud-highlight-sky.svg` and the Wobble definition bar, not in the theme tokens.
+- Text sections alternate with illustrations. Why and Stay Curious split into a heading column and a text column with a Line divider from `lg` up; below that they stack.
+- What's Inside? cards use each category's brand color for the thin border, a light tint, the name pill, the keyword pills and the offset. The whole card links to the category listing; the keyword pills are labels, not controls.
 
 ## 7. Component Direction
 

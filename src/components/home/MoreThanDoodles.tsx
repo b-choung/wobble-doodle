@@ -74,8 +74,8 @@ export function MoreThanDoodles() {
       <Image
         src="/images/home/footer-peeking-bunny.png"
         alt=""
-        width={261}
-        height={152}
+        width={1276}
+        height={579}
         sizes="180px"
         className="pointer-events-none absolute -bottom-1 right-4 h-auto w-[170px] object-contain lg:w-[180px]"
       />
