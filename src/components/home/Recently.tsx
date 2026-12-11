@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { CATEGORY_COLORS } from "@/components/blog/CategoryBadge";
+import { CATEGORY_COLORS, CATEGORY_SHADOWS } from "@/components/blog/CategoryBadge";
 import { CATEGORY_LABELS, articleImage } from "@/lib/categories";
 import type { ArticleSummary } from "@/lib/content";
 import { formatDate } from "@/lib/date";
@@ -64,7 +64,7 @@ export function Recently({ articles }: { articles: ArticleSummary[] }) {
           </p>
         ) : (
           <div className="grid gap-7 lg:grid-cols-[57fr_43fr] lg:gap-8">
-            <article className="relative grid gap-5 rounded-[22px] border-[1.5px] border-ink bg-surface p-4 shadow-[0_6px_0_var(--color-butter)] transition duration-200 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-ink hover:shadow-[0_8px_0_var(--color-butter)] motion-safe:hover:-translate-y-0.5 sm:grid-cols-[47%_1fr] sm:items-center sm:p-5">
+            <article className={`relative grid gap-5 rounded-[22px] border-[1.5px] border-ink bg-surface p-4 ${CATEGORY_SHADOWS[featured.category]} transition duration-200 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-ink motion-safe:hover:-translate-y-0.5 sm:grid-cols-[47%_1fr] sm:items-center sm:p-5`}>
               {/* Thumbnails are 4:3; h-auto keeps the file's own ratio, so nothing is cropped. */}
               <Image
                 src={articleImage(featured)}
