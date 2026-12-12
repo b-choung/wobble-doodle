@@ -6,7 +6,7 @@ import { Recently } from "@/components/home/Recently";
 import { Topics } from "@/components/home/Topics";
 import { getAllArticles } from "@/lib/content";
 
-const LATEST_COUNT = 4;
+const LATEST_COUNT = 7;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
