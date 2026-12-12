@@ -80,15 +80,17 @@ const LONG_WAVE = "M 2 12 Q 34 -8 66 12 T 130 12 T 194 12 T 258 12 T 322 12 T 38
 
 /**
  * Long squiggle that spans its box, drawn from footer-wave.svg. The path is inlined so the
- * stroke can take currentColor (lavender or lime) and keep its weight at any width.
+ * stroke can take currentColor (lavender, lime or line) and keep its weight at any width.
  */
-export function LongWave({ className = "", color = "lavender" }: { className?: string; color?: "lavender" | "lime" }) {
+const LONG_WAVE_COLORS = { lavender: "text-lavender", lime: "text-lime", line: "text-line" } as const;
+
+export function LongWave({ className = "", color = "lavender" }: { className?: string; color?: keyof typeof LONG_WAVE_COLORS }) {
   return (
     <svg
       viewBox="0 0 964 26"
       preserveAspectRatio="none"
       aria-hidden="true"
-      className={`pointer-events-none absolute ${color === "lime" ? "text-lime" : "text-lavender"} ${className}`}
+      className={`pointer-events-none absolute ${LONG_WAVE_COLORS[color]} ${className}`}
       fill="none"
     >
       <path d={LONG_WAVE} stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
