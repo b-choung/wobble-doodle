@@ -186,6 +186,7 @@ Section order: Hero → Recently → Topics → Currently exploring → More tha
 - Series cards are the only cards here: Surface, 1.5px Ink border, 22px radius, a 3:2 top panel in the series color, then the name, its one-line description and the published post count. The whole card is one link; hover lifts it and underlines the name.
 - The card illustration is `public/images/series/<id>.png`, decorative (`alt=""`), contained in the color panel. When the file is missing the panel shows the color alone; the check runs at build time, so rebuild after adding one.
 - The series page has a Caveat "Series." eyebrow, the name in its color's cloud highlight, the description and the post count. Articles follow in `seriesOrder` as a numbered list split by Line rules and space, not cards: two-digit number, title link, description, date.
+- An article in a series shows, under its date and tags, the series name (a bold underlined link to `/series/<id>`) and "N편 중 M편", counted over published articles. After the body, a dashed rule and a `<nav>` hold the previous article on the left and the next on the right ("← 이전 글" / "다음 글 →" over the title), text only; the first and last articles show one side.
 
 ### About
 
