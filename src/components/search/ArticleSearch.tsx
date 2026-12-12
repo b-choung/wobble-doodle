@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import { ChevronDown, Search, X } from "lucide-react";
 import { PostCard } from "@/components/blog/PostCard";
-import { AccentRays, CloudHighlight } from "@/components/doodles/Doodles";
+import { CloudHighlight } from "@/components/doodles/Doodles";
 import type { ArticleSummary } from "@/lib/content";
 import { searchArticles } from "@/lib/search";
 
@@ -36,7 +36,7 @@ export function ArticleSearch({ articles }: { articles: ArticleSummary[] }) {
   }
 
   return (
-    <>
+    <div className="h-[calc(100dvh-720px)]">
       <form
         role="search"
         className="mx-auto mt-10 w-full md:w-[92%]"
@@ -90,7 +90,6 @@ export function ArticleSearch({ articles }: { articles: ArticleSummary[] }) {
             className="relative -my-0.5 -mr-0.5 h-14 w-[84px] shrink-0 rounded-full cursor-pointer border-2 border-ink bg-butter font-display text-[17px] font-extrabold focus-visible:outline-none! sm:h-16 sm:w-32 sm:text-lg"
           >
             검색
-            <AccentRays className="-right-4 -top-5 w-7 rotate-[60deg] sm:-right-5 sm:-top-6 sm:w-8" />
           </button>
         </div>
       </form>
@@ -166,6 +165,6 @@ export function ArticleSearch({ articles }: { articles: ArticleSummary[] }) {
           ))}
         </ul>
       )}
-    </>
+    </div>
   );
 }
