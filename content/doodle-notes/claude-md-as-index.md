@@ -15,8 +15,6 @@ coverImage: "/images/posts/doodle-notes/claude-md-as-index/featured-claude-docs.
 published: true
 ---
 
-# CLAUDE.md가 목차가 되기까지: docs 폴더로 규칙 나누기
-
 ## 파일 하나가 너무 길어졌다
 
 [CLAUDE.md 4개월](https://wobble-doodle.vercel.app/blog/claude-md-rules-as-failure-records) 글에서는 규칙이 문제를 겪을 때마다 하나씩 늘어난 과정을 썼다. REGROOVE의 CLAUDE.md에는 기술 스택, 상태 관리 원칙, 파싱 폴백 순서, 데이터 모델, 개발 순서, 테스트 범위, 환경변수가 한 파일에 다 들어 있었다.

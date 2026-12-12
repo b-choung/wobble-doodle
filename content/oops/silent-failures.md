@@ -14,8 +14,6 @@ coverImage: "/images/posts/oops/silent-failures/silent-failures.png"
 published: true
 ---
 
-# Oops! 에러 없이 틀린 것들
-
 ## 오류 메시지가 없는 실패
 
 Oops!는 예상대로 되지 않았던 순간을 기록하는 카테고리다. 첫 글로는 최근 한 달 동안 개인 프로젝트를 하며 넘어진 순간 네 개를 모았다.

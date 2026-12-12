@@ -14,8 +14,6 @@ coverImage: "/images/posts/playground/brand-toolkit/brand-toolkit.png"
 published: true
 ---
 
-# Wobble Doodle: Brand Toolkit
-
 ## 한 장으로 보는 Wobble Doodle
 
 이 블로그와 포트폴리오를 하나로 묶는 브랜드를 한 장의 스타일 시트로 정리했다. 어떻게 만들었는지는 앞선 글 '개발자인 나를 브랜딩한다는 것' 에 썼고, 이 글에서는 그 결과물만 가볍게 소개한다.

@@ -14,8 +14,6 @@ coverImage: "/images/posts/wobble-lab/measuring-llm-job-posting-parser/measuring
 published: true
 ---
 
-# LLM은 정말 일을 하고 있었을까: 채용 공고 파서를 측정해 본 기록
-
 구직 활동을 하며 직접 사용할 목적으로 칸반 보드 형식의 채용 공고 통합 트래커를 만들었다. 여러 채용 공고 사이트에서 지원한 내역을 한눈에 확인하는 게 목적이었다.
 
 [REGROOVE](<[https://regroove-navy.vercel.app](https://regroove-navy.vercel.app)>)
