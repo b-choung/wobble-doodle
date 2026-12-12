@@ -16,8 +16,6 @@ coverImage: "/images/posts/wobble-lab/claude-api-vs-amazon-bedrock/claude-api-vs
 published: true
 ---
 
-# Claude API와 Amazon Bedrock: 직접 호출해 본 기록
-
 ## 작성 메모 (게시 전에 지울 것)
 
 **카테고리**: Wobble Lab ("What if?"를 직접 해 본 글)

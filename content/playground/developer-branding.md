@@ -14,8 +14,6 @@ coverImage: "/images/posts/playground/developer-branding/developer-branding.png"
 published: true
 ---
 
-# 개발자인 나를 브랜딩한다는 것
-
 ## 깔끔했지만, 나는 없었다
 
 예전 포트폴리오는 Linear나 Vercel에서 볼 수 있는 Modern Grotesque 스타일이었다. 어두운 배경, 정제된 타이포그래피, 기술 스택과 프로젝트 중심의 구성. 깔끔하고 전문적인 인상을 주는 데 집중했고, 개발자 포트폴리오에 필요한 정보는 다 담겨 있었다.

@@ -14,8 +14,6 @@ coverImage: "/images/posts/doodle-notes/understanding-amazon-bedrock/understandi
 published: true
 ---
 
-# Amazon Bedrock 이해하기: 모델과 서비스 사이
-
 ## 왜 Bedrock을 공부했나
 
 REGROOVE에서 Claude API를 직접 불러 채용 공고를 파싱했다. API 키를 넣고, 요청을 보내고, 응답을 받는다. 모델을 직접 부르는 방법은 이것 하나뿐이라고 생각했다.

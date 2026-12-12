@@ -14,8 +14,6 @@ coverImage: "/images/posts/doodle-notes/from-solo-to-team/from-solo-to-team.png"
 published: true
 ---
 
-# 1인 프론트엔드에서 4인 팀으로: 머릿속 설계 꺼내기
-
 ## 설계가 내 머릿속에만 있었다
 
 나는 한 메타버스 서비스의 첫 프론트엔드 개발자였다. 라우팅을 어떻게 나눌지, 상태를 어디에 둘지, 공통 컴포넌트를 어떻게 쌓을지 혼자 정했고, 프로토타입부터 출시까지 그 구조 위에서 개발했다.

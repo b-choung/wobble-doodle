@@ -13,8 +13,6 @@ coverImage: "/images/posts/doodle-notes/claude-md-rules-as-failure-records/claud
 published: true
 ---
 
-# 규칙 문서는 실패의 기록이다: 프로젝트 세 개로 본 CLAUDE.md
-
 ## "스타일 맞춰 줘"를 매번 말하던 시절
 
 AI 코딩 도구로 프로젝트 세 개를 만들었다. 미니앱 모음인 MiniHub, 지인의 반복 업무를 덜어준 AUTO FILL, 채용 공고 트래커 REGROOVE다.
