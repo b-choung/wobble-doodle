@@ -49,7 +49,7 @@ export function CurrentlyExploring() {
             <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="break-keep text-[15px]">{question}</span>
               <span className="relative isolate font-hand text-[18px] font-bold leading-none">
-                {keyword}:
+                {keyword}
                 <BrushUnderline className="-inset-x-1 -bottom-0.5 -z-10 h-[0.5em]" />
               </span>
             </p>
