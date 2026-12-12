@@ -13,7 +13,9 @@ export const metadata: Metadata = {
 
 export default function SearchPage() {
   // Published articles only, without bodies, so the client payload stays small.
-  const index: ArticleSummary[] = getAllArticles().map(({ body, ...summary }) => summary);
+  const index: ArticleSummary[] = getAllArticles().map(
+    ({ body, ...summary }) => summary,
+  );
 
   return (
     <>
@@ -27,10 +29,16 @@ export default function SearchPage() {
             궁금한 이야기를 찾아보세요.
           </>
         }
-        image={{ src: "/images/decorations/search/search-hero.png", width: 1798, height: 875 }}
+        image={{
+          src: "/images/decorations/search/search-hero.png",
+          width: 1798,
+          height: 875,
+        }}
       />
       {/* useSearchParams needs a Suspense boundary so the rest of the page can prerender. */}
-      <Suspense fallback={<p className="mt-10 text-center text-muted">검색 준비 중…</p>}>
+      <Suspense
+        fallback={<p className="mt-10 text-center text-muted">검색 준비 중…</p>}
+      >
         <ArticleSearch articles={index} />
       </Suspense>
       <DoodleDivider />
