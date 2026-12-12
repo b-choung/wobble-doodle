@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CATEGORY_COLORS } from "@/components/blog/CategoryBadge";
-import { AccentRays, LongWave } from "@/components/doodles/Doodles";
+import { LongWave } from "@/components/doodles/Doodles";
 import { CATEGORY_LABELS, articleImage } from "@/lib/categories";
 import type { Category } from "@/lib/categories";
 import type { ArticleSummary } from "@/lib/content";
@@ -11,7 +11,9 @@ import { formatDate } from "@/lib/date";
 
 /** Exposes the category color as --accent for arbitrary values (offsets, underlines). */
 function accentStyle(category: Category): CSSProperties {
-  return { "--accent": `var(--color-${CATEGORY_COLORS[category].replace("bg-", "")})` } as CSSProperties;
+  return {
+    "--accent": `var(--color-${CATEGORY_COLORS[category].replace("bg-", "")})`,
+  } as CSSProperties;
 }
 
 const NOTE = "최근에 끄적인 따끈한 이야기들";
@@ -81,9 +83,6 @@ export function Recently({ articles }: { articles: ArticleSummary[] }) {
               />
               <div>
                 <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-muted">
-                  <span className="relative h-4 w-4 shrink-0">
-                    <AccentRays className="inset-0 w-4" />
-                  </span>
                   Latest doodle
                 </p>
                 <span
