@@ -197,6 +197,17 @@ Direct pushes to `main` trigger production builds; do not push to `main` without
 
 For how deployment works, see `docs/architecture.md`.
 
+### Adding an article to a series
+
+Series (id, name, one-line description, color) are defined in one place, `src/lib/series.ts`. To add an article to one, put two fields in its frontmatter:
+
+```md
+series: "bedrock"
+seriesOrder: 3
+```
+
+`seriesOrder` is the article's position in the series, starting at 1. Use the next free number; the build fails if two articles in the same series share one, drafts included. Joining a series does not move or rename the file, so the article's `/blog/<slug>` URL stays the same. To add a new series, add it to `src/lib/series.ts` first.
+
 ## 8. Code, Images, and References
 
 ### Code

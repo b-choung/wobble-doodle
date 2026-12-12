@@ -158,11 +158,13 @@ type ArticleMetadata = {
   tags: string[];
   published: boolean;
   coverImage?: string;
+  series?: SeriesId; // an id from SERIES in src/lib/series.ts
+  seriesOrder?: number; // position in the series, from 1
 };
 type Article = ArticleMetadata & { slug: string; body: string };
 ```
 
-All fields except `updated` and `coverImage` are required in YAML frontmatter. `slug` and `body` are derived, not frontmatter fields. Dates are quoted `YYYY-MM-DD` strings; `date` is the original publication date and `updated` must not precede it. Validate real calendar dates, non-empty titles/descriptions, tag types, explicit booleans, allowed categories, category-folder consistency and globally unique slugs. Fail the build with a clear filename-specific error for malformed content. Keep published slugs stable; use redirects if renamed.
+All fields except `updated`, `coverImage`, `series` and `seriesOrder` are required in YAML frontmatter. `slug` and `body` are derived, not frontmatter fields. Dates are quoted `YYYY-MM-DD` strings; `date` is the original publication date and `updated` must not precede it. Validate real calendar dates, non-empty titles/descriptions, tag types, explicit booleans, allowed categories, category-folder consistency and globally unique slugs. `series` and `seriesOrder` are set together or not at all: `series` must be an id defined in `src/lib/series.ts`, `seriesOrder` a positive whole number, and no two articles in one series (drafts included) may share a `seriesOrder`. Series membership never changes an article's slug or URL. Fail the build with a clear filename-specific error for malformed content. Keep published slugs stable; use redirects if renamed.
 
 ## 7. Markdown Content Pipeline
 

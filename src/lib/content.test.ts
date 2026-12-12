@@ -57,6 +57,10 @@ const invalidCases: [string, Record<string, string>, string, RegExp][] = [
   ["legacy field", { "wobble-lab/x.md": article({ draft: "true" }) }, "x", /unknown field "draft"/],
   ["bad filename", { "wobble-lab/Bad_Name.md": article({}) }, "Bad_Name", /filename/],
   ["relative coverImage", { "wobble-lab/x.md": article({ coverImage: '"cover.png"' }) }, "x", /"coverImage"/],
+  ["unknown series", { "wobble-lab/x.md": article({ series: '"nope"', seriesOrder: "1" }) }, "x", /"series" must be one of/],
+  ["series without order", { "wobble-lab/x.md": article({ series: '"bedrock"' }) }, "x", /set together/],
+  ["order without series", { "wobble-lab/x.md": article({ seriesOrder: "1" }) }, "x", /set together/],
+  ["non-integer seriesOrder", { "wobble-lab/x.md": article({ series: '"bedrock"', seriesOrder: '"1"' }) }, "x", /"seriesOrder"/],
 ];
 
 for (const [name, files, slug, message] of invalidCases) {
@@ -69,6 +73,26 @@ for (const [name, files, slug, message] of invalidCases) {
     });
   });
 }
+
+test("keeps series fields on series articles only", () => {
+  const dir = contentDir({
+    "wobble-lab/in.md": article({ series: '"bedrock"', seriesOrder: "2" }),
+    "wobble-lab/out.md": article({}),
+  });
+  const [inSeries, outside] = loadArticles(dir);
+  assert.equal(inSeries.series, "bedrock");
+  assert.equal(inSeries.seriesOrder, 2);
+  assert.equal("series" in outside, false);
+});
+
+test("rejects a seriesOrder used twice in one series, drafts included", () => {
+  const dir = contentDir({
+    "wobble-lab/a.md": article({ series: '"bedrock"', seriesOrder: "1" }),
+    "wobble-lab/b.md": article({ series: '"bedrock"', seriesOrder: "1", published: "false" }),
+    "wobble-lab/c.md": article({ series: '"regroove"', seriesOrder: "1" }),
+  });
+  assert.throws(() => loadArticles(dir), /Duplicate seriesOrder: "a" and "b" are both bedrock #1/);
+});
 
 test("rejects duplicate slugs across categories", () => {
   const dir = contentDir({

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { CATEGORIES, isCategory, type Category } from "./categories.ts";
+import { SERIES, isSeriesId, type SeriesId } from "./series.ts";
 
 export type ArticleMetadata = {
   title: string;
@@ -12,6 +13,8 @@ export type ArticleMetadata = {
   tags: string[];
   published: boolean;
   coverImage?: string;
+  series?: SeriesId;
+  seriesOrder?: number;
 };
 
 export type Article = ArticleMetadata & { slug: string; body: string };
@@ -31,6 +34,8 @@ const ALLOWED_FIELDS = new Set([
   "tags",
   "published",
   "coverImage",
+  "series",
+  "seriesOrder",
 ]);
 
 function isRealDate(value: unknown): value is string {
@@ -73,6 +78,14 @@ function parseArticle(file: string, raw: string, folder: Category): Article {
   if (data.coverImage !== undefined && !(isNonEmptyString(data.coverImage) && data.coverImage.startsWith("/"))) {
     errors.push(`"coverImage" must be a root-relative path such as /images/posts/${folder}/${slug}/cover.png`);
   }
+  if ((data.series === undefined) !== (data.seriesOrder === undefined)) {
+    errors.push(`"series" and "seriesOrder" must be set together`);
+  } else if (data.series !== undefined) {
+    if (!isSeriesId(data.series)) errors.push(`"series" must be one of: ${SERIES.map((s) => s.id).join(", ")}`);
+    if (!Number.isInteger(data.seriesOrder) || data.seriesOrder < 1) {
+      errors.push(`"seriesOrder" must be a positive whole number`);
+    }
+  }
 
   if (errors.length > 0) {
     throw new Error(`Invalid article ${file}:\n  - ${errors.join("\n  - ")}`);
@@ -89,6 +102,7 @@ function parseArticle(file: string, raw: string, folder: Category): Article {
     tags: data.tags,
     published: data.published,
     ...(data.coverImage !== undefined && { coverImage: data.coverImage }),
+    ...(data.series !== undefined && { series: data.series, seriesOrder: data.seriesOrder }),
   };
 }
 
@@ -125,6 +139,16 @@ export function loadArticles(contentDir: string = CONTENT_DIR): Article[] {
       );
     }
     seen.set(article.slug, article.category);
+  }
+
+  // Drafts count too, so publishing one later can never collide.
+  const seriesSlots = new Map<string, string>();
+  for (const article of articles) {
+    if (!article.series) continue;
+    const slot = `${article.series} #${article.seriesOrder}`;
+    const other = seriesSlots.get(slot);
+    if (other) throw new Error(`Duplicate seriesOrder: "${other}" and "${article.slug}" are both ${slot}`);
+    seriesSlots.set(slot, article.slug);
   }
 
   return articles.sort((a, b) =>

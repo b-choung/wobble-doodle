@@ -3,6 +3,8 @@ title: "LLM은 정말 일을 하고 있었을까: 채용 공고 파서를 측정
 description: "채용 공고 파서의 측정 지표를 재설계하고, 원티드 공고 20건을 분석해 LLM의 실제 기여도와 활용 범위를 검증한 기록."
 date: "2026-12-07"
 category: "wobble-lab"
+series: "regroove"
+seriesOrder: 1
 tags:
   - LLM
   - Claude Code

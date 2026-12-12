@@ -3,6 +3,8 @@ title: "Claude API와 Amazon Bedrock: 직접 호출해 본 기록"
 description: "같은 Claude 모델에 같은 요청을 보내면 어떤 결과가 나올까? REGROOVE의 채용 공고 파싱 요청을 두 플랫폼에서 총 30회 실행하며 추출 결과, 응답 시간, 구현 방식의 차이를 비교하고, 모델 접근 과정에서 겪은 시행착오를 기록합니다."
 date: "2026-12-12"
 category: "wobble-lab"
+series: "bedrock"
+seriesOrder: 2
 tags:
   - Amazon Bedrock
   - AWS

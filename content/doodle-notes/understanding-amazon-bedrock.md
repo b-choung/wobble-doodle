@@ -3,6 +3,8 @@ title: "Amazon Bedrock 이해하기: 모델과 서비스 사이"
 description: "Amazon Bedrock은 무엇이고, Claude API를 직접 호출하는 것과 무엇이 다를까? 모델 호출부터 RAG, Agents, Guardrails까지, AI 모델을 실제 서비스에 연결하는 방법을 공부하며 정리한 기록입니다."
 date: "2026-12-12"
 category: "doodle-notes"
+series: "bedrock"
+seriesOrder: 1
 tags:
   - Amazon Bedrock
   - AWS
