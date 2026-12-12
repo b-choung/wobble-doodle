@@ -1,7 +1,7 @@
 ---
 title: "Claude Code와 커밋 단위로 일하는 법"
 description: "규칙을 적어 두는 것만으로는 충분하지 않았다. 조사와 구현의 분리, 커밋 단위 검토, 테스트와 실제 결과의 검증을 통해 AI에게 구현을 맡기되 판단은 사람이 유지하는 협업 방식을 정리한다."
-date: "2026-12-14"
+date: "2026-12-13"
 category: "doodle-notes"
 tags:
   - Claude Code
