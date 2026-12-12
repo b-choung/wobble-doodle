@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { CATEGORIES } from "@/lib/categories";
 import { getAllArticles } from "@/lib/content";
+import { SERIES } from "@/lib/series";
 import { SITE_URL } from "@/lib/site";
 
 // getAllArticles() returns published articles only, so drafts never reach the sitemap.
@@ -11,6 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, lastModified: latest },
     { url: `${SITE_URL}/blog`, lastModified: latest },
+    { url: `${SITE_URL}/series` },
+    ...SERIES.map((series) => ({ url: `${SITE_URL}/series/${series.id}` })),
     { url: `${SITE_URL}/about` },
     ...CATEGORIES.map((category) => ({ url: `${SITE_URL}/category/${category}` })),
     ...articles.map((article) => ({

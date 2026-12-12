@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { loadArticles } from "./content.ts";
+import { seriesArticles } from "./series.ts";
 
 function article(fields: Record<string, string>): string {
   const base: Record<string, string> = {
@@ -104,4 +105,14 @@ test("rejects duplicate slugs across categories", () => {
 
 test("rejects unknown content folders", () => {
   assert.throws(() => loadArticles(contentDir({ "misc/x.md": article({}) })), /Unknown content folder/);
+});
+
+test("seriesArticles keeps one series in seriesOrder", () => {
+  const dir = contentDir({
+    "wobble-lab/second.md": article({ series: '"bedrock"', seriesOrder: "2", date: '"2026-01-01"' }),
+    "wobble-lab/first.md": article({ series: '"bedrock"', seriesOrder: "1", date: '"2026-02-01"' }),
+    "wobble-lab/other.md": article({ series: '"regroove"', seriesOrder: "1" }),
+    "wobble-lab/none.md": article({}),
+  });
+  assert.deepEqual(seriesArticles("bedrock", loadArticles(dir)).map((a) => a.slug), ["first", "second"]);
 });

@@ -179,6 +179,14 @@ Section order: Hero → Recently → Topics → Currently exploring → More tha
 - Results use `PostCard` in its `row` layout: thumbnail beside the text from `sm` up, no category badge, and the same category-colored offset as the blog cards.
 - With no query, show only a short prompt; with no matches, a short "Nothing found. Yet!" note. No suggested posts or popular terms.
 
+### Series
+
+`/series` lists every series as a card; `/series/[id]` is one series' reading list. Both end with the shared wave divider. Series colors are brand tokens only (Butter, Lime, Lavender), set per series in `src/lib/series.ts`.
+
+- Series cards are the only cards here: Surface, 1.5px Ink border, 22px radius, a 3:2 top panel in the series color, then the name, its one-line description and the published post count. The whole card is one link; hover lifts it and underlines the name.
+- The card illustration is `public/images/series/<id>.png`, decorative (`alt=""`), contained in the color panel. When the file is missing the panel shows the color alone; the check runs at build time, so rebuild after adding one.
+- The series page has a Caveat "Series." eyebrow, the name in its color's cloud highlight, the description and the post count. Articles follow in `seriesOrder` as a numbered list split by Line rules and space, not cards: two-digit number, title link, description, date.
+
 ### About
 
 `/about` is an illustrated storybook: hero → Why Wobble Doodle? → Behind the Doodles → What's Inside? → Stay Curious. → Old Footstep with the closing quote → lime wave divider.

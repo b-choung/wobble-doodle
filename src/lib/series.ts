@@ -26,3 +26,14 @@ export type SeriesId = Series["id"];
 export function isSeriesId(value: unknown): value is SeriesId {
   return SERIES.some((series) => series.id === value);
 }
+
+export function getSeries(id: string): Series | undefined {
+  return SERIES.find((series) => series.id === id);
+}
+
+/** A series' articles in seriesOrder. Pass published articles only (getAllArticles()). */
+export function seriesArticles<T extends { series?: SeriesId; seriesOrder?: number }>(id: SeriesId, articles: T[]): T[] {
+  return articles
+    .filter((article) => article.series === id)
+    .sort((a, b) => (a.seriesOrder ?? 0) - (b.seriesOrder ?? 0));
+}

@@ -103,6 +103,8 @@ Potential routes:
 - `/blog/[slug]` — article detail
 - `/category/[category]` — category listing
 - `/category/[category]/page/[page]` — later pages of a category listing
+- `/series` — reading series, one card each
+- `/series/[id]` — one series' published articles in `seriesOrder` (never under `/blog`, which belongs to article slugs)
 - `/about` — about page
 
 Adjust route names if a different URL structure is chosen. Keep URLs readable and stable.
