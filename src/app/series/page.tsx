@@ -5,10 +5,16 @@ import { ArrowRight, FileText } from "lucide-react";
 import { BrushUnderline, CloudHighlight } from "@/components/doodles/Doodles";
 import { DoodleDivider } from "@/components/layout/DoodleDivider";
 import { getAllArticles } from "@/lib/content";
-import { SERIES, SERIES_TINTS, seriesArticles, seriesImage } from "@/lib/series";
+import {
+  SERIES,
+  SERIES_TINTS,
+  seriesArticles,
+  seriesImage,
+} from "@/lib/series";
 import { SITE_NAME } from "@/lib/site";
 
-const DESCRIPTION = "하나의 주제를 조금 더 깊이, 여러 편의 글로 이어가는 시리즈입니다.";
+const DESCRIPTION =
+  "하나의 주제를 조금 더 깊이, 여러 편의 글로 이어가는 시리즈입니다.";
 
 export const metadata: Metadata = {
   title: "Series",
@@ -31,9 +37,11 @@ export default function SeriesIndexPage() {
 
   return (
     <>
-      <section className="grid items-center gap-8 md:grid-cols-[3fr_2fr] md:gap-6">
+      <section className="grid items-center gap-8 md:grid-cols-[auto_1fr] md:gap-0">
         <div>
-          <p className="text-xs font-bold tracking-[0.3em] text-ink/75">READING SERIES</p>
+          <p className="text-xs font-bold tracking-[0.3em] text-ink/75">
+            READING SERIES
+          </p>
           <h1 className="mt-4 font-display text-5xl font-black leading-[1.1] tracking-[-0.02em] sm:text-6xl">
             <span className="relative isolate inline-block">
               Reading series.
@@ -47,17 +55,21 @@ export default function SeriesIndexPage() {
           </p>
         </div>
         <Image
-          src="/images/decorations/series/series-notebooks.svg"
+          src="/images/decorations/series/series-hero.png"
           alt=""
-          width={320}
-          height={250}
+          width={1536}
+          height={1024}
           priority
-          className="mx-auto h-auto w-[240px] sm:w-[280px] md:mr-0 lg:w-[320px]"
+          sizes="(min-width: 1024px) 540px, 400px"
+          className="mx-auto h-auto w-full max-w-100 md:mr-0 lg:max-w-135"
         />
       </section>
 
       <section aria-labelledby="all-series" className="mt-16">
-        <h2 id="all-series" className="w-fit font-display text-3xl font-black sm:text-4xl">
+        <h2
+          id="all-series"
+          className="w-fit font-display text-3xl font-black sm:text-4xl"
+        >
           <CloudHighlight color="lime" className="-rotate-1">
             All series.
           </CloudHighlight>
@@ -86,7 +98,9 @@ export default function SeriesIndexPage() {
                   )}
                 </div>
                 <div className="min-w-0">
-                  <span className={`inline-block rounded-full px-2.5 py-0.5 text-[13px] font-bold ${tint.pill}`}>
+                  <span
+                    className={`inline-block rounded-full px-2.5 py-0.5 text-[13px] font-bold ${tint.pill}`}
+                  >
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="mt-2 font-display text-[22px] font-extrabold leading-[1.35] break-keep sm:text-[26px]">
@@ -134,10 +148,13 @@ export default function SeriesIndexPage() {
             className="h-auto w-28 shrink-0 sm:w-32"
           />
           <div>
-            <h2 className="font-display text-xl font-extrabold break-keep sm:text-2xl">새로운 시리즈도 준비 중이에요.</h2>
+            <h2 className="font-display text-xl font-extrabold break-keep sm:text-2xl">
+              새로운 시리즈도 준비 중이에요.
+            </h2>
             <p className="mt-2 text-[15px] leading-[1.7] text-ink/80 break-keep sm:text-base">
               지금은 이 주제들로 이야기를 이어가고 있어요.
-              <br className="hidden sm:block" /> 새로운 실험과 기록도 곧 추가될 예정이에요.
+              <br className="hidden sm:block" /> 새로운 실험과 기록도 곧 추가될
+              예정이에요.
             </p>
           </div>
         </div>
