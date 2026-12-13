@@ -6,7 +6,7 @@ import Link from "next/link";
 import { CloudHighlight } from "@/components/doodles/Doodles";
 import { DoodleDivider } from "@/components/layout/DoodleDivider";
 import { getAllArticles } from "@/lib/content";
-import { SERIES, seriesArticles, type Series } from "@/lib/series";
+import { SERIES, seriesArticles, type Series, type SeriesColor } from "@/lib/series";
 
 export const metadata: Metadata = {
   title: "Series",
@@ -14,16 +14,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/series" },
 };
 
-const SERIES_BG: Record<Series["color"], string> = {
+const SERIES_BG: Record<SeriesColor, string> = {
   butter: "bg-butter",
   lime: "bg-lime",
   lavender: "bg-lavender",
 };
 
-/** The illustration is optional: until public/images/series/<id>.png exists, the card shows its color only. */
-function seriesImage(id: string): string | undefined {
-  const file = path.join(process.cwd(), "public", "images", "series", `${id}.png`);
-  return fs.existsSync(/*turbopackIgnore: true*/ file) ? `/images/series/${id}.png` : undefined;
+/** The illustration is optional: while its file is missing, the panel shows the series color only. */
+function seriesImage(series: Series): string | undefined {
+  const file = path.join(process.cwd(), "public", series.image);
+  return fs.existsSync(/*turbopackIgnore: true*/ file) ? series.image : undefined;
 }
 
 export default function SeriesIndexPage() {
@@ -43,7 +43,7 @@ export default function SeriesIndexPage() {
       </header>
       <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {SERIES.map((series) => {
-          const image = seriesImage(series.id);
+          const image = seriesImage(series);
           const count = seriesArticles(series.id, articles).length;
           return (
             <li
@@ -71,7 +71,7 @@ export default function SeriesIndexPage() {
                     {series.name}
                   </Link>
                 </h2>
-                <p className="mt-2 text-[15px] leading-[1.6] text-muted break-keep">{series.description}</p>
+                <p className="mt-2 text-[15px] leading-[1.6] text-muted break-keep sm:whitespace-pre-line">{series.description}</p>
                 <p className="mt-auto pt-4 text-[13px] font-bold">{count} {count === 1 ? "story" : "stories"}</p>
               </div>
             </li>

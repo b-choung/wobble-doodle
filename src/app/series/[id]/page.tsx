@@ -5,7 +5,7 @@ import { CloudHighlight } from "@/components/doodles/Doodles";
 import { DoodleDivider } from "@/components/layout/DoodleDivider";
 import { getAllArticles } from "@/lib/content";
 import { formatDate } from "@/lib/date";
-import { SERIES, getSeries, seriesArticles } from "@/lib/series";
+import { SERIES, getSeries, seriesArticles, seriesSummary } from "@/lib/series";
 
 export function generateStaticParams() {
   return SERIES.map((series) => ({ id: series.id }));
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/series/[id]">): P
   if (!series) return {};
   return {
     title: series.name,
-    description: series.description,
+    description: seriesSummary(series),
     alternates: { canonical: `/series/${series.id}` },
   };
 }
@@ -36,7 +36,7 @@ export default async function SeriesPage({ params }: PageProps<"/series/[id]">) 
             {series.name}
           </CloudHighlight>
         </h1>
-        <p className="mt-6 text-[17px] leading-[1.7] break-keep sm:text-lg">{series.description}</p>
+        <p className="mt-6 text-[17px] leading-[1.7] break-keep sm:text-lg sm:whitespace-pre-line">{series.description}</p>
         <p className="mt-2 text-sm text-muted">
           {articles.length} {articles.length === 1 ? "story" : "stories"}
         </p>

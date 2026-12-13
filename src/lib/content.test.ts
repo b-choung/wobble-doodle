@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { loadArticles } from "./content.ts";
-import { seriesArticles } from "./series.ts";
+import { SERIES, seriesArticles, seriesSummary } from "./series.ts";
 
 function article(fields: Record<string, string>): string {
   const base: Record<string, string> = {
@@ -115,4 +115,9 @@ test("seriesArticles keeps one series in seriesOrder", () => {
     "wobble-lab/none.md": article({}),
   });
   assert.deepEqual(seriesArticles("bedrock", loadArticles(dir)).map((a) => a.slug), ["first", "second"]);
+});
+
+test("seriesSummary puts a multi-line description on one line", () => {
+  assert.equal(seriesSummary({ ...SERIES[0], description: "첫 줄,\n둘째 줄." }), "첫 줄, 둘째 줄.");
+  for (const series of SERIES) assert.doesNotMatch(seriesSummary(series), /\n/);
 });

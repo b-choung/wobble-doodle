@@ -199,7 +199,7 @@ For how deployment works, see `docs/architecture.md`.
 
 ### Adding an article to a series
 
-Series (id, name, one-line description, color) are defined in one place, `src/lib/series.ts`. To add an article to one, put two fields in its frontmatter:
+Series (id, name, description, color, illustration) are defined in one place, `src/lib/series.ts`. To add an article to one, put two fields in its frontmatter:
 
 ```md
 series: "bedrock"
