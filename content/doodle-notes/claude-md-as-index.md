@@ -3,6 +3,8 @@ title: "CLAUDE.md가 목차가 되기까지: docs 폴더로 규칙 나누기"
 description: "하나의 CLAUDE.md에 쌓이던 규칙을 역할별 문서로 분리한 과정을 기록합니다. 문서별 책임 정의, 중복 규칙 관리, 프로젝트별 문서 구조 설계를 통해 AI와 협업하기 위한 문서 체계를 만들어가는 이야기입니다."
 date: "2026-12-11"
 category: "doodle-notes"
+series: "ai-work"
+seriesOrder: 2
 tags:
   - Claude Code
   - CLAUDE.md

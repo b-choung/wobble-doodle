@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { loadArticles } from "./content.ts";
+import { SERIES, seriesArticles, seriesLastUpdated, seriesNumber, seriesSummary } from "./series.ts";
 
 function article(fields: Record<string, string>): string {
   const base: Record<string, string> = {
@@ -57,6 +58,10 @@ const invalidCases: [string, Record<string, string>, string, RegExp][] = [
   ["legacy field", { "wobble-lab/x.md": article({ draft: "true" }) }, "x", /unknown field "draft"/],
   ["bad filename", { "wobble-lab/Bad_Name.md": article({}) }, "Bad_Name", /filename/],
   ["relative coverImage", { "wobble-lab/x.md": article({ coverImage: '"cover.png"' }) }, "x", /"coverImage"/],
+  ["unknown series", { "wobble-lab/x.md": article({ series: '"nope"', seriesOrder: "1" }) }, "x", /"series" must be one of/],
+  ["series without order", { "wobble-lab/x.md": article({ series: '"bedrock"' }) }, "x", /set together/],
+  ["order without series", { "wobble-lab/x.md": article({ seriesOrder: "1" }) }, "x", /set together/],
+  ["non-integer seriesOrder", { "wobble-lab/x.md": article({ series: '"bedrock"', seriesOrder: '"1"' }) }, "x", /"seriesOrder"/],
 ];
 
 for (const [name, files, slug, message] of invalidCases) {
@@ -70,6 +75,26 @@ for (const [name, files, slug, message] of invalidCases) {
   });
 }
 
+test("keeps series fields on series articles only", () => {
+  const dir = contentDir({
+    "wobble-lab/in.md": article({ series: '"bedrock"', seriesOrder: "2" }),
+    "wobble-lab/out.md": article({}),
+  });
+  const [inSeries, outside] = loadArticles(dir);
+  assert.equal(inSeries.series, "bedrock");
+  assert.equal(inSeries.seriesOrder, 2);
+  assert.equal("series" in outside, false);
+});
+
+test("rejects a seriesOrder used twice in one series, drafts included", () => {
+  const dir = contentDir({
+    "wobble-lab/a.md": article({ series: '"bedrock"', seriesOrder: "1" }),
+    "wobble-lab/b.md": article({ series: '"bedrock"', seriesOrder: "1", published: "false" }),
+    "wobble-lab/c.md": article({ series: '"regroove"', seriesOrder: "1" }),
+  });
+  assert.throws(() => loadArticles(dir), /Duplicate seriesOrder: "a" and "b" are both bedrock #1/);
+});
+
 test("rejects duplicate slugs across categories", () => {
   const dir = contentDir({
     "wobble-lab/same.md": article({}),
@@ -80,4 +105,35 @@ test("rejects duplicate slugs across categories", () => {
 
 test("rejects unknown content folders", () => {
   assert.throws(() => loadArticles(contentDir({ "misc/x.md": article({}) })), /Unknown content folder/);
+});
+
+test("seriesArticles keeps one series in seriesOrder", () => {
+  const dir = contentDir({
+    "wobble-lab/second.md": article({ series: '"bedrock"', seriesOrder: "2", date: '"2026-01-01"' }),
+    "wobble-lab/first.md": article({ series: '"bedrock"', seriesOrder: "1", date: '"2026-02-01"' }),
+    "wobble-lab/other.md": article({ series: '"regroove"', seriesOrder: "1" }),
+    "wobble-lab/none.md": article({}),
+  });
+  assert.deepEqual(seriesArticles("bedrock", loadArticles(dir)).map((a) => a.slug), ["first", "second"]);
+});
+
+test("seriesSummary puts a multi-line description on one line", () => {
+  assert.equal(seriesSummary({ ...SERIES[0], description: "첫 줄,\n둘째 줄." }), "첫 줄, 둘째 줄.");
+  for (const series of SERIES) assert.doesNotMatch(seriesSummary(series), /\n/);
+});
+
+test("seriesLastUpdated takes the newest updated-or-date", () => {
+  assert.equal(seriesLastUpdated([]), undefined);
+  assert.equal(
+    seriesLastUpdated([
+      { date: "2026-03-01" },
+      { date: "2026-01-01", updated: "2026-04-02" },
+      { date: "2026-04-01" },
+    ]),
+    "2026-04-02",
+  );
+});
+
+test("seriesNumber is the two-digit place in SERIES", () => {
+  assert.deepEqual(SERIES.map((series) => seriesNumber(series.id)), ["01", "02", "03"]);
 });

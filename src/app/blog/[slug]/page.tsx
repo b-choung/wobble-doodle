@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CategoryBadge } from "@/components/blog/CategoryBadge";
 import { Markdown } from "@/components/blog/Markdown";
-import { getAllPublishedSlugs, getArticleBySlug, type Article } from "@/lib/content";
+import { getAllArticles, getAllPublishedSlugs, getArticleBySlug, type Article } from "@/lib/content";
 import { formatDate } from "@/lib/date";
+import { getSeries, seriesArticles } from "@/lib/series";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -52,9 +54,19 @@ function jsonLd(article: Article): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
+/** The article's place in its series, counted over published articles only. */
+function seriesPlace(article: Article) {
+  const series = article.series && getSeries(article.series);
+  if (!series) return undefined;
+  const articles = seriesArticles(series.id, getAllArticles());
+  const index = articles.findIndex((a) => a.slug === article.slug);
+  return { series, total: articles.length, number: index + 1, prev: articles[index - 1], next: articles[index + 1] };
+}
+
 export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">) {
   const article = getArticleBySlug((await params).slug);
   if (!article) notFound();
+  const place = seriesPlace(article);
 
   return (
     <article>
@@ -76,9 +88,43 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
             <span key={tag}>#{tag}</span>
           ))}
         </div>
+        {place && (
+          <p className="mt-3 text-sm">
+            <Link href={`/series/${place.series.id}`} className="font-bold underline decoration-2 underline-offset-4">
+              {place.series.name}
+            </Link>
+            <span className="text-ink/75">
+              {" "}
+              · {place.total}편 중 {place.number}편
+            </span>
+          </p>
+        )}
       </header>
       <hr className="my-8 max-w-[68ch] border-t-2 border-dashed border-ink/20" />
       <Markdown>{article.body}</Markdown>
+      {place && (place.prev || place.next) && (
+        <nav
+          aria-label={`${place.series.name} 시리즈의 다른 글`}
+          className="mt-16 grid max-w-[68ch] gap-6 border-t-2 border-dashed border-ink/20 pt-8 sm:grid-cols-2"
+        >
+          {place.prev && (
+            <Link href={`/blog/${place.prev.slug}`} className="group block">
+              <span className="block text-sm text-muted">← 이전 글</span>
+              <span className="mt-1 block font-display font-extrabold leading-[1.4] break-keep underline-offset-4 group-hover:underline">
+                {place.prev.title}
+              </span>
+            </Link>
+          )}
+          {place.next && (
+            <Link href={`/blog/${place.next.slug}`} className="group block sm:col-start-2 sm:text-right">
+              <span className="block text-sm text-muted">다음 글 →</span>
+              <span className="mt-1 block font-display font-extrabold leading-[1.4] break-keep underline-offset-4 group-hover:underline">
+                {place.next.title}
+              </span>
+            </Link>
+          )}
+        </nav>
+      )}
     </article>
   );
 }

@@ -3,6 +3,7 @@ import { CurrentlyExploring } from "@/components/home/CurrentlyExploring";
 import { Hero } from "@/components/home/Hero";
 import { MoreThanDoodles } from "@/components/home/MoreThanDoodles";
 import { Recently } from "@/components/home/Recently";
+import { StartHere } from "@/components/home/StartHere";
 import { Topics } from "@/components/home/Topics";
 import { getAllArticles } from "@/lib/content";
 
@@ -18,6 +19,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <StartHere />
       <Recently articles={latest} />
       <Topics />
       <CurrentlyExploring />

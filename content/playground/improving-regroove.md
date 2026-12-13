@@ -3,6 +3,8 @@ title: "내가 만든 도구를, 내가 쓰는 방식으로: REGROOVE 개선기"
 description: "내가 쓰지 않는 기능을 고치는 대신, 실제 사용 방식에 맞춰 REGROOVE를 다시 설계했다. 채용 공고 파싱 구조 개선부터 자동화의 경계, 데이터 검증, 사용자 경험까지, 직접 만든 도구를 다시 들여다본 기록."
 date: "2026-12-13"
 category: "playground"
+series: "regroove"
+seriesOrder: 2
 tags:
   - REGROOVE
   - Product Thinking
