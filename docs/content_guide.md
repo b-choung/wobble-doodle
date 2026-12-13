@@ -208,6 +208,10 @@ seriesOrder: 3
 
 `seriesOrder` is the article's position in the series, starting at 1. Use the next free number; the build fails if two articles in the same series share one, drafts included. Joining a series does not move or rename the file, so the article's `/blog/<slug>` URL stays the same. To add a new series, add it to `src/lib/series.ts` first.
 
+### Home page Start here
+
+The home page's Start here section is set in `src/lib/start-here.ts`. `EDITORS_PICKS` lists three articles by slug, in display order, each with a one-line reason shown instead of its description; picks are chosen by hand, never by date. `START_HERE_SERIES` lists the series ids shown, in order, so new series do not appear there automatically. The build fails if a pick's slug is missing or the article is a draft.
+
 ## 8. Code, Images, and References
 
 ### Code
