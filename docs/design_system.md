@@ -140,6 +140,8 @@ The cloud bunny is the brand character. Use the provided raster assets as-is (`o
 | `public/images/decorations/home/footer-peeking-bunny.png` | Home "More than doodles" and the listings' end divider    |
 | `public/images/decorations/blog/blog-hero.png`            | Blog listing hero only                                    |
 | `public/images/decorations/search/search-hero.png`        | Search hero only                                          |
+| `public/images/decorations/series/series-*.webp`          | Series illustrations: the series index rows only          |
+| `public/images/decorations/series/*.svg`                  | Series index only (hero notebooks, closing note books, blob, squiggle) |
 | `public/images/decorations/about/*.png`                   | About page only (hero, section bunnies, category icons)   |
 | `src/app/opengraph-image.png`                             | Default share image (Open Graph and Twitter), 1200×630    |
 | `public/images/decorations/banner.png`                    | Brand banner: README header and the About brand link      |
@@ -181,10 +183,12 @@ Section order: Hero → Recently → Topics → Currently exploring → More tha
 
 ### Series
 
-`/series` lists every series as a card; `/series/[id]` is one series' reading list. Both end with the shared wave divider. Series colors are brand tokens only (Butter, Lime, Lavender), set per series in `src/lib/series.ts`.
+`/series` is the series index: hero → All series. → the "new series" note → the shared wave divider with the peeking bunny. `/series/[id]` is one series' reading list and ends with the same divider. Series colors are brand tokens only (Butter, Lime, Lavender), set per series in `src/lib/series.ts`, which is also the only place series are listed; adding one there adds a row.
 
-- Series cards are the only cards here: Surface, 1.5px Ink border, 22px radius, a 3:2 top panel in the series color, then the name, its one-line description and the published post count. The whole card is one link; hover lifts it and underlines the name.
-- The card illustration is the series' `image` in `src/lib/series.ts` (currently `public/images/decorations/series/series-*.webp`), decorative (`alt=""`), contained in the color panel. When the file is missing the panel shows the color alone; the check runs at build time, so rebuild after adding one.
+- Hero: a small letter-spaced "READING SERIES" eyebrow, the H1 "Reading series." on a Lavender `BrushUnderline`, a two-line intro, and `series-notebooks.svg` on the right from `md` (stacked below on phones, never wider than 320px). No AccentRays or sparkles; the bunny appears only in the closing divider.
+- "All series." takes the Lime cloud highlight. Series are a numbered vertical list split by Line rules, not cards: no border, shadow or background on the row. Each row is the illustration in a rounded panel tinted with the series color (about 27-30% of the row), then a two-digit number pill, the H3 name, the description (its line break shows from `sm`), and a file icon with the published post count ("N stories"), then an arrow in a tinted circle. The name's link covers the whole row; focus outlines the row; on hover the panel lifts 2px and the arrow slides 4px (motion-safe only). Below `sm` the panel shrinks to a 96px square and the arrow circle hides.
+- The illustration is the series' `image` in `src/lib/series.ts` (currently `public/images/decorations/series/series-*.webp`), decorative (`alt=""`). When the file is missing the panel shows the tint alone; the check runs at build time, so rebuild after adding one.
+- The closing note sits on `series-butter-blob.svg` (stretched to the note) with `series-books.svg` on the left, an H2 and two lines on the right, and `lavender-squiggle.svg` at the bottom right. No border and no button; its copy never states how many series there are.
 - The series page has a Caveat "Series." eyebrow, the name in its color's cloud highlight, the description and the post count. Articles follow in `seriesOrder` as a numbered list split by Line rules and space, not cards: two-digit number, title link, description, date.
 - An article in a series shows, under its date and tags, the series name (a bold underlined link to `/series/<id>`) and "N편 중 M편", counted over published articles. After the body, a dashed rule and a `<nav>` hold the previous article on the left and the next on the right ("← 이전 글" / "다음 글 →" over the title), text only; the first and last articles show one side.
 
