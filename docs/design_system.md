@@ -141,7 +141,8 @@ The cloud bunny is the brand character. Use the provided raster assets as-is (`o
 | `public/images/decorations/blog/blog-hero.png`            | Blog listing hero only                                    |
 | `public/images/decorations/search/search-hero.png`        | Search hero only                                          |
 | `public/images/decorations/series/series-*.webp`          | Series illustrations: series index rows, series page hero and More series cards, home Start here covers |
-| `public/images/decorations/series/*.svg`                  | Series index (hero notebooks, closing note books, blob, squiggle); the blob and squiggle also on the home Start here |
+| `public/images/decorations/series/*.svg`                  | Series index (closing note books, blob, squiggle); the blob and squiggle also on the home Start here |
+| `public/images/decorations/series/series-hero.png`        | Series index hero illustration |
 | `public/images/decorations/about/*.png`                   | About page only (hero, section bunnies, category icons)   |
 | `src/app/opengraph-image.png`                             | Default share image (Open Graph and Twitter), 1200×630    |
 | `public/images/decorations/banner.png`                    | Brand banner: README header and the About brand link      |
@@ -189,7 +190,7 @@ Section order: Hero → Start here → Recently → Topics → Currently explori
 
 `/series` is the series index: hero → All series. → the "new series" note → the shared wave divider with the peeking bunny. `/series/[id]` is one series' reading list and ends with the same divider. Series colors are brand tokens only (Butter, Lime, Lavender), set per series in `src/lib/series.ts`, which is also the only place series are listed; adding one there adds a row.
 
-- Hero: a small letter-spaced "READING SERIES" eyebrow, the H1 "Reading series." on a Lavender `BrushUnderline`, a two-line intro, and `series-notebooks.svg` on the right from `md` (stacked below on phones, never wider than 320px). No AccentRays or sparkles; the bunny appears only in the closing divider.
+- Hero: a small letter-spaced "READING SERIES" eyebrow, the H1 "Reading series." on a Lavender `BrushUnderline`, a two-line intro, and `series-hero.png` on the right from `md`, at most 400px wide (540px from `lg`; stacked below on phones). No AccentRays or sparkles; the bunny appears only in the closing divider.
 - "All series." takes the Lime cloud highlight. Series are a numbered vertical list split by Line rules, not cards: no border, shadow or background on the row. Each row is the illustration in a rounded panel tinted with the series color (about 27-30% of the row), then a two-digit number pill, the H3 name, the description (its line break shows from `sm`), and a file icon with the published post count ("N stories"), then an arrow in a tinted circle. The name's link covers the whole row; focus outlines the row; on hover the panel lifts 2px and the arrow slides 4px (motion-safe only). Below `sm` the panel shrinks to a 96px square and the arrow circle hides.
 - The illustration is the series' `image` in `src/lib/series.ts` (currently `public/images/decorations/series/series-*.webp`), decorative (`alt=""`). When the file is missing the panel shows the tint alone; the check runs at build time, so rebuild after adding one.
 - The closing note sits on `series-butter-blob.svg` (stretched to the note) with `series-books.svg` on the left, an H2 and two lines on the right, and `lavender-squiggle.svg` at the bottom right. No border and no button; its copy never states how many series there are.
