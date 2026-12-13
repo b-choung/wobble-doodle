@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { loadArticles } from "./content.ts";
-import { SERIES, seriesArticles, seriesSummary } from "./series.ts";
+import { SERIES, seriesArticles, seriesLastUpdated, seriesNumber, seriesSummary } from "./series.ts";
 
 function article(fields: Record<string, string>): string {
   const base: Record<string, string> = {
@@ -120,4 +120,20 @@ test("seriesArticles keeps one series in seriesOrder", () => {
 test("seriesSummary puts a multi-line description on one line", () => {
   assert.equal(seriesSummary({ ...SERIES[0], description: "첫 줄,\n둘째 줄." }), "첫 줄, 둘째 줄.");
   for (const series of SERIES) assert.doesNotMatch(seriesSummary(series), /\n/);
+});
+
+test("seriesLastUpdated takes the newest updated-or-date", () => {
+  assert.equal(seriesLastUpdated([]), undefined);
+  assert.equal(
+    seriesLastUpdated([
+      { date: "2026-03-01" },
+      { date: "2026-01-01", updated: "2026-04-02" },
+      { date: "2026-04-01" },
+    ]),
+    "2026-04-02",
+  );
+});
+
+test("seriesNumber is the two-digit place in SERIES", () => {
+  assert.deepEqual(SERIES.map((series) => seriesNumber(series.id)), ["01", "02", "03"]);
 });

@@ -6,6 +6,7 @@ import { DoodleDivider } from "@/components/layout/DoodleDivider";
 import { getAllArticles } from "@/lib/content";
 import { formatDate } from "@/lib/date";
 import { SERIES, getSeries, seriesArticles, seriesSummary } from "@/lib/series";
+import { SITE_NAME } from "@/lib/site";
 
 export function generateStaticParams() {
   return SERIES.map((series) => ({ id: series.id }));
@@ -14,10 +15,21 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/series/[id]">): Promise<Metadata> {
   const series = getSeries((await params).id);
   if (!series) return {};
+  const description = seriesSummary(series);
   return {
     title: series.name,
-    description: seriesSummary(series),
+    description,
     alternates: { canonical: `/series/${series.id}` },
+    // openGraph replaces the inherited object, so siteName, locale and the image are repeated here.
+    openGraph: {
+      type: "website",
+      url: `/series/${series.id}`,
+      title: series.name,
+      description,
+      siteName: SITE_NAME,
+      locale: "ko_KR",
+      images: ["/opengraph-image.png"],
+    },
   };
 }
 

@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,7 +5,7 @@ import { ArrowRight, FileText } from "lucide-react";
 import { BrushUnderline, CloudHighlight } from "@/components/doodles/Doodles";
 import { DoodleDivider } from "@/components/layout/DoodleDivider";
 import { getAllArticles } from "@/lib/content";
-import { SERIES, seriesArticles, type Series, type SeriesColor } from "@/lib/series";
+import { SERIES, SERIES_TINTS, seriesArticles, seriesImage } from "@/lib/series";
 import { SITE_NAME } from "@/lib/site";
 
 const DESCRIPTION = "하나의 주제를 조금 더 깊이, 여러 편의 글로 이어가는 시리즈입니다.";
@@ -27,19 +25,6 @@ export const metadata: Metadata = {
     images: ["/opengraph-image.png"],
   },
 };
-
-// Pale tints of each series color: the illustration panel, the number pill and the arrow circle.
-const TINTS: Record<SeriesColor, { panel: string; pill: string; circle: string }> = {
-  lavender: { panel: "bg-lavender/35", pill: "bg-lavender/60", circle: "bg-lavender/50" },
-  lime: { panel: "bg-lime/35", pill: "bg-lime/60", circle: "bg-lime/50" },
-  butter: { panel: "bg-butter/45", pill: "bg-butter/80", circle: "bg-butter/70" },
-};
-
-/** The illustration is optional: while its file is missing, the panel shows the series tint only. */
-function seriesImage(series: Series): string | undefined {
-  const file = path.join(process.cwd(), "public", series.image);
-  return fs.existsSync(/*turbopackIgnore: true*/ file) ? series.image : undefined;
-}
 
 export default function SeriesIndexPage() {
   const articles = getAllArticles();
@@ -79,7 +64,7 @@ export default function SeriesIndexPage() {
         </h2>
         <ol className="mt-8 divide-y divide-line">
           {SERIES.map((series, index) => {
-            const tint = TINTS[series.color];
+            const tint = SERIES_TINTS[series.color];
             const image = seriesImage(series);
             const count = seriesArticles(series.id, articles).length;
             return (
