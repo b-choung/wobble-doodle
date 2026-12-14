@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { BlogListing } from "@/components/blog/BlogListing";
 import { getAllArticles } from "@/lib/content";
 import { pageCount } from "@/lib/pagination";
+import { FEED_TYPES } from "@/lib/site";
 
 // Page 1 is /blog itself; this route serves pages 2 and up.
 // cacheComponents needs at least one param, so with a single page "2" is built and renders as 404.
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/page/[page]"
   const { page } = await params;
   return {
     title: `Blog · ${page}페이지`,
-    alternates: { canonical: `/blog/page/${page}` },
+    alternates: { canonical: `/blog/page/${page}`, types: FEED_TYPES },
   };
 }
 

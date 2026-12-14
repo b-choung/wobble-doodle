@@ -6,11 +6,12 @@ import { Recently } from "@/components/home/Recently";
 import { StartHere } from "@/components/home/StartHere";
 import { Topics } from "@/components/home/Topics";
 import { getAllArticles } from "@/lib/content";
+import { FEED_TYPES } from "@/lib/site";
 
 const LATEST_COUNT = 7;
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", types: FEED_TYPES },
 };
 
 export default function Home() {

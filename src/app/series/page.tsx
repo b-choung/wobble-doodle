@@ -11,7 +11,7 @@ import {
   seriesArticles,
   seriesImage,
 } from "@/lib/series";
-import { SITE_NAME } from "@/lib/site";
+import { FEED_TYPES, SITE_NAME } from "@/lib/site";
 
 const DESCRIPTION =
   "하나의 주제를 조금 더 깊이, 여러 편의 글로 이어가는 시리즈입니다.";
@@ -19,7 +19,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: "Series",
   description: DESCRIPTION,
-  alternates: { canonical: "/series" },
+  alternates: { canonical: "/series", types: FEED_TYPES },
   // openGraph replaces the inherited object, so siteName, locale and the image are repeated here.
   openGraph: {
     type: "website",
