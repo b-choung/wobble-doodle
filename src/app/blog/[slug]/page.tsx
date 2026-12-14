@@ -6,7 +6,7 @@ import { Markdown } from "@/components/blog/Markdown";
 import { getAllArticles, getAllPublishedSlugs, getArticleBySlug, type Article } from "@/lib/content";
 import { formatDate } from "@/lib/date";
 import { getSeries, seriesArticles } from "@/lib/series";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { FEED_TYPES, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   return getAllPublishedSlugs().map((slug) => ({ slug }));
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   return {
     title: article.title,
     description: article.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: FEED_TYPES },
     // openGraph replaces the inherited object (including the default image from
     // src/app/opengraph-image.png), so siteName, locale and the fallback image are set here.
     openGraph: {

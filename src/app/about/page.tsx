@@ -13,12 +13,13 @@ import {
 } from "@/components/doodles/Doodles";
 import { DoodleDivider } from "@/components/layout/DoodleDivider";
 import { CATEGORIES, CATEGORY_LABELS, type Category } from "@/lib/categories";
+import { FEED_TYPES } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
   description:
     "Wobble Doodle은 코드, AI, 그리고 호기심 가득한 실험을 위한 놀이터입니다.",
-  alternates: { canonical: "/about" },
+  alternates: { canonical: "/about", types: FEED_TYPES },
 };
 
 // Labels and slugs come from lib/categories; only the About wording and art live here.

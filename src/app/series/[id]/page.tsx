@@ -17,7 +17,7 @@ import {
   seriesNumber,
   seriesSummary,
 } from "@/lib/series";
-import { SITE_NAME } from "@/lib/site";
+import { FEED_TYPES, SITE_NAME } from "@/lib/site";
 
 export function generateStaticParams() {
   return SERIES.map((series) => ({ id: series.id }));
@@ -32,7 +32,7 @@ export async function generateMetadata({
   return {
     title: series.name,
     description,
-    alternates: { canonical: `/series/${series.id}` },
+    alternates: { canonical: `/series/${series.id}`, types: FEED_TYPES },
     // openGraph replaces the inherited object, so siteName, locale and the image are repeated here.
     openGraph: {
       type: "website",

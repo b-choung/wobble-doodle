@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Caveat, JetBrains_Mono, Nunito } from "next/font/google";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { FEED_TYPES, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const nunito = Nunito({
@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     google: "87eF-OQLcdjQHrfwcKJ41fUFe7kS0koHQRWLyjY11qM",
   },
   twitter: { card: "summary_large_image" },
+  alternates: { types: FEED_TYPES },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

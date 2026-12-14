@@ -8,3 +8,9 @@ export const SITE_URL =
 
 export const SITE_NAME = "Wobble Doodle";
 export const SITE_DESCRIPTION = "A playful playground for code, AI, and curious experiments.";
+
+// RSS autodiscovery link. Next.js merges metadata one level deep, so a page that sets its own
+// `alternates` (e.g. a canonical) drops the layout's; such pages repeat `types: FEED_TYPES`.
+export const FEED_TYPES = {
+  "application/rss+xml": [{ url: "/feed.xml", title: `${SITE_NAME} RSS Feed` }],
+};

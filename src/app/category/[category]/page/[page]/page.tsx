@@ -4,6 +4,7 @@ import { BlogListing } from "@/components/blog/BlogListing";
 import { CATEGORIES, CATEGORY_LABELS, isCategory } from "@/lib/categories";
 import { getArticlesByCategory } from "@/lib/content";
 import { pageCount } from "@/lib/pagination";
+import { FEED_TYPES } from "@/lib/site";
 
 // Page 1 is /category/<category> itself; this route serves pages 2 and up.
 // cacheComponents needs at least one param; with no second page anywhere, a placeholder renders as 404.
@@ -22,7 +23,7 @@ export async function generateMetadata({
   if (!isCategory(category)) return {};
   return {
     title: `${CATEGORY_LABELS[category]} · ${page}페이지`,
-    alternates: { canonical: `/category/${category}/page/${page}` },
+    alternates: { canonical: `/category/${category}/page/${page}`, types: FEED_TYPES },
   };
 }
 

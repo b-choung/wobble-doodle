@@ -4,11 +4,12 @@ import { DoodleDivider } from "@/components/layout/DoodleDivider";
 import { PageHero } from "@/components/layout/PageHero";
 import { ArticleSearch } from "@/components/search/ArticleSearch";
 import { getAllArticles, type ArticleSummary } from "@/lib/content";
+import { FEED_TYPES } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Search",
   description: "Wobble Doodle의 글을 제목, 설명, 태그, 카테고리로 찾아보세요.",
-  alternates: { canonical: "/search" },
+  alternates: { canonical: "/search", types: FEED_TYPES },
 };
 
 export default function SearchPage() {
