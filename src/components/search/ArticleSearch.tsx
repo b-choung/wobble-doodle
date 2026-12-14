@@ -36,7 +36,7 @@ export function ArticleSearch({ articles }: { articles: ArticleSummary[] }) {
   }
 
   return (
-    <div className="h-[calc(100dvh-720px)]">
+    <div className="min-h-[calc(100dvh-720px)]">
       <form
         role="search"
         className="mx-auto mt-10 w-full md:w-[92%]"
