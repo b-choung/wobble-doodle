@@ -11,8 +11,8 @@ export const EDITORS_PICKS: readonly { slug: string; reason: string }[] = [
     reason: "머릿속에만 있던 설계를 꺼내 팀이 함께 쓰게 만드는 방식.",
   },
   {
-    slug: "developer-branding",
-    reason: "만든 것만큼, 그것을 보여주는 방법도 직접 설계하는 방식.",
+    slug: "choosing-not-to-reuse",
+    reason: "좋은 코드도, 책임감도 혼자 고집하지 않는 방식.",
   },
 ];
 
