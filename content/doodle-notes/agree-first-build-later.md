@@ -3,6 +3,8 @@ title: "먼저 합의하고, 나중에 만든다: 이름과 명세로 일하기"
 description: "네이밍 컨벤션을 둘러싼 의견 차이와 API 명세 기반 병렬 개발 경험을 돌아본다. 코드를 이해하는 비용과 다른 파트를 기다리는 비용을 줄이기 위해, 함께 일할 기준을 먼저 정하는 것의 의미를 이야기한다."
 date: "2026-12-15"
 category: "doodle-notes"
+series: "working-as-a-team"
+seriesOrder: 2
 tags:
   - Frontend
   - Collaboration
