@@ -31,7 +31,7 @@ export default function SearchPage() {
           </>
         }
         image={{
-          src: "/images/decorations/search/search-hero.png",
+          src: "/images/decorations/heros/search-hero.png",
           width: 1798,
           height: 875,
         }}

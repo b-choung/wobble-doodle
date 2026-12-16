@@ -107,7 +107,7 @@ Wobble Doodle의 글은 기술이 아니라 행동으로 나뉜다. 카테고리
 
 이 브랜드는 마스터 프롬프트 하나로도 정리돼 있다. 새 썸네일이나 다이어그램을 만들 때 AI에게 브랜드를 매번 다시 설명하지 않으려고 만든 문서다.
 
-**[📄 brand-master-prompt.md 전문 보기](/images/posts/playground/brand-toolkit/brand-master-prompt.md)**
+**[📄 brand-master-prompt.md 전문 보기](/attachments/brand-master-prompt.md)**
 
 쓰는 법은 간단하다.
 

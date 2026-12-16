@@ -134,19 +134,16 @@ The cloud bunny is the brand character. Use the provided raster assets as-is (`o
 
 | Asset                                                     | Role                                                      |
 | --------------------------------------------------------- | --------------------------------------------------------- |
-| `public/images/decorations/home/hero-workspace.png`       | Home hero only                                            |
+| `public/images/decorations/heros/*.png`                   | Page hero illustrations: home (`hero-workspace`), blog, search, series index and About, each on its own page only |
 | `public/images/decorations/home/topic-*.png`              | Home "Topics" category links only                         |
 | `public/images/decorations/home/exploring-binoculars.png` | Home "Currently exploring" decoration                     |
 | `public/images/decorations/home/footer-peeking-bunny.png` | Home "More than doodles" and the listings' end divider    |
-| `public/images/decorations/blog/blog-hero.png`            | Blog listing hero only                                    |
-| `public/images/decorations/search/search-hero.png`        | Search hero only                                          |
-| `public/images/decorations/series/series-*.webp`          | Series illustrations: series index rows, series page hero and More series cards, home Start here covers |
+| Series `image` in `src/lib/series.ts` (GitHub attachment URLs) | Series illustrations: series index rows, series page hero and More series cards, home Start here covers |
 | `public/images/decorations/series/*.svg`                  | Series index (closing note books, blob, squiggle); the blob and squiggle also on the home Start here |
-| `public/images/decorations/series/series-hero.png`        | Series index hero illustration |
-| `public/images/decorations/about/*.png`                   | About page only (hero, section bunnies, category icons)   |
+| `public/images/decorations/about/*.png`                   | About page only (section bunnies, category icons)   |
 | `src/app/opengraph-image.png`                             | Default share image (Open Graph and Twitter), 1200×630    |
 | `public/images/decorations/banner.png`                    | Brand banner: README header and the About brand link      |
-| `public/images/posts/<category>/thumb-<category>.png`     | Default article image when an article has no `coverImage` |
+| `public/images/thumbnails/thumb-<category>.png`          | Default article image when an article has no `coverImage` |
 | `public/images/decorations/doodles/*.svg`                 | Hand-drawn decorations, used through `Doodles.tsx` only   |
 
 Keep each asset to its role; do not reuse topic art as thumbnails or the reverse. Show article images (4:3) at their own ratio: never letterbox them on a colored fill.
@@ -192,7 +189,7 @@ Section order: Hero → Start here → Recently → Topics → Currently explori
 
 - Hero: a small letter-spaced "READING SERIES" eyebrow, the H1 "Reading series." on a Lavender `BrushUnderline`, a two-line intro, and `series-hero.png` on the right from `md`, at most 400px wide (540px from `lg`; stacked below on phones). No AccentRays or sparkles; the bunny appears only in the closing divider.
 - "All series." takes the Lime cloud highlight. Series are a numbered vertical list split by Line rules, not cards: no border, shadow or background on the row. Each row is the illustration in a rounded panel tinted with the series color (about 27-30% of the row), then a two-digit number pill, the H3 name, the description (its line break shows from `sm`), and a file icon with the published post count ("N stories"), then an arrow in a tinted circle. The name's link covers the whole row; focus outlines the row; on hover the panel lifts 2px and the arrow slides 4px (motion-safe only). Below `sm` the panel shrinks to a 96px square and the arrow circle hides.
-- The illustration is the series' `image` in `src/lib/series.ts` (currently `public/images/decorations/series/series-*.webp`), decorative (`alt=""`). When the file is missing the panel shows the tint alone; the check runs at build time, so rebuild after adding one.
+- The illustration is the series' `image` in `src/lib/series.ts` (currently GitHub attachment URLs, allowed in `next.config.ts` `remotePatterns`), decorative (`alt=""`). A local path under `public/` also works; when that file is missing the panel shows the tint alone, checked at build time, so rebuild after adding one.
 - The closing note sits on `series-butter-blob.svg` (stretched to the note) with `series-books.svg` on the left, an H2 and two lines on the right, and `lavender-squiggle.svg` at the bottom right. No border and no button; its copy never states how many series there are.
 - The series page (`/series/[id]`), the same layout for every series: a small Lavender "← All series" pill linking to `/series`; a hero with a "Reading series 01" pill in the series tint (the number is the series' place in `SERIES`), the name as the H1, the description, and a file icon with "N stories" and a clock icon with "Last updated YYYY-MM-DD" (the newest `updated`, else `date`, among its published articles), with the series illustration on the right from `md`, as is: no added blob, card, border or shadow. A Lavender `LongWave` then separates "Reading order." and "More series.", both on the Lime cloud highlight.
 - Reading order: articles in `seriesOrder`, split by Line rules, no card border or background. Each row is a two-digit number in a circle of the article's category color (decorative; the `<ol>` carries the order), the 4:3 thumbnail (`articleImage`), the H3 title and a two-line description, and an up-right arrow from `sm`. The title's link covers the row; focus outlines the row; on hover the arrow nudges up-right (motion-safe only). No reading time, tags or date.

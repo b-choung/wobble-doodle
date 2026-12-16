@@ -176,7 +176,7 @@ All fields except `updated`, `coverImage`, `series` and `seriesOrder` are requir
 - Provide shared functions such as `getAllArticles()`, `getArticleBySlug(slug)`, `getArticlesByCategory(category)` and `getAllPublishedSlugs()`.
 - Filter to `published: true` before exposing content to any public route or client payload. Sort by `date` descending with a stable slug tie-breaker.
 - Use `generateStaticParams()` for published article routes and `generateMetadata()` for per-article SEO. Return `notFound()` for missing or unpublished slugs. Exclude drafts from lists, categories, search, feeds and sitemap.
-- Article images are GitHub attachment URLs (`https://github.com/user-attachments/assets/<id>`), allowed for `next/image` in `next.config.ts` `remotePatterns`; markdown body images render as plain `<img>`. Other article files stay in `public/images/posts/<category>/<slug>/` with root-relative URLs. Public assets, public Git repositories and posted GitHub attachments are not private storage.
+- Article images are GitHub attachment URLs (`https://github.com/user-attachments/assets/<id>`), allowed for `next/image` in `next.config.ts` `remotePatterns`; markdown body images render as plain `<img>`. Other article files go in `public/attachments/` with root-relative URLs; category thumbnails live in `public/images/thumbnails/`. Public assets, public Git repositories and posted GitHub attachments are not private storage.
 - Do not introduce a database or CMS without a concrete requirement.
 
 #### GitHub and Vercel deployment

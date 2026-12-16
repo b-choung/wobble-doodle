@@ -84,7 +84,7 @@ function parseArticle(file: string, raw: string, folder: Category): Article {
   if (typeof data.published !== "boolean") errors.push(`"published" must be true or false`);
   if (data.coverImage !== undefined && !(isNonEmptyString(data.coverImage) && isImageSource(data.coverImage))) {
     errors.push(
-      `"coverImage" must be a root-relative path such as /images/posts/${folder}/${slug}/cover.png or a ${GITHUB_ASSETS} URL`,
+      `"coverImage" must be a ${GITHUB_ASSETS}<id> URL or a root-relative path such as /images/thumbnails/thumb-${folder}.png`,
     );
   }
   if ((data.series === undefined) !== (data.seriesOrder === undefined)) {
