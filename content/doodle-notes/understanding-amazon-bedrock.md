@@ -12,7 +12,7 @@ tags:
   - Claude
   - AI Engineering
   - RAG
-coverImage: "/images/posts/doodle-notes/understanding-amazon-bedrock/understanding-amazon-bedrock.png"
+coverImage: "https://github.com/user-attachments/assets/9f42dcd6-4521-4174-ada7-a1273541e649"
 published: true
 ---
 

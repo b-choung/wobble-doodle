@@ -13,7 +13,7 @@ tags:
   - Context Engineering
   - Single Source of Truth
   - Developer Experience
-coverImage: "/images/posts/doodle-notes/claude-md-as-index/featured-claude-docs.png"
+coverImage: "https://github.com/user-attachments/assets/40d50b45-d24c-4633-90b5-85390cbd5d45"
 published: true
 ---
 

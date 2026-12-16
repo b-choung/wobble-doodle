@@ -58,6 +58,7 @@ const invalidCases: [string, Record<string, string>, string, RegExp][] = [
   ["legacy field", { "wobble-lab/x.md": article({ draft: "true" }) }, "x", /unknown field "draft"/],
   ["bad filename", { "wobble-lab/Bad_Name.md": article({}) }, "Bad_Name", /filename/],
   ["relative coverImage", { "wobble-lab/x.md": article({ coverImage: '"cover.png"' }) }, "x", /"coverImage"/],
+  ["other host coverImage", { "wobble-lab/x.md": article({ coverImage: '"https://example.com/cover.png"' }) }, "x", /"coverImage"/],
   ["unknown series", { "wobble-lab/x.md": article({ series: '"nope"', seriesOrder: "1" }) }, "x", /"series" must be one of/],
   ["series without order", { "wobble-lab/x.md": article({ series: '"bedrock"' }) }, "x", /set together/],
   ["order without series", { "wobble-lab/x.md": article({ seriesOrder: "1" }) }, "x", /set together/],
@@ -74,6 +75,12 @@ for (const [name, files, slug, message] of invalidCases) {
     });
   });
 }
+
+test("accepts a GitHub attachment coverImage", () => {
+  const cover = "https://github.com/user-attachments/assets/1c547bb9-4ccb-4613-a882-31419170e967";
+  const [loaded] = loadArticles(contentDir({ "wobble-lab/x.md": article({ coverImage: `"${cover}"` }) }));
+  assert.equal(loaded.coverImage, cover);
+});
 
 test("keeps series fields on series articles only", () => {
   const dir = contentDir({

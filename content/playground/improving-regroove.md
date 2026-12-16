@@ -13,7 +13,7 @@ tags:
   - LLM
   - Testing
   - AI Collaboration
-coverImage: "/images/posts/playground/improving-regroove/improving-regroove.png"
+coverImage: "https://github.com/user-attachments/assets/2c3fbc97-dc33-4fa8-8b35-4d285024b3fa"
 published: true
 ---
 

@@ -166,7 +166,7 @@ type ArticleMetadata = {
 type Article = ArticleMetadata & { slug: string; body: string };
 ```
 
-All fields except `updated`, `coverImage`, `series` and `seriesOrder` are required in YAML frontmatter. `slug` and `body` are derived, not frontmatter fields. Dates are quoted `YYYY-MM-DD` strings; `date` is the original publication date and `updated` must not precede it. Validate real calendar dates, non-empty titles/descriptions, tag types, explicit booleans, allowed categories, category-folder consistency and globally unique slugs. `series` and `seriesOrder` are set together or not at all: `series` must be an id defined in `src/lib/series.ts`, `seriesOrder` a positive whole number, and no two articles in one series (drafts included) may share a `seriesOrder`. Series membership never changes an article's slug or URL. Fail the build with a clear filename-specific error for malformed content. Keep published slugs stable; use redirects if renamed.
+All fields except `updated`, `coverImage`, `series` and `seriesOrder` are required in YAML frontmatter. `slug` and `body` are derived, not frontmatter fields. Dates are quoted `YYYY-MM-DD` strings; `date` is the original publication date and `updated` must not precede it. Validate real calendar dates, non-empty titles/descriptions, tag types, explicit booleans, allowed categories, `coverImage` as a root-relative path or a `https://github.com/user-attachments/assets/` URL, category-folder consistency and globally unique slugs. `series` and `seriesOrder` are set together or not at all: `series` must be an id defined in `src/lib/series.ts`, `seriesOrder` a positive whole number, and no two articles in one series (drafts included) may share a `seriesOrder`. Series membership never changes an article's slug or URL. Fail the build with a clear filename-specific error for malformed content. Keep published slugs stable; use redirects if renamed.
 
 ## 7. Markdown Content Pipeline
 
@@ -176,7 +176,7 @@ All fields except `updated`, `coverImage`, `series` and `seriesOrder` are requir
 - Provide shared functions such as `getAllArticles()`, `getArticleBySlug(slug)`, `getArticlesByCategory(category)` and `getAllPublishedSlugs()`.
 - Filter to `published: true` before exposing content to any public route or client payload. Sort by `date` descending with a stable slug tie-breaker.
 - Use `generateStaticParams()` for published article routes and `generateMetadata()` for per-article SEO. Return `notFound()` for missing or unpublished slugs. Exclude drafts from lists, categories, search, feeds and sitemap.
-- Keep article assets in `public/images/posts/<category>/<slug>/` and reference them by root-relative URLs. Public assets and public Git repositories are not private storage.
+- Article images are GitHub attachment URLs (`https://github.com/user-attachments/assets/<id>`), allowed for `next/image` in `next.config.ts` `remotePatterns`; markdown body images render as plain `<img>`. Other article files stay in `public/images/posts/<category>/<slug>/` with root-relative URLs. Public assets, public Git repositories and posted GitHub attachments are not private storage.
 - Do not introduce a database or CMS without a concrete requirement.
 
 #### GitHub and Vercel deployment

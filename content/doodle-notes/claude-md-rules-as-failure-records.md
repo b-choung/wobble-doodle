@@ -11,7 +11,7 @@ tags:
   - AI-assisted Development
   - Developer Experience
   - Workflow
-coverImage: "/images/posts/doodle-notes/claude-md-rules-as-failure-records/claude-md-rules-as-failure-records.png"
+coverImage: "https://github.com/user-attachments/assets/5f9ec62e-f24d-4c53-a3fa-eb8bf680bc82"
 published: true
 ---
 

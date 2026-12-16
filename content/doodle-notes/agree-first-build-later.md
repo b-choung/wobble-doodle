@@ -10,7 +10,7 @@ tags:
   - API Design
   - Documentation
   - Team Culture
-coverImage: "/images/posts/doodle-notes/agree-first-build-later/agree-first-build-later.png"
+coverImage: "https://github.com/user-attachments/assets/4311300a-16dc-4e93-a32f-1d6edb371ff1"
 published: true
 ---
 
