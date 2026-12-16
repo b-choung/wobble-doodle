@@ -142,5 +142,5 @@ test("seriesLastUpdated takes the newest updated-or-date", () => {
 });
 
 test("seriesNumber is the two-digit place in SERIES", () => {
-  assert.deepEqual(SERIES.map((series) => seriesNumber(series.id)), ["01", "02", "03"]);
+  assert.deepEqual(SERIES.map((series) => seriesNumber(series.id)), ["01", "02", "03", "04"]);
 });

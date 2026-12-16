@@ -3,6 +3,8 @@ title: "재사용하지 않기로 했다: 모달도, 고집도"
 description: "공통 모달 컴포넌트에 불필요한 Props를 쌓아 올리던 경험. 재사용성을 높이려다 복잡함을 만들고, 책임감을 지키려다 혼자 너무 멀리 갔던 이야기를 돌아본다."
 date: "2026-12-16"
 category: "oops"
+series: "working-as-a-team"
+seriesOrder: 3
 tags:
   - React
   - Component Design

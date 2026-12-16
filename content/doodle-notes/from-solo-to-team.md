@@ -3,6 +3,8 @@ title: "1인 프론트엔드에서 4인 팀으로: 머릿속 설계 꺼내기"
 description: "프론트엔드 팀이 성장하는 과정에서 개발 가이드, 코드 리뷰, 온보딩을 통해 개인의 지식을 팀의 자산으로 전환한 경험과 AI 시대의 개발 협업에 대한 생각을 기록합니다."
 date: "2026-12-09"
 category: "doodle-notes"
+series: "working-as-a-team"
+seriesOrder: 1
 tags:
   - Developer Experience
   - Onboarding

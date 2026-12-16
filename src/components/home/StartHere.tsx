@@ -21,11 +21,14 @@ const COVER_COLORS: Record<SeriesColor, string> = {
   lime: "bg-[color-mix(in_srgb,var(--color-lime)_60%,var(--color-surface))]",
   butter:
     "bg-[color-mix(in_srgb,var(--color-butter)_75%,var(--color-surface))]",
+  peach:
+    "bg-[color-mix(in_srgb,var(--color-peach)_60%,var(--color-surface))]",
 };
 const CLIP_COLORS: Record<SeriesColor, string> = {
   lavender: "text-lavender",
   lime: "text-lime",
   butter: "text-butter",
+  peach: "text-peach",
 };
 
 /** Paper clip from note-clip.svg, inlined so its inner strip takes the series color (currentColor). */
