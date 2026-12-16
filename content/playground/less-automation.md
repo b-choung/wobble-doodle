@@ -10,7 +10,7 @@ tags:
   - Human-in-the-loop
   - AI-assisted Development
   - AUTO FILL
-coverImage: "/images/posts/playground/less-automation/less-automation.png"
+coverImage: "https://github.com/user-attachments/assets/1c547bb9-4ccb-4613-a882-31419170e967"
 published: true
 ---
 

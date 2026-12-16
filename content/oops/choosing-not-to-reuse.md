@@ -9,7 +9,7 @@ tags:
   - Abstraction
   - Collaboration
   - Retrospective
-coverImage: "/images/posts/oops/choosing-not-to-reuse/choosing-not-to-reuse.png"
+coverImage: "https://github.com/user-attachments/assets/8105cb07-0b39-40de-be99-8dac53673650"
 published: true
 ---
 

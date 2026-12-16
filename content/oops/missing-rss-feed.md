@@ -10,7 +10,7 @@ tags:
   - Verification
   - AI Collaboration
   - RSS
-coverImage: "/images/posts/oops/missing-rss-feed/missing-rss-feed.png"
+coverImage: "https://github.com/user-attachments/assets/e9214caf-d894-481a-a404-64cec1e3c326"
 published: true
 ---
 

@@ -11,21 +11,21 @@ export const SERIES = [
     name: "AI와 일하는 법",
     description: "Claude Code, 규칙, 워크플로우까지\n나만의 AI 협업 방식을 만들고, 실험하고, 기록합니다.",
     color: "lavender",
-    image: "/images/decorations/series/series-ai.webp",
+    image: "https://github.com/user-attachments/assets/def8360d-eb1d-453f-be16-05022e9ef041",
   },
   {
     id: "regroove",
     name: "REGROOVE 만들기",
     description: "채용 트래커를 만들고,\n측정하고, 개선한 기록입니다.",
     color: "lime",
-    image: "/images/decorations/series/series-regroove.webp",
+    image: "https://github.com/user-attachments/assets/dcab506e-fdcc-41dc-b817-8177dbbe09f7",
   },
   {
     id: "bedrock",
     name: "Bedrock 탐구 노트",
     description: "개념부터 실습까지,\nAmazon Bedrock 탐구기입니다.",
     color: "butter",
-    image: "/images/decorations/series/series-bedrock.webp",
+    image: "https://github.com/user-attachments/assets/f2845555-aab5-4cbe-b30f-b1517fbde247",
   },
 ] as const satisfies readonly {
   id: string;
@@ -65,8 +65,12 @@ export const SERIES_TINTS: Record<SeriesColor, { panel: string; pill: string; ci
   butter: { panel: "bg-butter/45", pill: "bg-butter/80", circle: "bg-butter/70" },
 };
 
-/** The illustration is optional: while its file is missing, callers show the series tint only. */
+/**
+ * The illustration is a GitHub attachment URL or a file under public/. A missing local file is
+ * optional: callers then show the series tint only.
+ */
 export function seriesImage(series: Series): string | undefined {
+  if (!series.image.startsWith("/")) return series.image;
   const file = path.join(process.cwd(), "public", series.image);
   return fs.existsSync(/*turbopackIgnore: true*/ file) ? series.image : undefined;
 }

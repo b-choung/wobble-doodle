@@ -14,7 +14,7 @@ tags:
   - Evaluation
   - IAM
   - Troubleshooting
-coverImage: "/images/posts/wobble-lab/claude-api-vs-amazon-bedrock/claude-api-vs-amazon-bedrock.png"
+coverImage: "https://github.com/user-attachments/assets/b42ee8d9-b257-4690-ba09-301850353dfa"
 published: true
 ---
 

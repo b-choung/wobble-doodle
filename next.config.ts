@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
     "/*": ["./content/**/*.md"],
   },
   partialPrefetching: true,
+  images: {
+    // Post images are GitHub attachments (see GITHUB_ASSETS in src/lib/content.ts).
+    remotePatterns: [new URL("https://github.com/user-attachments/assets/**")],
+  },
   turbopack: {
     rules: {
       "*.css": {

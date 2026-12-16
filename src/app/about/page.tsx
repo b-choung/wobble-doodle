@@ -136,7 +136,7 @@ export default function AboutPage() {
           </a>
         </div>
         <Art
-          src="/images/decorations/about/about-hero.png"
+          src="/images/decorations/heros/about-hero.png"
           width={575}
           height={280}
           className="mx-auto w-full max-w-[575px]"

@@ -44,6 +44,13 @@ function isRealDate(value: unknown): value is string {
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
 }
 
+// Images are either files under public/ or GitHub attachments (allowed in next.config.ts remotePatterns).
+const GITHUB_ASSETS = "https://github.com/user-attachments/assets/";
+
+function isImageSource(value: string): boolean {
+  return (value.startsWith("/") && !value.startsWith("//")) || value.startsWith(GITHUB_ASSETS);
+}
+
 function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim() !== "";
 }
@@ -75,8 +82,10 @@ function parseArticle(file: string, raw: string, folder: Category): Article {
     errors.push(`"tags" must be a list of non-empty strings (use tags: [] when empty)`);
   }
   if (typeof data.published !== "boolean") errors.push(`"published" must be true or false`);
-  if (data.coverImage !== undefined && !(isNonEmptyString(data.coverImage) && data.coverImage.startsWith("/"))) {
-    errors.push(`"coverImage" must be a root-relative path such as /images/posts/${folder}/${slug}/cover.png`);
+  if (data.coverImage !== undefined && !(isNonEmptyString(data.coverImage) && isImageSource(data.coverImage))) {
+    errors.push(
+      `"coverImage" must be a ${GITHUB_ASSETS}<id> URL or a root-relative path such as /images/thumbnails/thumb-${folder}.png`,
+    );
   }
   if ((data.series === undefined) !== (data.seriesOrder === undefined)) {
     errors.push(`"series" and "seriesOrder" must be set together`);

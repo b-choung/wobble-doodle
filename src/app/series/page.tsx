@@ -55,7 +55,7 @@ export default function SeriesIndexPage() {
           </p>
         </div>
         <Image
-          src="/images/decorations/series/series-hero.png"
+          src="/images/decorations/heros/series-hero.png"
           alt=""
           width={1536}
           height={1024}

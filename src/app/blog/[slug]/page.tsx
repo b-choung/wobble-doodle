@@ -47,7 +47,7 @@ function jsonLd(article: Article): string {
     dateModified: article.updated ?? article.date,
     keywords: article.tags,
     url: `${SITE_URL}/blog/${article.slug}`,
-    ...(article.coverImage && { image: `${SITE_URL}${article.coverImage}` }),
+    ...(article.coverImage && { image: new URL(article.coverImage, SITE_URL).href }),
     publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   };
   // Escape "<" so article text can never close the <script> tag.

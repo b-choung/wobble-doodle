@@ -13,7 +13,7 @@ tags:
   - Code Review
   - Testing
   - Developer Experience
-coverImage: "/images/posts/doodle-notes/working-with-claude-code-commit-by-commit/working-with-claude-code-commit-by-commit.png"
+coverImage: "https://github.com/user-attachments/assets/0697c4a1-2059-4869-8af6-d121ca2a8433"
 published: true
 ---
 

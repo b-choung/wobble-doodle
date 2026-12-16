@@ -180,7 +180,7 @@ Write the article here.
 
 Field definitions, date format and validation rules are in `docs/architecture.md` (Content Model). Set the original publication date when ready to publish. Do not use the old `draft`, `publishedAt`, `updatedAt`, or `slug` fields.
 
-The page renders the title from frontmatter as the only H1, so start body sections at H2. Use standard Markdown and GFM tables, task lists, links, images, and fenced code. Avoid raw HTML and JSX. Store article images under `public/images/posts/<category>/<slug>/` and use root-relative paths.
+The page renders the title from frontmatter as the only H1, so start body sections at H2. Use standard Markdown and GFM tables, task lists, links, images, and fenced code. Avoid raw HTML and JSX. Article images (`coverImage` and images in the body) are GitHub attachments: upload the image to a GitHub issue or comment, post it so it opens without signing in, and use its `https://github.com/user-attachments/assets/<id>` URL. Non-image files, such as a linked prompt file, go in `public/attachments/` and are linked with root-relative paths.
 
 ### Publishing workflow
 
@@ -228,7 +228,7 @@ The home page's Start here section is set in `src/lib/start-here.ts`. `EDITORS_P
 - Provide meaningful alternative text for informative images.
 - Keep decorative images separate from essential information.
 - Optimize assets for web delivery.
-- `coverImage` is optional. Without it, cards fall back to the category thumbnail `public/images/posts/<category>/thumb-<category>.png`; set it only when an article has its own image.
+- `coverImage` is optional. Without it, cards fall back to the category thumbnail `public/images/thumbnails/thumb-<category>.png`; set it only when an article has its own image.
 - Respect image licenses and attribution requirements.
 
 ### References
