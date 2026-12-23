@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Caveat, JetBrains_Mono, Nunito } from "next/font/google";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <p>© 2026 BChoung. All rights reserved.</p>
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );
