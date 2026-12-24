@@ -3,6 +3,8 @@ title: "출처는 맞는데 답이 틀렸다: 내 블로그로 해 본 RAG"
 description: "블로그 글 18편과 평가 질문 25개로 RAG를 실험했다. 두 임베딩 모델과 BM25의 검색 결과를 비교하고, 올바른 출처를 찾는 것과 올바른 답을 생성하는 것이 어떻게 다른지 살펴본다."
 date: "2026-12-24"
 category: "wobble-lab"
+series: "RAG"
+seriesOrder: 3
 tags:
   - RAG
   - Embedding

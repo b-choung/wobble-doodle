@@ -40,6 +40,14 @@ export const SERIES = [
     image:
       "https://github.com/user-attachments/assets/e39c650f-722f-485f-94b1-364e2b2178a1",
   },
+  {
+    id: "RAG",
+    name: "RAG 탐구 노트",
+    description: "개념부터 실습까지,\nRAG 탐구기입니다.",
+    color: "lavender",
+    image:
+      "https://github.com/user-attachments/assets/24014b8e-2bda-4d73-a5c3-5bb33be13229",
+  },
 ] as const satisfies readonly {
   id: string;
   name: string;
