@@ -3,6 +3,8 @@ title: "바다에서 김치까지: 임베딩이 말하는 '가깝다'"
 description: "뜻이 가까운 단어를 따라 이동하는 게임을 만들며 임베딩 모델의 유사성 판단 기준을 비교했다. 한국어 단어의 이웃 관계부터 끊어진 길까지, 직접 만들고 측정하며 이해한 임베딩 탐구기."
 date: "2026-12-20"
 category: "wobble-lab"
+series: "RAG"
+seriesOrder: 2
 tags:
   - Embedding
   - Semantic Search

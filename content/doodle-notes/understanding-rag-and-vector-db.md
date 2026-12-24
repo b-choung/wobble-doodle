@@ -3,6 +3,8 @@ title: "RAG, 임베딩, 벡터 DB: 뜻으로 찾는다는 것"
 description: "한 줄 정의로만 알고 있던 RAG, 임베딩, 벡터 DB를 질문을 따라가며 다시 이해한다. 의미 기반 검색의 원리부터 검색과 생성의 관계까지, 기존 개발 경험에 연결해 내 언어로 정리한 기록."
 date: "2026-12-18"
 category: "doodle-notes"
+series: "RAG"
+seriesOrder: 1
 tags:
   - RAG
   - Embedding
